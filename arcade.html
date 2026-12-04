@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#08080b" />
 <title>Forge — Arcade</title>
-<meta name="description" content="Forge Arcade — Neptune, Le Manoir de Mortecouille, Céleste : Poussette de combat, Templier 3188, Nitro 89, Cassinity : des jeux à lancer directement dans le navigateur, sur mobile comme sur PC." />
+<meta name="description" content="Forge Arcade — Le Bocage Maudit, Tocsin, Neptune, Le Manoir de Mortecouille, Céleste : Poussette de combat, Templier 3188, Nitro 89, Cassinity : des jeux à lancer directement dans le navigateur, sur mobile comme sur PC." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Limelight&family=Fredoka:wght@600;700&family=Orbitron:wght@700;900&family=Cinzel:wght@700;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400;1,9..144,600&family=Inter+Tight:wght@400;500;600;700&family=Monoton&family=Russo+One&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IM+Fell+English+SC&family=Limelight&family=Pirata+One&family=Fredoka:wght@600;700&family=Orbitron:wght@700;900&family=Cinzel:wght@700;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400;1,9..144,600&family=Inter+Tight:wght@400;500;600;700&family=Monoton&family=Russo+One&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#08080b;
@@ -117,6 +117,19 @@
   .m-head .t-nep{font-size:clamp(32px,5.6vw,60px)}
   .m-head .t-mort{font-size:clamp(32px,5.2vw,56px)}
   .m-head .t-pous{font-size:clamp(46px,7.4vw,80px)}
+  .t-boc{font-family:"Pirata One",serif;font-weight:400;color:#f1e6d0;letter-spacing:.02em;display:inline-flex;flex-direction:column;line-height:.9;
+    text-shadow:0 0 24px rgba(212,71,58,.55),0 3px 0 #2a0608}
+  .t-boc small{font-family:"Cinzel",serif;font-weight:700;font-size:.26em;letter-spacing:.5em;color:#d4473a;text-transform:uppercase;margin-bottom:.2em;text-shadow:0 2px 8px #000}
+  .t-boc i{font-family:"Cinzel",serif;font-style:normal;font-weight:700;font-size:.22em;letter-spacing:.42em;color:#cfd6ff;margin-top:.45em;text-shadow:0 2px 8px #000}
+  .t-toc{font-family:"IM Fell English SC",serif;font-weight:400;color:#f3e2bf;letter-spacing:.08em;display:inline-flex;flex-direction:column;line-height:.92;
+    text-shadow:0 0 26px rgba(224,100,42,.55),0 3px 0 #3a1408}
+  .t-toc i{font-family:"Cinzel",serif;font-style:normal;font-weight:700;font-size:.2em;letter-spacing:.38em;color:#ffb15a;margin-top:.5em;text-shadow:0 2px 8px #000}
+  .hero-title .t-boc{font-size:clamp(56px,8vw,112px)}
+  .hero-title .t-toc{font-size:clamp(62px,9vw,124px)}
+  .poster .ptitle .t-boc{font-size:clamp(40px,3.4vw,52px)}
+  .poster .ptitle .t-toc{font-size:clamp(48px,4.2vw,62px)}
+  .m-head .t-boc{font-size:clamp(42px,6.6vw,72px)}
+  .m-head .t-toc{font-size:clamp(46px,7.4vw,80px)}
   .hero-title .t-nitro{font-size:clamp(46px,7vw,92px)}
   .hero-title .t-cass{font-size:clamp(56px,8vw,112px)}
   .hero-title .t-temp{font-size:clamp(46px,6.6vw,88px)}
@@ -260,8 +273,48 @@
    ============================================================ */
 const GAMES = [
   {
+    id: "bocagemaudit",
+    url: "/bocage-maudit/",
+    title: '<span class="t-boc"><small>Le</small>Bocage Maudit<i>Vendée · 1794</i></span>',
+    name: "Le Bocage Maudit",
+    genre: "Action-plateforme",
+    tagline: "La nuit tombe sur le bocage",
+    year: "2026",
+    badge: "Nouveauté",
+    short: "1794. Les colonnes du général Turreau ravagent la Vendée. Mathurin, simple paysan armé de sa faux, se lance seul à travers le bocage, une chapelle en ruine et le Mont des Alouettes.",
+    long: [
+      "Parez, enchaînez les coups, ramassez les cœurs qui alimentent vos armes secondaires et aiguisez votre faux. Les calvaires vous servent de refuge et de point de sauvegarde.",
+      "Échelles, corniches, planchers qui s'effondrent, fléchettes, rochers et tonneaux enflammés, murs secrets à briser. Au sommet du Mont des Alouettes, Turreau vous attend."
+    ],
+    feats: ["mobile", "pc", "pad"],
+    facts: { Genre: "Action-plateforme façon Castlevania", Contenu: "3 niveaux et un boss", Commandes: "Tactile, clavier ou manette" },
+    univers: { label: "Envie d'aventure", sub: "Plateformes, pièges, boss" },
+    accent: "#d4473a",
+    scene: bocageScene
+  },
+  {
+    id: "tocsin",
+    url: "/tocsin/",
+    title: '<span class="t-toc">Tocsin<i>Vendée · 1793-1794</i></span>',
+    name: "Tocsin",
+    genre: "Gestion et stratégie",
+    tagline: "Le village se lève",
+    year: "2026",
+    badge: "Nouveauté",
+    short: "Bocage vendéen, 1793. Faites prospérer votre village, labourez, élevez, vendez au bourg. Et quand les colonnes infernales approchent, sonnez le tocsin : vos paysans prennent les armes.",
+    long: [
+      "Quarante-cinq bâtiments et une trentaine de ressources, du blé au vin des Fiefs, des sabots aux cierges. Gardez vos familles nourries et le moral haut, et cachez le curé réfractaire quand les Bleus rôdent.",
+      "Barricades, jeunes gardes, armée du Centre appelée contre du vin et du blé, et l'église comme dernier refuge, d'où l'on tire depuis le clocher. Tiendrez-vous jusqu'à l'été 1794 ?"
+    ],
+    feats: ["pc", "solo"],
+    facts: { Genre: "Gestion / stratégie en temps réel", Modes: "Colonnes infernales · Libre · Paisible", Plateforme: "Ordinateur (clavier et souris)" },
+    univers: { label: "Envie de bâtir", sub: "Village, économie, défense" },
+    accent: "#e0642a",
+    scene: tocsinScene
+  },
+  {
     id: "neptune",
-    url: "neptune.html",
+    url: "/neptune/",
     title: '<span class="t-nep">NEPTUNE</span>',
     name: "Neptune",
     genre: "Course anti-gravité",
@@ -281,7 +334,7 @@ const GAMES = [
   },
   {
     id: "mortecouille",
-    url: "mortecouille.html",
+    url: "/mortecouille/",
     title: '<span class="t-mort"><small>Le Manoir de</small>Mortecouille<i>— une enquête —</i></span>',
     name: "Le Manoir de Mortecouille",
     genre: "Enquête criminelle",
@@ -321,7 +374,7 @@ const GAMES = [
   },
   {
     id: "nitro89",
-    url: "nitro89/",
+    url: "/nitro89/",
     title: '<span class="t-nitro">NITRO<em>89</em></span>',
     name: "Nitro 89",
     genre: "Course arcade",
@@ -359,8 +412,8 @@ const GAMES = [
   },
   {
     id: "templier3188",
-    url: "templier3188/",
-    img: "templier3188/accueil.jpg",
+    url: "/templier3188/",
+    img: "/templier3188/accueil.jpg",
     title: '<span class="t-temp">TEMPLIER<b>3188</b></span>',
     name: "Templier 3188",
     genre: "Shooter twin-stick",
@@ -380,7 +433,7 @@ const GAMES = [
 ];
 
 // Ordre d'affichage (affiches numérotées, carrousel)
-const ORDER = ["neptune","mortecouille","poussette","templier3188","nitro89","cassinity"];
+const ORDER = ["bocagemaudit","tocsin","neptune","mortecouille","poussette","templier3188","nitro89","cassinity"];
 GAMES.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
 /* ---------- Icônes ---------- */
@@ -820,6 +873,125 @@ function poussetteScene(p){
     <path d="M-20 4 Q50 -22 112 2 Z" fill="#8fd4ff"/>
     <g transform="translate(96 -24) rotate(-40)"><rect x="-8" y="-40" width="16" height="44" rx="4" fill="#3a3550" stroke="#ffd84a" stroke-width="2.5"/><circle cx="0" cy="-46" r="12" fill="#ffe9a8" filter="url(#${p}glow)"/></g>
   </g>`;
+  return s;
+}
+
+
+/* ============ SCÈNE 7 — TOCSIN (village vendéen, 1793) ============ */
+function tocsinScene(p){
+  const r = rng(1793); let s = `<defs>
+    <linearGradient id="${p}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120d18"/><stop offset=".45" stop-color="#3a1c22"/><stop offset=".8" stop-color="#a5401f"/><stop offset="1" stop-color="#f08a3a"/></linearGradient>
+    <linearGradient id="${p}gran" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3e3836"/><stop offset=".55" stop-color="#7a6c62"/><stop offset="1" stop-color="#a0745a"/></linearGradient>
+    <linearGradient id="${p}gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1a12"/><stop offset="1" stop-color="#070605"/></linearGradient>
+    <filter id="${p}glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="${p}big" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="${p}smoke" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>`;
+  s += `<rect width="1600" height="900" fill="url(#${p}sky)"/>`;
+  for (let i=0;i<50;i++) s += `<circle cx="${(r()*1600).toFixed(0)}" cy="${(r()*260).toFixed(0)}" r="${(.4+r()).toFixed(2)}" fill="#fff" opacity="${(.15+r()*.4).toFixed(2)}"/>`;
+  // Incendies à l'horizon et fumées
+  for (const [x,k] of [[1500,1.2],[900,.9],[300,1]]){
+    s += `<ellipse cx="${x}" cy="640" rx="${220*k}" ry="${80*k}" fill="#ff7a2a" opacity=".55" filter="url(#${p}big)"/>`;
+    s += `<g fill="#2a2024" filter="url(#${p}smoke)" opacity=".6">`;
+    for (let j=0;j<7;j++) s += `<circle cx="${(x + j*22*k + (r()-.5)*30).toFixed(0)}" cy="${(600 - j*70*k).toFixed(0)}" r="${(40+j*14)*k}"/>`;
+    s += `</g>`;
+    for (let j=0;j<5;j++){ const fx = x-40*k+j*20*k; s += `<path d="M${fx} 640 Q${fx+6} ${612-r()*20} ${fx+12} 640Z" fill="#ffb34a"/>`; }
+  }
+  // Collines et haies du bocage
+  s += `<path d="M0 640 C300 600 600 630 900 610 C1200 590 1400 615 1600 600 L1600 900 L0 900Z" fill="#231c16"/>`;
+  const hedge = (y0,amp,col,step,rad) => { let o=`<g fill="${col}">`; for (let x=-20;x<1640;x+=step){ const y = y0 + Math.sin(x/170)*amp; o += `<circle cx="${x}" cy="${(y - r()*8).toFixed(0)}" r="${(rad*(.7+r()*.6)).toFixed(0)}"/>`; } return o+`</g>`; };
+  s += hedge(625,10,'#1b2014',16,16);
+  s += `<rect x="0" y="640" width="1600" height="260" fill="url(#${p}gnd)"/>`;
+  // Église et clocher
+  s += `<g>
+    <polygon points="1135,500 1235,430 1335,500" fill="#3a2a26"/>
+    <rect x="1140" y="498" width="190" height="150" fill="url(#${p}gran)"/>
+    <path d="M1260 600 L1260 560 A14 14 0 0 1 1288 560 L1288 600Z" fill="#ffcf6a" opacity=".85"/>
+    <path d="M1180 600 L1180 562 A12 12 0 0 1 1204 562 L1204 600Z" fill="#2a1d18"/>
+    <rect x="1168" y="290" width="68" height="358" fill="url(#${p}gran)"/>
+    <polygon points="1160,292 1202,120 1244,292" fill="#2c2426"/>
+    <rect x="1199" y="88" width="6" height="36" fill="#2c2426"/><rect x="1189" y="98" width="26" height="6" fill="#2c2426"/>
+    <path d="M1180 375 L1180 330 A22 22 0 0 1 1224 330 L1224 375Z" fill="#ffb34a" opacity=".55" filter="url(#${p}glow)"/>
+    <path d="M1180 375 L1180 330 A22 22 0 0 1 1224 330 L1224 375Z" fill="#2a1a12"/>
+    <path d="M1188 368 Q1188 336 1202 330 Q1216 336 1216 368 Z" fill="#d9a441" transform="rotate(-14 1202 330)"/>
+    <circle cx="1202" cy="372" r="4" fill="#d9a441" transform="rotate(-14 1202 330)"/>
+  </g>`;
+  // Ondes de la cloche
+  s += `<g fill="none" stroke="#ffd27a" stroke-linecap="round">`;
+  for (const [rr,o] of [[46,.8],[78,.55],[112,.32],[148,.18]]){ s += `<path d="M${1202-rr} ${352-rr*.55} A${rr} ${rr} 0 0 0 ${1202-rr} ${352+rr*.55}" stroke-width="4" opacity="${o}"/><path d="M${1202+rr} ${352-rr*.55} A${rr} ${rr} 0 0 1 ${1202+rr} ${352+rr*.55}" stroke-width="4" opacity="${o}"/>`; }
+  s += `</g>`;
+  // Chaumières
+  const hut = (x,y,w,lit) => `<g><rect x="${x}" y="${y-48}" width="${w}" height="48" fill="#b9a587"/><rect x="${x}" y="${y-48}" width="${w*.18}" height="48" fill="#8e7c64"/>
+    <path d="M${x-14} ${y-40} Q${x-6} ${y-98} ${x+w/2} ${y-104} Q${x+w+6} ${y-98} ${x+w+14} ${y-40} Z" fill="#7a5a2c"/><path d="M${x-14} ${y-40} Q${x+w/2} ${y-30} ${x+w+14} ${y-40}" stroke="#5a3f1c" stroke-width="6" fill="none"/>
+    <rect x="${x+w*.62}" y="${y-30}" width="16" height="30" fill="#2a1d14"/>
+    ${lit?`<rect x="${x+w*.25-4}" y="${y-34}" width="22" height="18" fill="#ffb34a" opacity=".7" filter="url(#${p}glow)"/>`:''}<rect x="${x+w*.25}" y="${y-30}" width="14" height="12" fill="${lit?'#ffcf6a':'#2a1d14'}"/></g>`;
+  s += hut(960,668,110,1) + hut(1050,688,96,0) + hut(1360,676,120,1) + hut(1470,692,100,0) + hut(560,680,110,1) + hut(250,690,100,0);
+  s += hedge(720,14,'#141a0f',18,20);
+  // Paysans levés, fourches et faux
+  const peas = (x,y,k,tool) => `<g transform="translate(${x} ${y}) scale(${k})" fill="#0a0807" stroke="#0a0807">
+    <ellipse cx="0" cy="-92" rx="22" ry="5"/><rect x="-11" y="-104" width="22" height="12" rx="3"/><circle cx="0" cy="-80" r="10"/>
+    <path d="M-16 -68 L16 -68 L20 -10 L-20 -10Z"/><path d="M-12 -10 L-14 30 L-4 30 L0 -6 L4 30 L14 30 L12 -10Z"/>
+    <path d="M14 -60 L34 -96" stroke-width="7" stroke-linecap="round"/>
+    ${tool==='f' ? `<path d="M10 -40 L56 -170" stroke-width="5"/><path d="M48 -168 L58 -196 M56 -165 L68 -192 M64 -162 L78 -188" stroke-width="4" stroke-linecap="round"/>` : `<path d="M8 -36 L44 -176" stroke-width="5"/><path d="M44 -176 Q10 -190 -26 -168 Q8 -176 40 -166Z" stroke-width="2"/>`}
+  </g>`;
+  s += peas(940,880,1.2,'f') + peas(1050,900,1.35,'s') + peas(1400,890,1.3,'f') + peas(1500,905,1.1,'s') + peas(180,880,1.2,'s') + peas(320,900,1.1,'f') + peas(640,895,1.25,'f');
+  // Braises
+  for (let i=0;i<30;i++){ const ex=r()*1600, ey=560+r()*300, d=(5+r()*6).toFixed(1), b=(-r()*8).toFixed(1);
+    s += `<circle cx="${ex.toFixed(0)}" cy="${ey.toFixed(0)}" r="${(1+r()*2).toFixed(1)}" fill="#ffb34a"><animate attributeName="cy" from="${ey.toFixed(0)}" to="${(ey-360).toFixed(0)}" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></circle>`; }
+  return s;
+}
+
+/* ============ SCÈNE 8 — LE BOCAGE MAUDIT ============ */
+function bocageScene(p){
+  const r = rng(1794); let s = `<defs>
+    <linearGradient id="${p}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04040e"/><stop offset=".55" stop-color="#151230"/><stop offset="1" stop-color="#2c1a3a"/></linearGradient>
+    <radialGradient id="${p}moon" cx="1240" cy="220" r="150" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff8ea"/><stop offset=".8" stop-color="#ead9c2"/><stop offset="1" stop-color="#c9b39c"/></radialGradient>
+    <linearGradient id="${p}rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3348"/><stop offset="1" stop-color="#0d0b14"/></linearGradient>
+    <filter id="${p}glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="${p}big" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="44"/></filter>
+    <filter id="${p}fog" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>`;
+  s += `<rect width="1600" height="900" fill="url(#${p}sky)"/>`;
+  for (let i=0;i<110;i++) s += `<circle cx="${(r()*1600).toFixed(0)}" cy="${(r()*520).toFixed(0)}" r="${(.4+r()*1.2).toFixed(2)}" fill="#fff" opacity="${(.15+r()*.6).toFixed(2)}"/>`;
+  s += `<circle cx="1240" cy="220" r="250" fill="#c9b8ff" opacity=".28" filter="url(#${p}big)"/><circle cx="1240" cy="220" r="150" fill="url(#${p}moon)"/>`;
+  for (const [x,y,rr] of [[1190,180,22],[1290,260,30],[1270,160,12],[1205,270,16]]) s += `<circle cx="${x}" cy="${y}" r="${rr}" fill="#cdb79e" opacity=".5"/>`;
+  s += `<path d="M1000 300 Q1120 280 1240 298 Q1360 312 1490 294 L1490 308 Q1360 328 1240 314 Q1120 298 1000 318Z" fill="#151230" opacity=".85"/>`;
+  // Chouette blanche
+  s += `<g transform="translate(1130 150) rotate(-10)"><path d="M0 0 C-30 -26 -80 -30 -118 -8 C-86 -10 -60 0 -44 12 C-70 10 -88 18 -100 30 C-60 22 -30 26 -12 18 Z M0 0 C30 -26 80 -30 118 -8 C86 -10 60 0 44 12 C70 10 88 18 100 30 C60 22 30 26 12 18 Z" fill="#f4f1ea"/><ellipse cx="0" cy="10" rx="16" ry="22" fill="#f4f1ea"/><path d="M-11 0 Q0 -8 11 0 Q0 12 -11 0Z" fill="#e8dcc8"/><circle cx="-5" cy="2" r="2.2" fill="#1a1020"/><circle cx="5" cy="2" r="2.2" fill="#1a1020"/></g>`;
+  // Chapelle en ruine sur la colline
+  s += `<path d="M0 640 C250 560 520 600 760 540 C980 480 1180 470 1340 430 C1460 400 1560 420 1600 430 L1600 900 L0 900Z" fill="#16122a"/>`;
+  s += `<g fill="#0e0b1c"><path d="M1380 440 L1380 300 L1420 258 L1460 300 L1460 330 L1475 318 L1475 440Z"/><path d="M1480 440 L1480 360 L1500 372 L1512 350 L1530 380 L1530 440Z"/><rect x="1415" y="226" width="6" height="34"/><rect x="1406" y="236" width="24" height="5"/></g>`;
+  s += `<path d="M1404 380 L1404 336 A16 16 0 0 1 1436 336 L1436 380Z" fill="#ff9a3a" opacity=".85" filter="url(#${p}glow)"/><path d="M1404 380 L1404 336 A16 16 0 0 1 1436 336 L1436 380Z" fill="#ffc06a"/>`;
+  // Arbres tordus
+  function tree(x,y,len,w,ang,d,col){ let o=''; const x2=x+Math.cos(ang)*len, y2=y+Math.sin(ang)*len;
+    o += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} Q${((x+x2)/2+(r()-.5)*20).toFixed(1)} ${((y+y2)/2).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" fill="none"/>`;
+    if (d>0){ const n = 2+(r()<.3?1:0); for (let k=0;k<n;k++) o += tree(x2,y2,len*(.6+r()*.2),w*.6,ang+(-.8+1.6*(k+r()*.5)/n),d-1,col); } return o; }
+  s += tree(960,700,150,24,-Math.PI/2-.25,6,'#0c0918') + tree(1520,720,170,26,-Math.PI/2+.2,6,'#0c0918') + tree(380,720,160,24,-Math.PI/2+.1,6,'#0c0918');
+  // Soldats bleus au loin
+  for (const [x,y,k] of [[560,640,.7],[640,650,.75],[720,630,.65],[300,660,.8]]) s += `<g transform="translate(${x} ${y}) scale(${k})" fill="#0b0a16"><path d="M-22 -86 Q0 -104 22 -86 L18 -80 L-18 -80Z"/><circle cx="0" cy="-72" r="9"/><path d="M-14 -62 L14 -62 L16 -10 L-16 -10Z"/><path d="M-12 -10 L-12 26 L-3 26 L0 -2 L3 26 L12 26 L12 -10Z"/><path d="M14 -56 L22 -150" stroke="#0b0a16" stroke-width="4"/><circle cx="-4" cy="-73" r="1.6" fill="#ff3b30"/><circle cx="4" cy="-73" r="1.6" fill="#ff3b30"/></g>`;
+  // Brume
+  s += `<g filter="url(#${p}fog)" fill="#8f86c9">`; for (let i=0;i<8;i++) s += `<ellipse cx="${(i*220+r()*60).toFixed(0)}" cy="${(660+r()*60).toFixed(0)}" rx="${(220+r()*100).toFixed(0)}" ry="30" opacity=".12"/>`; s += `</g>`;
+  // Rocher où se tient le héros
+  s += `<path d="M1010 900 L1030 720 Q1060 690 1120 692 L1300 690 Q1370 692 1400 720 L1420 900Z" fill="url(#${p}rock)"/>`;
+  s += `<path d="M1030 720 Q1060 690 1120 692 L1300 690 Q1370 692 1400 720" stroke="#8a86c9" stroke-width="3" fill="none" opacity=".55"/>`;
+  s += `<g stroke="#0a0812" stroke-width="2" opacity=".6"><path d="M1100 700 L1092 760 M1210 694 L1220 780 M1330 700 L1318 770"/></g>`;
+  // Mathurin et sa faux
+  s += `<g>
+    <path d="M1228 520 Q1300 540 1330 580 Q1296 566 1262 566 Z" fill="#c0161f"/>
+    <path d="M1160 700 L1290 400" stroke="#2a1d14" stroke-width="9" stroke-linecap="round"/>
+    <path d="M1290 400 Q1230 350 1140 372 Q1218 362 1278 420 Z" fill="#d6dce4"/><path d="M1290 400 Q1230 350 1140 372" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>
+    <path d="M1188 690 L1196 610 L1214 610 L1212 690 Z M1226 690 L1222 610 L1240 610 L1250 690 Z" fill="#0b0912"/>
+    <path d="M1180 616 L1186 520 Q1214 506 1242 520 L1250 616 Z" fill="#0b0912"/>
+    <path d="M1186 524 L1172 600 L1186 604 L1198 540 Z" fill="#0b0912"/>
+    <path d="M1240 528 L1268 560 L1276 548 L1250 518 Z" fill="#0b0912"/>
+    <circle cx="1214" cy="494" r="18" fill="#0b0912"/>
+    <ellipse cx="1214" cy="480" rx="38" ry="8" fill="#0b0912"/><path d="M1196 480 Q1196 456 1214 454 Q1232 456 1232 480Z" fill="#0b0912"/>
+    <path d="M1206 550 q8 -10 16 0 q-8 12 -8 14 q0 -2 -8 -14Z" fill="#e0242f"/>
+    <path d="M1250 520 L1250 616 M1242 520 Q1236 470 1232 480 M1232 478 Q1226 456 1214 454" stroke="#cfd6ff" stroke-width="2.5" fill="none" opacity=".75"/>
+    <path d="M1172 600 L1186 524" stroke="#cfd6ff" stroke-width="2" opacity=".4"/>
+  </g>`;
+  // Lucioles
+  for (let i=0;i<22;i++){ const fx=900+r()*700, fy=480+r()*360, d=(2+r()*3).toFixed(1); s += `<circle cx="${fx.toFixed(0)}" cy="${fy.toFixed(0)}" r="2.2" fill="#ffd27a"><animate attributeName="opacity" values="0;1;0" dur="${d}s" begin="${(-r()*3).toFixed(1)}s" repeatCount="indefinite"/></circle>`; }
   return s;
 }
 
