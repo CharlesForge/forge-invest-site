@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#08080b" />
 <title>Forge — Arcade</title>
-<meta name="description" content="Forge Arcade — Sudocus, Le Bocage Maudit, Tocsin, Neptune, Le Manoir de Mortecouille, Céleste : Poussette de combat, Templier 3188, Nitro 89, Cassinity : des jeux à lancer directement dans le navigateur, sur mobile comme sur PC." />
+<meta name="description" content="Forge Arcade — Marge ou crève, Sudocus, Le Bocage Maudit, Tocsin, Neptune, Le Manoir de Mortecouille, Céleste : Poussette de combat, Templier 3188, Nitro 89, Cassinity : des jeux à lancer directement dans le navigateur, sur mobile comme sur PC." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IM+Fell+English+SC&family=Limelight&family=Pirata+One&family=Fredoka:wght@600;700&family=Orbitron:wght@700;900&family=Cinzel:wght@700;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400;1,9..144,600&family=Inter+Tight:wght@400;500;600;700&family=Monoton&family=Russo+One&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IM+Fell+English+SC&family=Limelight&family=Pirata+One&family=Fredoka:wght@600;700&family=Orbitron:wght@700;900&family=Cinzel:wght@700;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400;1,9..144,600&family=Inter+Tight:wght@400;500;600;700&family=Monoton&family=Oswald:wght@500;700&family=Russo+One&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#08080b;
@@ -134,8 +134,15 @@
     text-shadow:0 3px 0 #8e2219,0 0 26px rgba(227,176,75,.45)}
   .t-sud i{font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-size:.24em;letter-spacing:.04em;color:#e3b04b;margin-top:.35em;text-shadow:0 2px 8px #000}
   .hero-title .t-sud{font-size:clamp(56px,8.4vw,116px)}
-  .poster .ptitle .t-sud{font-size:clamp(38px,3.3vw,50px)}
+  .poster .ptitle .t-sud{font-size:clamp(30px,2.6vw,40px)}
   .m-head .t-sud{font-size:clamp(42px,6.8vw,74px)}
+  .t-moc{font-family:"Oswald","Arial Narrow",sans-serif;font-weight:700;color:#f4f1ea;letter-spacing:.04em;text-transform:uppercase;display:inline-flex;flex-direction:column;line-height:.95;
+    text-shadow:0 2px 24px rgba(0,0,0,.7)}
+  .t-moc i{font-family:"Oswald","Arial Narrow",sans-serif;font-style:normal;font-weight:500;font-size:.24em;letter-spacing:.42em;color:#c9a75c;margin-top:.6em;padding-top:.5em;border-top:2px solid #c9a75c;align-self:flex-start}
+  .hero-title .t-moc{font-size:clamp(52px,7.4vw,104px)}
+  .poster .ptitle .t-moc{font-size:clamp(32px,2.8vw,42px)}
+  .poster .ptitle .t-moc i{align-self:center}
+  .m-head .t-moc{font-size:clamp(38px,6vw,66px)}
   .hero-title .t-nitro{font-size:clamp(46px,7vw,92px)}
   .hero-title .t-cass{font-size:clamp(56px,8vw,112px)}
   .hero-title .t-temp{font-size:clamp(46px,6.6vw,88px)}
@@ -279,6 +286,26 @@
    ============================================================ */
 const GAMES = [
   {
+    id: "margeoucreve",
+    url: "/margeoucreve/",
+    title: '<span class="t-moc">Marge ou crève<i>The Corporate War Game</i></span>',
+    name: "Marge ou crève",
+    genre: "Stratégie d'entreprise",
+    tagline: "Un seul juge : l'actionnaire",
+    year: "2026",
+    badge: "Nouveauté",
+    short: "À 29 ans, Margo Pinch hérite d'un groupe industriel coté. Le conseil lui laisse huit exercices pour créer plus de valeur que ses trois rivaux. Margo, c'est vous.",
+    long: [
+      "Prix, marketing, production, usines, R&D, dette, rachats d'actions, acquisitions. Chaque année, lisez le cycle, pesez les rumeurs du banquier et prenez trois grandes décisions. Vos rivaux, pilotés par l'IA, partent avec exactement les mêmes armes.",
+      "Biscuits sous marque de distributeur ou pompes de running, hausse des taux, krach, grève, cyberattaque à trancher en soixante secondes. Au bout de huit ans, un seul juge : le cours de bourse plus les dividendes."
+    ],
+    feats: ["mobile", "pc", "solo"],
+    facts: { Genre: "Business game · stratégie et finance", Contenu: "8 exercices · 3 rivaux IA · 2 secteurs", "Difficulté": "Étudiant · Analyste · Associé" },
+    univers: { label: "Envie de diriger", sub: "Cycles, rivaux, valeur actionnariale" },
+    accent: "#c9a75c",
+    scene: margeScene
+  },
+  {
     id: "sudocus",
     url: "/sudocus/",
     title: '<span class="t-sud">Sudocus<i>le casse-tête de la XIIIe légion</i></span>',
@@ -326,7 +353,6 @@ const GAMES = [
     genre: "Gestion et stratégie",
     tagline: "Le village se lève",
     year: "2026",
-    badge: "Nouveauté",
     short: "Bocage vendéen, 1793. Faites prospérer votre village, labourez, élevez, vendez au bourg. Et quand les colonnes infernales approchent, sonnez le tocsin : vos paysans prennent les armes.",
     long: [
       "Quarante-cinq bâtiments et une trentaine de ressources, du blé au vin des Fiefs, des sabots aux cierges. Gardez vos familles nourries et le moral haut, et cachez le curé réfractaire quand les Bleus rôdent.",
@@ -456,7 +482,7 @@ const GAMES = [
 ];
 
 // Ordre d'affichage (affiches numérotées, carrousel)
-const ORDER = ["sudocus","bocagemaudit","tocsin","neptune","mortecouille","poussette","templier3188","nitro89","cassinity"];
+const ORDER = ["margeoucreve","sudocus","bocagemaudit","tocsin","neptune","mortecouille","poussette","templier3188","nitro89","cassinity"];
 GAMES.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
 /* ---------- Icônes ---------- */
@@ -1093,6 +1119,59 @@ function sudocusScene(p){
   </g>`;
   // Poussière dorée
   for (let i=0;i<26;i++){ const fx=r()*1600, fy=380+r()*420, d=(3+r()*4).toFixed(1); s += `<circle cx="${fx.toFixed(0)}" cy="${fy.toFixed(0)}" r="${(1+r()*1.6).toFixed(1)}" fill="#ffe3a0"><animate attributeName="opacity" values="0;.9;0" dur="${d}s" begin="${(-r()*4).toFixed(1)}s" repeatCount="indefinite"/></circle>`; }
+  return s;
+}
+
+
+/* ============ SCÈNE 10 — MARGE OU CRÈVE (corporate noir) ============ */
+function margeScene(p){
+  const r = rng(2027); let s = `<defs>
+    <linearGradient id="${p}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070b"/><stop offset=".7" stop-color="#101a2e"/><stop offset="1" stop-color="#1b2a44"/></linearGradient>
+    <linearGradient id="${p}floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1019"/><stop offset="1" stop-color="#030406"/></linearGradient>
+    <linearGradient id="${p}tbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d14"/><stop offset="1" stop-color="#120c08"/></linearGradient>
+    <filter id="${p}glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="${p}big" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>`;
+  s += `<rect width="1600" height="900" fill="url(#${p}sky)"/>`;
+  s += `<ellipse cx="1150" cy="560" rx="520" ry="120" fill="#c9a75c" opacity=".12" filter="url(#${p}big)"/>`;
+  // Graphique boursier dans le ciel
+  s += `<g stroke="#24324a" stroke-width="1" opacity=".7">`; for (let y=120;y<=360;y+=60) s += `<line x1="0" y1="${y}" x2="1600" y2="${y}"/>`; s += `</g>`;
+  let pts = [], v = 300;
+  for (let x=0; x<=1600; x+=40){ v += (r()-.42)*46; if (x>980 && x<1120) v += 26; if (x>=1120) v -= 18; v = Math.max(110, Math.min(350, v)); pts.push([x, v]); }
+  const poly = pts.map(q=>q.join(',')).join(' ');
+  s += `<polyline points="${poly}" fill="none" stroke="#c9a75c" stroke-width="8" opacity=".35" filter="url(#${p}glow)"/><polyline points="${poly}" fill="none" stroke="#e3cf9a" stroke-width="3"/>`;
+  const dip = pts.filter(q=>q[0]>=960 && q[0]<=1140).map(q=>q.join(',')).join(' ');
+  s += `<polyline points="${dip}" fill="none" stroke="#d0564c" stroke-width="3.5"/>`;
+  // Tours de la Défense
+  let x = -20;
+  while (x < 1620){ const w = 50+r()*80, h = 150+r()*300, top = 620-h;
+    s += `<rect x="${x.toFixed(0)}" y="${top.toFixed(0)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}" fill="${r()<.5?'#0d1422':'#111a2b'}" stroke="#24324a" stroke-width="1"/>`;
+    for (let yy=top+10; yy<610; yy+=14) for (let xx=x+7; xx<x+w-8; xx+=11) if (r() < .32) s += `<rect x="${xx.toFixed(0)}" y="${yy.toFixed(0)}" width="5" height="6" fill="#c9a75c" opacity="${(.3+r()*.6).toFixed(2)}"/>`;
+    x += w + 6 + r()*10; }
+  s += `<g transform="translate(1330 470)"><path d="M0 0h150v150H0z M22 22v128h106V22z" fill="#1c2638" fill-rule="evenodd" stroke="#5d6b7e" stroke-width="2"/><path d="M22 22h106" stroke="#c9a75c" stroke-width="2" opacity=".7"/></g>`;
+  // Baie vitrée du dernier étage
+  s += `<g fill="#05070b">`; for (const mx of [880, 1080, 1320, 1530]) s += `<rect x="${mx-8}" y="0" width="16" height="660"/>`; s += `<rect x="0" y="0" width="1600" height="22"/></g>`;
+  // Bandeau boursier
+  s += `<rect x="0" y="626" width="1600" height="34" fill="#06080c" opacity=".92"/><path d="M0 626H1600" stroke="#c9a75c" stroke-opacity=".6"/>`;
+  const tick = [["PINCH","+4,2"],["STRIDEX","−1,8"],["KINETRA","+0,6"],["VÉLOCIS","−3,1"],["BISCOR","+1,4"],["VALMEUNIER","−0,9"],["ARDÉLIS","+2,7"],["CAC 40","−0,4"]];
+  let tx = 10; s += `<g font-family="Oswald, 'Arial Narrow', sans-serif" font-size="17" letter-spacing="1.5">`;
+  for (let k=0;k<12;k++){ const [n,c] = tick[k%tick.length], up = c[0]==='+'; s += `<text x="${tx}" y="650" fill="#ece8df">${n}</text><text x="${tx + n.length*11 + 10}" y="650" fill="${up?'#6fbf8e':'#d0564c'}">${up?'▲':'▼'} ${c} %</text>`; tx += n.length*11 + 110; }
+  s += `</g>`;
+  // Sol et table du conseil
+  s += `<rect x="0" y="660" width="1600" height="240" fill="url(#${p}floor)"/>`;
+  s += `<path d="M760 900 L980 712 H1420 L1640 900 Z" fill="url(#${p}tbl)" stroke="#c9a75c" stroke-opacity=".45" stroke-width="2"/>`;
+  for (const [cx,cy,k] of [[1000,720,.8],[1100,712,.75],[1300,712,.75],[1400,720,.8],[930,780,1],[1470,780,1]]) s += `<path transform="translate(${cx} ${cy}) scale(${k})" d="M-22 0 V-46 Q-22 -58 -10 -58 H10 Q22 -58 22 -46 V0Z" fill="#06080c"/>`;
+  // Margo Pinch, de dos, face à la ville
+  s += `<g>
+    <path d="M1162 724 L1170 600 L1186 600 L1190 724 Z M1210 724 L1214 600 L1230 600 L1238 724 Z" fill="#07090d"/>
+    <path d="M1150 610 L1158 470 Q1200 448 1242 470 L1250 610 Q1200 622 1150 610 Z" fill="#0b0f16"/>
+    <path d="M1158 470 L1136 560 L1150 566 L1168 500 Z M1242 470 L1264 560 L1250 566 L1232 500 Z" fill="#0b0f16"/>
+    <rect x="1190" y="430" width="20" height="24" fill="#0b0f16"/>
+    <ellipse cx="1200" cy="410" rx="24" ry="28" fill="#0b0f16"/>
+    <path d="M1174 414 Q1170 378 1200 376 Q1230 378 1226 414 L1228 440 Q1200 446 1172 440 Z" fill="#05070b"/>
+    <path d="M1242 470 L1250 610 M1226 400 Q1230 420 1228 440" stroke="#c9a75c" stroke-width="2" fill="none" opacity=".7"/>
+    <path d="M1158 470 L1150 610" stroke="#5d6b7e" stroke-width="1.5" fill="none" opacity=".6"/>
+  </g>`;
   return s;
 }
 
