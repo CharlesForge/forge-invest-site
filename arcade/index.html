@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#08080b" />
 <title>Forge — Arcade</title>
-<meta name="description" content="Forge Arcade — Le Bocage Maudit, Tocsin, Neptune, Le Manoir de Mortecouille, Céleste : Poussette de combat, Templier 3188, Nitro 89, Cassinity : des jeux à lancer directement dans le navigateur, sur mobile comme sur PC." />
+<meta name="description" content="Forge Arcade — Sudocus, Le Bocage Maudit, Tocsin, Neptune, Le Manoir de Mortecouille, Céleste : Poussette de combat, Templier 3188, Nitro 89, Cassinity : des jeux à lancer directement dans le navigateur, sur mobile comme sur PC." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IM+Fell+English+SC&family=Limelight&family=Pirata+One&family=Fredoka:wght@600;700&family=Orbitron:wght@700;900&family=Cinzel:wght@700;900&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400;1,9..144,600&family=Inter+Tight:wght@400;500;600;700&family=Monoton&family=Russo+One&display=swap" rel="stylesheet" />
@@ -130,6 +130,12 @@
   .poster .ptitle .t-toc{font-size:clamp(48px,4.2vw,62px)}
   .m-head .t-boc{font-size:clamp(42px,6.6vw,72px)}
   .m-head .t-toc{font-size:clamp(46px,7.4vw,80px)}
+  .t-sud{font-family:"Cinzel",serif;font-weight:900;color:#f5efe4;letter-spacing:.06em;display:inline-flex;flex-direction:column;line-height:.95;
+    text-shadow:0 3px 0 #8e2219,0 0 26px rgba(227,176,75,.45)}
+  .t-sud i{font-family:"Fraunces",serif;font-style:italic;font-weight:400;font-size:.24em;letter-spacing:.04em;color:#e3b04b;margin-top:.35em;text-shadow:0 2px 8px #000}
+  .hero-title .t-sud{font-size:clamp(56px,8.4vw,116px)}
+  .poster .ptitle .t-sud{font-size:clamp(38px,3.3vw,50px)}
+  .m-head .t-sud{font-size:clamp(42px,6.8vw,74px)}
   .hero-title .t-nitro{font-size:clamp(46px,7vw,92px)}
   .hero-title .t-cass{font-size:clamp(56px,8vw,112px)}
   .hero-title .t-temp{font-size:clamp(46px,6.6vw,88px)}
@@ -231,13 +237,13 @@
 <body>
 
 <header class="bar" id="bar">
-  <a class="brand" href="index.html" aria-label="Forge — accueil">
+  <a class="brand" href="/" aria-label="Forge — accueil">
     <span class="mark">Forge</span><span class="sub">Arcade</span>
   </a>
   <nav>
     <a href="#affiche">À l'affiche</a>
     <a href="#univers" class="hide-sm">Univers</a>
-    <a href="index.html">Forge ↗</a>
+    <a href="/">Forge ↗</a>
   </nav>
 </header>
 
@@ -261,7 +267,7 @@
 
 <footer>
   <span>Forge Arcade · Jeux jouables directement dans le navigateur — iPhone, Android, PC.</span>
-  <a href="index.html">← Retour à Forge</a>
+  <a href="/">← Retour à Forge</a>
 </footer>
 
 <dialog id="modal" aria-label="Fiche du jeu"></dialog>
@@ -272,6 +278,26 @@
    fonction de scène (ou réutiliser une existante).
    ============================================================ */
 const GAMES = [
+  {
+    id: "sudocus",
+    url: "/sudocus/",
+    title: '<span class="t-sud">Sudocus<i>le casse-tête de la XIIIe légion</i></span>',
+    name: "Sudocus",
+    genre: "Casse-tête",
+    tagline: "Un bouclier par cohorte",
+    year: "2026",
+    badge: "Nouveauté",
+    short: "Le centurion Pinaillus a une règle : un bouclier par ligne, par colonne et par cohorte de couleur, et jamais deux boucliers qui se touchent. Dressez le camp sans vous faire décimer.",
+    long: [
+      "De la Gaule chevelue au Triomphe à Rome, trente-trois camps à dresser sur des terrains de plus en plus grands et retors. Quand vous séchez, les augures lisent le vol des oiseaux et plantent un bouclier pour vous.",
+      "En partie libre, choisissez la taille du terrain et la sévérité du centurion, de Recrue à Empereur, sablier compris. Et chaque jour, une nouvelle corvée vous attend."
+    ],
+    feats: ["mobile", "pc", "solo"],
+    facts: { Genre: "Casse-tête logique (façon Queens)", Contenu: "33 camps · partie libre · corvée du jour", "Difficulté": "De Recrue à Empereur" },
+    univers: { label: "Envie de cogiter", sub: "Logique, boucliers, centurion bougon" },
+    accent: "#e3b04b",
+    scene: sudocusScene
+  },
   {
     id: "bocagemaudit",
     url: "/bocage-maudit/",
@@ -320,7 +346,6 @@ const GAMES = [
     genre: "Course anti-gravité",
     tagline: "Vitesse terminale",
     year: "2026",
-    badge: "Nouveauté",
     short: "Trente circuits, six coupes, cinq machines. Inclinez l'iPhone pour piloter votre bolide anti-gravité, de Port Azur jusqu'au fond de la Fosse des Mariannes.",
     long: [
       "Lave qui vide votre énergie, verglas au bord du vide, mines sur la piste, tempêtes de sable et portes coulissantes. Chaque circuit a son piège, et la moindre sortie de piste se paie cher.",
@@ -340,7 +365,6 @@ const GAMES = [
     genre: "Enquête criminelle",
     tagline: "Quatre jours pour la vérité",
     year: "2026",
-    badge: "Nouveauté",
     short: "Mars 1952, près de Luçon. Le comte Barnabé de Mortecouille est mort d'une chute, dit-on. Sa nièce Hélène n'y croit pas et télégraphie au détective Brunet. Vous avez quatre jours.",
     long: [
       "Une comtesse en deuil, deux héritiers aux abois, un notaire trop aimable, un majordome qui voit tout et une bonne qui sursaute pour un rien. Chacun a ses heures, ses habitudes et ses secrets.",
@@ -354,13 +378,12 @@ const GAMES = [
   },
   {
     id: "poussette",
-    url: "poussette-celeste.html",
+    url: "/poussette-celeste.html",
     title: '<span class="t-pous">Céleste<em>Poussette de combat</em></span>',
     name: "Céleste : Poussette de combat",
     genre: "Shoot'em up",
     tagline: "Dégagez le trottoir",
     year: "2026",
-    badge: "Nouveauté",
     short: "Céleste a décidé que la promenade se ferait à sa façon. Dans sa poussette de combat, elle se fraie un chemin à travers la rue, le supermarché, l'église, le square des nounous et le parc.",
     long: [
       "Un shoot'em up vertical où tout le quartier vous tire dessus : passants pressés, caddies fous, paroissiennes qui font « Chut ! » et nounous en patrouille. Ramassez les biberons pour gonfler votre tir, le doudou pour vous protéger, et gardez une sieste atomique pour les coups durs.",
@@ -393,7 +416,7 @@ const GAMES = [
   },
   {
     id: "cassinity",
-    url: "cassinity.html",
+    url: "/cassinity.html",
     title: '<span class="t-cass">Cassinity<small>Le jeu de géographie</small></span>',
     name: "Cassinity",
     genre: "Quiz de géographie",
@@ -433,7 +456,7 @@ const GAMES = [
 ];
 
 // Ordre d'affichage (affiches numérotées, carrousel)
-const ORDER = ["bocagemaudit","tocsin","neptune","mortecouille","poussette","templier3188","nitro89","cassinity"];
+const ORDER = ["sudocus","bocagemaudit","tocsin","neptune","mortecouille","poussette","templier3188","nitro89","cassinity"];
 GAMES.sort((a,b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
 /* ---------- Icônes ---------- */
@@ -992,6 +1015,84 @@ function bocageScene(p){
   </g>`;
   // Lucioles
   for (let i=0;i<22;i++){ const fx=900+r()*700, fy=480+r()*360, d=(2+r()*3).toFixed(1); s += `<circle cx="${fx.toFixed(0)}" cy="${fy.toFixed(0)}" r="2.2" fill="#ffd27a"><animate attributeName="opacity" values="0;1;0" dur="${d}s" begin="${(-r()*3).toFixed(1)}s" repeatCount="indefinite"/></circle>`; }
+  return s;
+}
+
+
+/* ============ SCÈNE 9 — SUDOCUS (camp romain) ============ */
+function sudocusScene(p){
+  const r = rng(13); let s = `<defs>
+    <linearGradient id="${p}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e1726"/><stop offset=".5" stop-color="#9c4430"/><stop offset="1" stop-color="#f2b35c"/></linearGradient>
+    <linearGradient id="${p}sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98a52"/><stop offset="1" stop-color="#4a3020"/></linearGradient>
+    <linearGradient id="${p}scu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e1812"/><stop offset=".5" stop-color="#b52d20"/><stop offset="1" stop-color="#6e1812"/></linearGradient>
+    <filter id="${p}glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="${p}big" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>`;
+  s += `<rect width="1600" height="900" fill="url(#${p}sky)"/>`;
+  s += `<circle cx="1200" cy="410" r="200" fill="#ffd27a" opacity=".55" filter="url(#${p}big)"/><circle cx="1200" cy="420" r="90" fill="#ffe3a0"/>`;
+  // Aqueduc
+  let aq = `M-20 330 H1620 V425 H-20 Z `;
+  for (let x=-10; x<1610; x+=64) aq += `M${x+10} 425 L${x+10} 382 A22 22 0 0 1 ${x+54} 382 L${x+54} 425 Z `;
+  s += `<path d="${aq}" fill="#5a2c22" fill-rule="evenodd" opacity=".85"/><rect x="-20" y="322" width="1640" height="10" fill="#4a231b" opacity=".85"/>`;
+  // Tentes de la légion
+  const tent = (x,y,k) => `<g transform="translate(${x} ${y}) scale(${k})"><polygon points="-40,0 0,-34 40,0" fill="#e8d8b8"/><polygon points="0,-34 40,0 52,-6 14,-38" fill="#b9a27c"/><path d="M-6 0 L0 -20 L6 0Z" fill="#5a2c22"/></g>`;
+  for (let i=0;i<14;i++){ const x = 40+i*115+(r()-.5)*20; if (Math.abs(x-1200) < 260) continue; s += tent(x, 452+(i%2)*10, .9+r()*.2); }
+  // Palissade
+  s += `<g fill="#3a2418">`; for (let x=-10;x<1620;x+=18) s += `<polygon points="${x},440 ${x+8},414 ${x+16},440"/>`; s += `<rect x="-10" y="438" width="1630" height="10"/></g>`;
+  s += `<rect x="0" y="446" width="1600" height="454" fill="url(#${p}sand)"/>`;
+  // Le terrain : grille de cohortes en perspective
+  const N = 6, map = ["aaabbc","aabbcc","dabbcc","ddeefc","deeeff","ddefff"], SOL = [1,3,5,0,2,4];
+  const COL = {a:'#c8693e',b:'#7d8f4e',c:'#d9a441',d:'#5f7896',e:'#e9dcc3',f:'#8a5a8f'};
+  const yF=470, yN=760, wF=360, wN=820, cx=1200;
+  const pt = (u,v) => { const t = Math.pow(v,1.15); const y = yF + (yN-yF)*t, w = wF + (wN-wF)*t; return [cx - w/2 + w*u, y]; };
+  s += `<polygon points="${pt(0,0)} ${pt(1,0)} ${pt(1,1)} ${pt(0,1)}" transform="translate(0 14)" fill="#000" opacity=".35" filter="url(#${p}glow)"/>`;
+  for (let i=0;i<N;i++) for (let j=0;j<N;j++){
+    const q = [pt(j/N,i/N),pt((j+1)/N,i/N),pt((j+1)/N,(i+1)/N),pt(j/N,(i+1)/N)];
+    s += `<polygon points="${q.map(a=>a.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${COL[map[i][j]]}" stroke="#2b1a12" stroke-width="1.5" stroke-opacity=".5"/>`;
+  }
+  // Bords épais entre cohortes
+  s += `<g stroke="#2b1a12" stroke-width="4" stroke-linecap="round">`;
+  for (let i=0;i<N;i++) for (let j=0;j<N;j++){
+    if (j<N-1 && map[i][j]!==map[i][j+1]){ const a=pt((j+1)/N,i/N), b=pt((j+1)/N,(i+1)/N); s += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`; }
+    if (i<N-1 && map[i][j]!==map[i+1][j]){ const a=pt(j/N,(i+1)/N), b=pt((j+1)/N,(i+1)/N); s += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`; }
+  }
+  s += `<polygon points="${pt(0,0)} ${pt(1,0)} ${pt(1,1)} ${pt(0,1)}" fill="none" stroke="#e3b04b" stroke-width="5"/></g>`;
+  // Boucliers plantés (scutum), du fond vers l'avant
+  for (let i=0;i<N;i++){
+    const j = SOL[i]; const [bx,by] = pt((j+.5)/N,(i+.72)/N); const k = (wF+(wN-wF)*Math.pow((i+.72)/N,1.15))/wN;
+    s += `<g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) scale(${(k*1.05).toFixed(3)})">
+      <ellipse cx="0" cy="2" rx="30" ry="7" fill="#000" opacity=".35"/>
+      <path d="M-26 0 L-26 -92 Q0 -102 26 -92 L26 0 Q0 8 -26 0Z" fill="url(#${p}scu)" stroke="#e3b04b" stroke-width="4"/>
+      <circle cx="0" cy="-46" r="9" fill="#f3cf6b" stroke="#8a5f1f" stroke-width="2"/>
+      <path d="M0 -84 L0 -58 M0 -34 L0 -8 M-18 -46 L-9 -46 M9 -46 L18 -46" stroke="#f3cf6b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-16 -74 L-6 -60 M16 -74 L6 -60 M-16 -18 L-6 -32 M16 -18 L6 -32" stroke="#f3cf6b" stroke-width="3" stroke-linecap="round"/>
+    </g>`;
+  }
+  // Aigle de la légion et bannière SPQR
+  s += `<g transform="translate(985 0)">
+    <rect x="-4" y="170" width="8" height="300" fill="#3a2418"/>
+    <rect x="-46" y="236" width="92" height="64" fill="#8e2219" stroke="#e3b04b" stroke-width="3"/><path d="M-46 300 l10 14 l10 -14 l10 14 l10 -14 l10 14 l10 -14 l10 14 l10 -14 l12 14" fill="#8e2219" stroke="#e3b04b" stroke-width="2"/>
+    <text x="0" y="278" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="22" fill="#f3cf6b">SPQR</text>
+    <rect x="-30" y="222" width="60" height="6" fill="#e3b04b"/>
+    <path d="M0 150 C-14 150 -18 162 -12 170 L-50 140 C-44 168 -26 182 -10 184 L0 196 L10 184 C26 182 44 168 50 140 L12 170 C18 162 14 150 0 150Z" fill="#f3cf6b" stroke="#8a5f1f" stroke-width="2"/>
+    <circle cx="0" cy="214" r="8" fill="#e3b04b"/>
+  </g>`;
+  // Le centurion Pinaillus, bras croisés
+  s += `<g transform="translate(1440 760) scale(1.25)" fill="#24140e">
+    <path d="M-60 -80 Q-70 -10 -66 0 L66 0 Q70 -10 60 -80 Z" fill="#7a1b14"/>
+    <path d="M-34 0 L-30 -70 L30 -70 L34 0Z"/>
+    <path d="M-40 -150 Q-44 -90 -36 -70 L36 -70 Q44 -90 40 -150 Q0 -166 -40 -150Z" fill="#5b3a26"/>
+    <path d="M-36 -128 L36 -128 M-38 -112 L38 -112 M-37 -96 L37 -96" stroke="#c9a46a" stroke-width="3"/>
+    <path d="M-42 -126 Q0 -104 42 -126 L38 -112 Q0 -94 -38 -112Z" fill="#3a2418"/>
+    <circle cx="0" cy="-182" r="26" fill="#3a2418"/>
+    <path d="M-28 -186 Q0 -222 28 -186 L28 -176 L-28 -176Z" fill="#c9a46a"/>
+    <path d="M-50 -214 Q0 -236 50 -214 Q0 -226 -50 -214Z M-46 -212 Q0 -230 46 -212 L46 -204 Q0 -222 -46 -204Z" fill="#c0261b"/>
+    <path d="M-52 -208 Q0 -238 52 -208 L52 -200 Q0 -228 -52 -200Z" fill="#c0261b"/>
+    <rect x="-3" y="-212" width="6" height="30" fill="#c9a46a"/>
+    <path d="M-14 -180 L-4 -176 M14 -180 L4 -176" stroke="#e8d8b8" stroke-width="3" stroke-linecap="round"/>
+  </g>`;
+  // Poussière dorée
+  for (let i=0;i<26;i++){ const fx=r()*1600, fy=380+r()*420, d=(3+r()*4).toFixed(1); s += `<circle cx="${fx.toFixed(0)}" cy="${fy.toFixed(0)}" r="${(1+r()*1.6).toFixed(1)}" fill="#ffe3a0"><animate attributeName="opacity" values="0;.9;0" dur="${d}s" begin="${(-r()*4).toFixed(1)}s" repeatCount="indefinite"/></circle>`; }
   return s;
 }
 
