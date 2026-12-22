@@ -1522,7 +1522,7 @@ function drawEnd(now){const w=cv.clientWidth,h=cv.clientHeight,E=S.endData;if(!E
  const army=E.win?E.army:[],sc=1.25;army.forEach((u,i)=>{const x=((now/40+i*70)%(w+140))-70,y=h*.86+(i%2)*10,bob=Math.abs(Math.sin(now/110+i))*2;shadow(x+25,y+44,16,4);dspr(SPR[u],x,y-bob,sc,0)});
  if(E.win){const x=((now/40+army.length*70)%(w+140))-70;dspr(HSPR[E.pi],x,h*.83,1.35,0);flag(x+10,h*.83-18,0,now,1)}}
 function stats(){S.st=S.st||{won:0,lost:0,kills:0,caps:0};return S.st}
-function endGame(win){const st=stats(),h=S.hero||{},arts=(S.heroes||[]).reduce((a,x)=>a+(x.arts||[]).length,0),blds=Object.keys(S.town.built||{}).length,d=S.diff==null?1:S.diff;
+function endGame(win){if(S)S._endWin=!!win;const st=stats(),h=S.hero||{},arts=(S.heroes||[]).reduce((a,x)=>a+(x.arts||[]).length,0),blds=Object.keys(S.town.built||{}).length,d=S.diff==null?1:S.diff;
  const mult=[.7,1,1.5][d],base=win?Math.max(1000,6000-S.day*50):0,score=Math.round((base+st.won*60+st.kills*2+st.caps*120+arts*200+blds*80)*mult);
  const rank=!win?(score>2500?'Martyr de la Grande Guerre':'Martyr du bocage'):score<4000?'Capitaine de paroisse':score<7000?'Général de division':score<10000?'Général en chef':'Généralissime de l\'Armée catholique et royale';
  const sc=S.scen!=null?SCEN[S.scen]:null;const army=win?[...new Set((S.heroes||[]).flatMap(x=>x.army.filter(Boolean).map(s=>s.u)))].slice(0,6):[];
@@ -1723,19 +1723,19 @@ const MUS=(()=>{let on=true,cur=null,key=null,next=0,unlocked=false,mapI=0,sting
  try{on=localStorage.getItem('dlr_mus')!=='0'}catch(e){}
  const fade=(a,to,ms,done)=>{const v0=a.volume,t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=v0+(to-v0)*k;if(k<1)setTimeout(st,40);else if(done)done()};st()};
  const play=(k,loop)=>{if(k===key)return;key=k;const old=cur;cur=null;if(old)fade(old,0,900,()=>old.pause());if(!on||!k||miss[k]||!unlocked)return;
-  const a=new Audio('musique/'+k+'.mp3');a.loop=loop!==false;a.volume=0;a.onerror=()=>{miss[k]=1;if(key===k)key=null};a.onended=()=>{if(key===k){key=null;if(k.startsWith('carte'))mapI++}};
+  const a=new Audio('musique/'+k+'.mp3');a.loop=loop!==false;a.volume=0;a.onerror=()=>{miss[k]=1;if(key===k)key=null;if(sting&&sting.k===k)sting=null};a.onended=()=>{if(sting&&sting.k===k)sting=null;if(key===k){key=null;if(k.startsWith('carte'))mapI++}};
   const p=a.play();if(p&&p.catch)p.catch(()=>{});cur=a;fade(a,.55,1000)};
- const want=()=>{if(sting&&performance.now()<sting.until)return[sting.k,false];sting=null;
+ const want=()=>{if(sting&&performance.now()<sting.until&&!miss[sting.k])return[sting.k,false];sting=null;
   if(document.body.classList.contains('ttl'))return['titre'];if(!S)return[null];
   if(mode==='combat'&&C){const ar=Object.keys(C.o.army||{});if(C.o.fort)return['siege'];if(ar.some(k=>MON.includes(k)))return['bestiaire'];return[C.o.eh&&S.Es&&S.Es.includes(C.o.eh)?'combat-2':'combat-1']}
-  if(mode==='town')return['bourg'];if(mode==='end')return[null];
+  if(mode==='town')return['bourg'];if(mode==='end')return[S._endWin?'final':'defaite'];
   const m=$('modal');if(m.style.display==='flex'&&m.querySelector('.story'))return['briefing'];
   if(S.Es&&S.heroes&&S.Es.some(E=>E.alive&&S.heroes.some(h=>Math.hypot(h.x-E.x,h.y-E.y)<8)&&seen(E.x,E.y)))return['menace'];
   return['carte-'+(1+mapI%3),false]};
  addEventListener('pointerdown',()=>{if(!unlocked){unlocked=true;key=null}},{capture:true});
  return{tick(){if(performance.now()<next)return;next=performance.now()+500;const[k,l]=want();play(k,l)},
-  sting(k){sting={k,until:performance.now()+(k==='victoire'?40000:50000)};key=null},
-  toggle(){on=!on;try{localStorage.setItem('dlr_mus',on?'1':'0')}catch(e){}if(!on&&cur){cur.pause();cur=null}key=null;return on},get on(){return on}}})();
+  sting(k){sting={k,until:performance.now()+60000};key=null},
+  get key(){return cur&&!cur.paused?key:null},toggle(){on=!on;try{localStorage.setItem('dlr_mus',on?'1':'0')}catch(e){}if(!on&&cur){cur.pause();cur=null}key=null;return on},get on(){return on}}})();
 /* ---------- Bruitages synthétisés : ambiances (forêt, vent, océan, rivière, feu de camp), galop, armes ---------- */
 const SFX=(()=>{let on=true,ac=null,master=null,beds={},next=0,gal=0,noiseB=null,brownB=null;
  try{on=localStorage.getItem('dlr_sfx')!=='0'}catch(e){}
