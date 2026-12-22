@@ -1723,7 +1723,7 @@ const MUS=(()=>{let on=true,cur=null,key=null,next=0,unlocked=false,mapI=0,sting
  try{on=localStorage.getItem('dlr_mus')!=='0'}catch(e){}
  const fade=(a,to,ms,done)=>{const v0=a.volume,t0=performance.now();const st=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=v0+(to-v0)*k;if(k<1)setTimeout(st,40);else if(done)done()};st()};
  const play=(k,loop)=>{if(k===key)return;key=k;const old=cur;cur=null;if(old)fade(old,0,900,()=>old.pause());if(!on||!k||miss[k]||!unlocked)return;
-  const a=new Audio('musique/'+k+'.mp3');a.loop=loop!==false;a.volume=0;a.onerror=()=>{miss[k]=1;if(key===k)key=null;if(sting&&sting.k===k)sting=null};a.onended=()=>{if(sting&&sting.k===k)sting=null;if(key===k){key=null;if(k.startsWith('carte'))mapI++}};
+  const a=new Audio('musique/'+k+'.mp3');a.loop=loop!==false;a.volume=0;a.onerror=()=>{if(!a._alt){a._alt=1;a.src=k+'.mp3';if(key===k&&on)a.play().catch(()=>{});return}miss[k]=1;if(key===k)key=null;if(sting&&sting.k===k)sting=null};a.onended=()=>{if(sting&&sting.k===k)sting=null;if(key===k){key=null;if(k.startsWith('carte'))mapI++}};
   const p=a.play();if(p&&p.catch)p.catch(()=>{});cur=a;fade(a,.55,1000)};
  const want=()=>{if(sting&&performance.now()<sting.until&&!miss[sting.k])return[sting.k,false];sting=null;
   if(document.body.classList.contains('ttl'))return['titre'];if(!S)return[null];
