@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marge ou crève · The Corporate War Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#07090d;--navy:#0e1626;--navy2:#142036;--steel:#3a4759;--steel2:#5d6b7e;--line:#24324a;--text:#ece8df;--muted:#9aa3b0;--gold:#c9a75c;--gold2:#e3cf9a;--red:#9e2b25;--redt:#d0564c;--green:#4f9a6e;--greent:#6fbf8e;--title:"Oswald","Arial Narrow","Helvetica Neue",sans-serif;--sans:"Inter","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(ellipse at top,#101a2c 0,var(--bg) 60%) fixed}
+#app{max-width:760px;margin:0 auto;padding:0 14px 64px}
+b,strong{font-weight:600}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;margin:0 -14px 18px;padding:10px 14px;background:rgba(7,9,13,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);font-size:14px}
+.topbar .brand{font-family:var(--title);font-weight:600;letter-spacing:.12em;color:var(--gold);font-size:14px;white-space:nowrap}
+.topbar .yr{font-family:var(--title);letter-spacing:.06em;font-size:16px}.topbar small{color:var(--muted);font-family:var(--sans);font-size:12px}
+.topbar .px{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.topbar .up{color:var(--greent)}.topbar .down{color:var(--redt)}
+.topbar .icon{white-space:nowrap;background:none;border:1px solid var(--steel);color:var(--text);border-radius:2px;padding:4px 9px;font:inherit;font-size:13px;cursor:pointer}
+.title,.h{font-family:var(--title);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.title{font-size:30px;margin:4px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.title:after{content:"";display:block;width:56px;height:2px;background:var(--gold);margin-top:10px;margin-bottom:-11px}
+.h{font-size:19px;margin:26px 0 10px;color:var(--gold2)}
+.panel{position:relative;background:var(--navy);border:1px solid var(--line);margin-bottom:12px;overflow:hidden}
+.scene{display:block;width:100%;height:auto;aspect-ratio:400/180}
+.caption{font-family:var(--title);letter-spacing:.04em;font-size:15px;color:var(--text);margin:0 0 12px}
+.sceneP .caption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(5,7,11,.92));border-left:2px solid var(--gold)}
+.page{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.page .panel{margin:0}
+.page .wide{grid-column:1/-1}
+@media (max-width:560px){.page{grid-template-columns:1fr}}
+.msg{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px;border-left:2px solid var(--gold)}
+.msg .portrait{display:block;width:72px;height:auto;border:1px solid var(--line)}
+.mhead{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:600}
+.mtext{font-size:15px}
+.mtext b{color:#fff}
+.nameplate{font-size:12px;color:var(--muted);margin-top:8px}
+.msg.alert{border-left-color:var(--redt)}.msg.alert .mhead{color:var(--redt)}
+.headline{display:block;font-family:var(--title);font-weight:500;font-size:22px;line-height:1.2;letter-spacing:.02em;text-transform:uppercase;color:#fff}
+.btn{font:inherit;font-weight:600;border:1px solid var(--steel2);background:transparent;color:var(--text);border-radius:2px;padding:11px 18px;cursor:pointer;letter-spacing:.04em;touch-action:manipulation;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#0b0d12}
+.btn.primary:hover{background:var(--gold2)}
+.btn.big{font-family:var(--title);font-size:18px;letter-spacing:.1em;text-transform:uppercase;padding:15px 20px;width:100%}
+.btn.ghost{background:transparent}
+.cta{margin:20px 0 8px;display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn{flex:1}
+.box{background:var(--navy);border:1px solid var(--line);padding:14px;margin-bottom:12px}
+.box h3{margin:0 0 10px;font-family:var(--title);font-weight:500;font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.box h4{margin:14px 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.box ul{margin:4px 0;padding-left:18px}
+.box li{margin:5px 0}
+details.box summary{cursor:pointer;font-family:var(--title);letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.hint{color:var(--muted);font-size:13.5px;margin:6px 0}
+.lead{font-weight:500}
+.warn{color:var(--redt);font-weight:600}
+.ok{color:var(--greent);font-weight:600}
+.rumor{border:1px dashed var(--steel2);padding:10px;color:var(--text)}
+.seg{display:flex;border:1px solid var(--steel);border-radius:2px;overflow:hidden;margin-bottom:14px}
+.seg button{flex:1;font:inherit;font-size:14px;font-weight:600;letter-spacing:.04em;border:0;border-left:1px solid var(--steel);background:transparent;color:var(--muted);padding:11px 6px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--navy2);color:var(--gold2);box-shadow:inset 0 -2px 0 var(--gold)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:12px}
+.kpis.small{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.kpi{background:var(--navy);padding:10px;display:flex;flex-direction:column;gap:2px}
+.kpi span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.kpi b{font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;color:#fff}
+.kpi small{font-size:12px;color:var(--muted)}
+.kpi.hot b{color:var(--gold2)}.kpi.cold b{color:var(--redt)}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border-bottom:1px solid var(--steel)}
+tr.me td{background:rgba(201,167,92,.08);color:#fff}
+tr.me td:first-child{box-shadow:inset 2px 0 0 var(--gold)}
+tr.dead td{color:#5f6876}
+table.fin td:last-child{text-align:right;white-space:nowrap}
+table.fin tr.strong td{font-weight:600;color:#fff;border-top:1px solid var(--steel2)}
+table.fin tr.sub td{color:var(--muted);font-size:13px;padding-left:20px}
+.courier td{white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.08em;padding:1px 5px;border:1px solid;border-radius:2px;text-transform:uppercase}
+.tag.warn{color:var(--gold2)}.tag.bad{color:var(--redt)}.tag.dead{color:#6b7480}
+.up{color:var(--greent)}.down{color:var(--redt)}
+.muted{color:#5f6876}
+.sl{display:grid;grid-template-columns:160px 1fr 130px;align-items:center;gap:10px;margin:10px 0}
+.sl span{font-weight:500;font-size:14px}
+.sl output{font-weight:600;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.sl output small{color:var(--muted);font-weight:400}
+.sl.small{grid-template-columns:80px 1fr 100px}
+@media (max-width:560px){.sl{grid-template-columns:1fr 120px}.sl span{grid-column:1/-1}.sl input{grid-column:1}.sl output{grid-column:2}}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.count{display:inline-block;border:1px solid var(--gold);color:var(--gold2);border-radius:2px;padding:0 8px;font-size:13px;margin-left:6px;font-family:var(--sans)}
+.count.full{background:var(--gold);color:#0b0d12}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.bcard{background:var(--navy2);border:1px solid var(--line);padding:10px}
+.bcard.on{border-color:var(--gold);box-shadow:inset 2px 0 0 var(--gold)}
+.bcard.off{opacity:.45}
+.bhead{display:flex;align-items:center;gap:10px;width:100%;font:inherit;font-weight:600;color:var(--text);background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.bhead:disabled{cursor:not-allowed}
+.chk{flex:0 0 18px;height:18px;border:1px solid var(--steel2);display:flex;align-items:center;justify-content:center;font-size:12px}
+.bcard.on .chk{background:var(--gold);border-color:var(--gold);color:#0b0d12}
+.bdesc{font-size:13.5px;margin-top:6px;color:var(--muted)}
+.bdesc b{color:var(--text)}
+.bdesc em{color:var(--redt);font-style:normal;font-weight:600}
+.opt{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-size:13.5px;cursor:pointer;color:var(--text)}
+.opt input{margin-top:2px;width:17px;height:17px;accent-color:var(--gold)}
+.proj{border-style:dashed;border-color:var(--steel)}
+.warns{color:var(--redt);font-weight:500;margin:6px 0;padding-left:18px}
+.ovl{position:fixed;inset:0;z-index:50;background:rgba(3,4,7,.82);overflow-y:auto;padding:18px 10px;backdrop-filter:blur(3px)}
+.ovl-in{position:relative;max-width:680px;margin:0 auto;background:var(--navy);border:1px solid var(--steel);padding:18px}
+.close{position:absolute;right:10px;top:10px;width:36px;height:36px;font-size:22px;border:1px solid var(--steel);background:transparent;color:var(--text);cursor:pointer;line-height:1}
+.ex .ovl-in{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 20px 60px rgba(158,43,37,.25)}
+.boom{font-family:var(--title);font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:var(--redt);margin:2px 60px 14px 0}
+.timer{position:absolute;right:16px;top:16px;border:1px solid var(--redt);color:var(--redt);font-weight:600;padding:3px 10px;font-variant-numeric:tabular-nums}
+.exopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.exopts{grid-template-columns:1fr}}
+.exo{display:flex;flex-direction:column;gap:4px;text-align:left}
+.exo small{font-weight:400;font-size:13px;color:var(--muted)}
+.fiche{border:1px solid var(--line);background:var(--navy2);padding:12px;margin:8px 0;border-left:3px solid}
+.fiche.bad{border-left-color:var(--red)}.fiche.good{border-left-color:var(--green)}
+.fiche.bad b{color:var(--redt)}.fiche.good b{color:var(--greent)}
+.fiche.locked{color:#5f6876;border-style:dashed;border-left-width:1px}
+.fiche p{margin:6px 0 0;font-size:14px;color:var(--text)}
+.fiche small{color:var(--muted)}
+.reveal{border-left:2px solid var(--steel2)}
+.reveal h3{font-size:18px}
+.reveal.rec{border-left-color:var(--redt)}.reveal.sur{border-left-color:var(--gold)}.reveal.exp{border-left-color:var(--greent)}.reveal.rep{border-left-color:var(--steel2)}
+td.st{font-weight:600}
+td.st.rec{color:var(--redt)}td.st.sur{color:var(--gold2)}td.st.exp{color:var(--greent)}td.st.rep{color:var(--muted)}
+.replay td{font-size:12.5px}
+.chart{display:block;width:100%;height:auto;background:var(--navy2);border:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:13px}
+.trans{min-height:300px}
+.onomato{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--title);font-size:40px;letter-spacing:.18em;color:var(--text);text-align:center;background:rgba(5,7,11,.55);animation:fade 1.3s ease-out}
+.onomato span{font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+@keyframes fade{0%{opacity:0;letter-spacing:.4em}60%{opacity:1}100%{letter-spacing:.18em}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--navy2);border:1px solid var(--gold);color:var(--text);padding:10px 16px;font-weight:500;transition:transform .25s;z-index:60;max-width:90vw}
+#toast.show{transform:translateX(-50%) translateY(0)}
+/* cover */
+.cover-head{margin:22px 0 16px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .crest{width:44px;height:44px;flex:0 0 44px}
+.lg1{font-family:var(--title);font-weight:700;font-size:30px;line-height:1;letter-spacing:.06em;color:#fff}
+.lg2{font-size:11px;letter-spacing:.42em;color:var(--gold);margin-top:6px;font-weight:600}
+.logo.big .crest{width:64px;height:64px;flex-basis:64px}
+.logo.big .lg1{font-size:44px}
+@media (max-width:420px){.logo.big .lg1{font-size:36px}.logo.big .lg2{letter-spacing:.28em}}
+.cover-panel{border-color:var(--steel)}
+.cover-tag{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(5,7,11,.95));font-family:var(--title);letter-spacing:.06em;font-size:16px;color:var(--gold2)}
+.story{color:var(--text);font-size:15.5px;margin:14px 0}
+.sectors{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.sectors{grid-template-columns:1fr}}
+.sector{display:flex;flex-direction:column;gap:5px;text-align:left;font:inherit;color:var(--text);background:var(--navy);border:1px solid var(--line);padding:14px;cursor:pointer}
+.sector.on{border-color:var(--gold);box-shadow:inset 0 2px 0 var(--gold)}
+.sector b{font-family:var(--title);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:17px}
+.sector span{font-size:13.5px;color:var(--muted)}.sector em{font-size:12px;color:var(--steel2);font-style:normal}
+.prod{width:84px;height:auto}
+.prof{margin:16px 0;border:1px dashed var(--steel);padding:10px;color:var(--muted)}
+.prof summary{cursor:pointer;color:var(--text)}
+.prof input{font:inherit;padding:6px;border:1px solid var(--steel);background:var(--navy2);color:var(--text);width:120px;margin-left:6px}
+.resume{margin:12px 0}
+.resume .btn{width:100%}
+
+/* v3 */
+.topbar .conf{border:1px solid var(--gold);color:var(--gold2);padding:2px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.topbar .conf.low{border-color:var(--redt);color:var(--redt)}
+@media (max-width:520px){.topbar .brand{display:none}}
+.bigcount{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.bigcount small{text-transform:none;letter-spacing:0;font-weight:400}
+.seg.dt button{font-size:13px;padding:11px 3px}
+.seg button.lock{opacity:.35;cursor:not-allowed}
+.seg i.n{font-style:normal;display:inline-block;min-width:17px;padding:0 4px;margin-left:2px;background:var(--gold);color:#0b0d12;font-size:11px;border-radius:9px}
+.npv{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--text)}
+.npv:empty{display:none}
+.npv small{color:var(--muted)}
+label.bhead{cursor:pointer}
+label.bhead input{width:18px;height:18px;accent-color:var(--gold);flex:0 0 18px}
+.pin{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;align-items:stretch;padding:10px max(14px,calc(50vw - 366px));background:rgba(7,9,13,.96);border-top:1px solid var(--gold);backdrop-filter:blur(6px)}
+.pinfo{flex:1;min-width:0;text-align:left;background:none;border:0;color:var(--text);font:inherit;font-size:14px;cursor:pointer;padding:0;display:flex;flex-direction:column;justify-content:center;font-variant-numeric:tabular-nums}
+.pinfo small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.pinfo i{font-style:normal;font-size:12.5px;margin-left:6px}
+.pin .btn{white-space:nowrap;font-family:var(--title);letter-spacing:.08em;text-transform:uppercase}
+.pinpad{height:84px}
+.gauge{height:6px;background:var(--navy2);border:1px solid var(--line);margin:10px 0 6px}
+.gauge i{display:block;height:100%;background:var(--gold)}
+.gauge i.low{background:var(--redt)}
+.reasons{list-style:none;padding:0!important}
+.reasons li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0;margin:0}
+textarea{width:100%;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--navy2);color:var(--text);border:1px solid var(--steel);padding:8px;resize:vertical;word-break:break-all}
+.namef{display:block;margin:8px 0;font-size:14px}
+.namef input{font:inherit;padding:7px;border:1px solid var(--steel);background:var(--navy2);color:var(--text);margin-left:8px;width:60%}
+.opt.tuto{margin:14px 0 0;padding:10px;border:1px solid var(--line);background:var(--navy)}
+.opt small{color:var(--muted)}
+table.fin3 td,table.fin3 th{text-align:right;white-space:nowrap}
+table.fin3 td:first-child,table.fin3 th:first-child{text-align:left;white-space:normal}
+table.fin3 th small{text-transform:none;letter-spacing:0;font-weight:400}
+table.fin3{font-size:12.5px}
+table.fin3 td,table.fin3 th{padding:6px 4px}
+table.fin3 th{white-space:normal;vertical-align:bottom}
+</style></head>
+<body><div id="app"></div>
+<script>
+// ===== ENGINE START =====
+'use strict';
+const STATES = ['exp', 'sur', 'rec', 'rep'];
+const STATE_LABEL = { exp: 'Expansion', sur: 'Surchauffe', rec: 'Récession', rep: 'Reprise' };
+const TRANS = {
+  exp: { exp: .6, sur: .3, rec: .1, rep: 0 },
+  sur: { exp: .1, sur: .4, rec: .5, rep: 0 },
+  rec: { exp: 0, sur: 0, rec: .4, rep: .6 },
+  rep: { exp: .7, sur: 0, rec: .1, rep: .2 }
+};
+const KAPPA = { exp: 1.0, sur: 1.06, rec: 0.88, rep: 0.95 };
+const PMI_MEAN = { exp: 53, sur: 56, rec: 46, rep: 50 };
+const TAYLOR = { exp: 3.0, sur: 4.5, rec: 1.0, rep: 2.0 };
+const SENTIMENT = { exp: 1.05, sur: 1.15, rec: 0.8, rep: 0.95 };
+const MKTS = ['eu', 'us', 'em'];
+const MKT_LABEL = { eu: 'Europe', us: 'États-Unis', em: 'Kaldavie' };
+const N_ROUNDS = 8, Y0 = 2027, R_STAR = 2.5;
+const DSCALE = 20; // display scale: the group weighs tens of billions
+const WEAR = 0.03, MEDIA = 1.05, OUT0 = 0.1;
+const RETAILERS = { eu: ['Hyperval', 'Marchés Orion', 'NordMarkt', 'Galeries Méridien', 'Coopéra'], us: ['Freshway', 'Halden’s', 'BlueBarn', 'Summit Foods'] };
+function expGen(w, t) { return 1 + (t == null ? w.year : t) / 3.5; }
+
+const SECTORS = {
+  mdd: {
+    id: 'mdd', name: 'Biscuits sous marque de distributeur', short: 'MDD', unit: 'paquets', unitOne: 'paquet',
+    tagline: 'Centrales d\u2019achat, blé et sucre, marges serrées et volumes',
+    rivals: [['Biscor', 'builder'], ['Valmeunier', 'manager'], ['Ardélis', 'opportunist']],
+    markets: { eu: { base: 1500000, g: 0.02, start: true }, us: { base: 1000000, g: 0.025, start: true }, em: { base: 350000, g: 0.09, start: false } },
+    pRef: 1.6, c0: 1.12, fixedPerCap: 0.19, capexPerUnit: 0.85, sga: 0.06, initMargin: 0.11,
+    a: 0.25, b: 4.5, c: 0.12, d: 0.3, mktRef: 8, eps: 1.2,
+    rateBeta: 0.005, amp: -0.3, trendSd: 0.01, matName: 'blé et sucre', matShare: 0.35,
+    rdCost: 40, entryCost: 30, multiple: 9, priceDec: 2, learn: 0.12, defl: 0.015, beta: 0.8, contracts: true, sentBeta: 0.35, passThrough: 0.5,
+    genNames: ['Gén. 1 · Recette standard', 'Gén. 2 · Clean label', 'Gén. 3 · Nutri-Score A', 'Gén. 4 · Bio et local'],
+    demandIndicator: 'Ventes en grande surface', scene: 'plant', mktLabel: 'Budget commercial',
+    mktHint: 'En B2B, le « marketing » est un budget commercial : remises de référencement, promotions financées, service aux enseignes.'
+  },
+  run: {
+    id: 'run', name: 'Pompes de running', short: 'Running', unit: 'paires', unitOne: 'paire',
+    tagline: 'Marques, marketing, plaques carbone et effets de mode',
+    rivals: [['Stridex', 'builder'], ['Kinetra', 'manager'], ['Vélocis', 'opportunist']],
+    markets: { eu: { base: 32000, g: 0.04, start: true }, us: { base: 36000, g: 0.04, start: true }, em: { base: 9000, g: 0.14, start: false } },
+    pRef: 85, c0: 42, fixedPerCap: 9, capexPerUnit: 30, sga: 0.14,
+    a: 0.45, b: 2.2, c: 0.45, d: 0.8, mktRef: 40, eps: 0.5,
+    rateBeta: 0.02, amp: 0.6, trendSd: 0.05, matName: 'caoutchouc et EVA', matShare: 0.2,
+    rdCost: 70, entryCost: 35, multiple: 11, sentBeta: 0.8, beta: 1.1, initMargin: 0.2, mktLabel: 'Marketing', priceDec: 0,
+    genNames: ['Gén. 1 · Mousse EVA', 'Gén. 2 · Mousse PEBA', 'Gén. 3 · Plaque carbone', 'Gén. 4 · Super-mousse'],
+    demandIndicator: 'Dépenses de loisirs', scene: 'track'
+  }
+};
+
+const PROFILE = {
+  player: { label: 'Vous', color: '#c9a75c' },
+  builder: { label: 'Le Bâtisseur', color: '#6f8fb8', desc: 'croissance et part de marché, capex agressif, levier jusqu’à 3×' },
+  manager: { label: 'Le Gestionnaire', color: '#5f9a7a', desc: 'marge, cash et dividende, capex minimal' },
+  opportunist: { label: 'L’Opportuniste', color: '#b5774b', desc: 'contracyclique, cash en haut de cycle, rachats en bas' }
+};
+
+// ---------- RNG ----------
+function rand(w, k) {
+  k = k || 'rs';
+  let a = w[k] = ((w[k] || 0) + 0x6D2B79F5) | 0;
+  let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296;
+}
+function gauss(w) { let u = 0, v = 0; while (u === 0) u = rand(w); v = rand(w); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+function pick(w, arr) { return arr[Math.floor(rand(w) * arr.length)]; }
+function drawState(w, from) { const r = rand(w); let acc = 0; for (const s of STATES) { acc += TRANS[from][s]; if (r < acc) return s; } return from; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const roundP = (w, x) => { const k = Math.pow(10, SECTORS[w.sector].priceDec || 0); return Math.round(x * k) / k; };
+const clone = o => (typeof structuredClone === 'function' ? structuredClone(o) : JSON.parse(JSON.stringify(o)));
+
+// ---------- EVENTS ----------
+// eff: list of effects. kind: demand{m,mult}, rate{add}, mat{mult}, fx{mult}, tariff{rate}, multiple{mult},
+// spread{add}, outside{ms,share}, pref{mult}, disruption{mult}, quality{mult}, genReq{min,penalty}, mktEff{mult}, fixed{mult}, notoriety{delta}
+const EVENTS = [
+  { id: 'rateUp', s: 'all', t: 'Hausse surprise des taux', txt: 'La banque centrale frappe fort : +200 points de base pour casser l’inflation.', eff: [{ k: 'rate', add: 2.0 }], reflex: 'Freiner le capex financé par la dette, surveiller les covenants.' },
+  { id: 'rateDown', s: 'all', t: 'Détente monétaire', txt: 'Virage de la banque centrale : les taux baissent de 125 points de base.', eff: [{ k: 'rate', add: -1.25 }], reflex: 'Le coût du capital baisse : c’est le moment de refinancer et de lancer les projets à VAN positive.' },
+  { id: 'tariff', s: 'all', t: 'Droits de douane américains', txt: 'Washington impose 25 % de droits sur les importations du secteur, pour 3 ans.', eff: [{ k: 'tariff', rate: 0.25, years: 3 }], reflex: 'Produire localement ou réduire l’exposition : ne pas subir.', cond: w => !(w.mods && w.mods.tariff > 0) },
+  { id: 'tariffOff', s: 'all', t: 'Levée des droits de douane', txt: 'Accord commercial signé : les droits de douane américains sont supprimés.', eff: [{ k: 'tariffOff' }], reflex: 'L’usine locale perd son avantage : un investissement défensif peut devenir un actif échoué.', cond: w => w.effects.some(e => e.k === 'tariff') },
+  { id: 'euphoria', s: 'all', t: 'Euphorie boursière', txt: 'Les indices battent records sur records. Les multiples s’envolent.', eff: [{ k: 'multiple', mult: 1.2, years: 1 }], reflex: 'Quand le titre est cher, on lève des fonds propres ; on ne rachète pas ses actions.' },
+  { id: 'crash', s: 'all', t: 'Krach boursier', txt: 'Vendredi noir sur les marchés : les valorisations fondent.', eff: [{ k: 'multiple', mult: 0.75, years: 1 }], reflex: 'Racheter ses actions ou une cible quand les prix sont bas, si le bilan le permet.' },
+  { id: 'credit', s: 'all', t: 'Resserrement du crédit', txt: 'Les banques ferment les vannes : les spreads de crédit bondissent de 200 pb pour 2 ans.', eff: [{ k: 'spread', add: 2.0, years: 2 }], reflex: 'Un bilan solide est une option : il permet d’investir quand les autres ne peuvent plus.' },
+  { id: 'shortage', s: 'all', t: 'Pénurie de composants', txt: 'Composants et emballages manquent : toutes les usines du secteur tournent à 88 %.', eff: [{ k: 'disruption', mult: 0.88, years: 1 }], reflex: 'Le stock devient un avantage : celui qui en a peut servir la demande des autres.' },
+  { id: 'boomEm', s: 'all', t: 'Boom en Kaldavie', txt: 'La classe moyenne kaldave explose : la demande locale bondit de 30 % pour 3 ans.', eff: [{ k: 'demand', m: 'em', mult: 1.3, years: 3 }], reflex: 'Une option réelle : entrer tôt sur un marché qui croît vite, en acceptant le risque pays.' },
+  { id: 'wages', s: 'all', t: 'Inflation salariale', txt: 'Négociations annuelles tendues : les coûts fixes du secteur montent de 8 %.', eff: [{ k: 'fixed', mult: 1.08, years: 99 }], reflex: 'Le levier opérationnel joue dans les deux sens : des coûts fixes plus lourds rendent l’usine à moitié vide encore plus chère.' },
+  { id: 'supplierScandal', s: 'all', t: 'Scandale chez un fournisseur', txt: 'Travail forcé chez un sous-traitant : une marque du secteur est éclaboussée.', eff: [{ k: 'notoriety', delta: -0.4 }], reflex: 'La réputation est un actif au bilan invisible : elle se reconstruit lentement par le marketing.' },
+  { id: 'stimulus', s: 'all', t: 'Grand plan de relance', txt: 'Le gouvernement débloque un plan massif : la demande européenne grimpe de 10 % pour 2 ans.', eff: [{ k: 'demand', m: 'eu', mult: 1.10, years: 2 }], reflex: 'Une hausse de demande temporaire ne justifie pas forcément une usine permanente.' },
+  // MDD
+  { id: 'egalim', s: 'mdd', t: 'Loi « Juste prix agricole »', txt: 'Le Parlement sanctuarise le prix des matières agricoles : coûts matières +10 %, mais les enseignes doivent accepter des hausses de prix de 4 %.', eff: [{ k: 'mat', mult: 1.1, years: 99 }, { k: 'pref', mult: 1.04, years: 99 }], reflex: 'Quand la loi protège l\u2019amont, la marge se joue sur la capacité à répercuter les hausses vers l\u2019aval.' },
+  { id: 'nego', s: 'mdd', t: 'Négociations annuelles brutales', txt: 'Les centrales d\u2019achat exigent 5 % de baisse de prix cette année, sous peine de déréférencement.', eff: [{ k: 'pref', mult: 0.95, years: 1 }], reflex: 'Face à des clients concentrés, le pouvoir de négociation est de leur côté : seul un avantage de coût protège la marge.' },
+  { id: 'drought', s: 'mdd', t: 'Sécheresse : récolte catastrophique', txt: 'Le blé et le sucre bondissent de 25 % pour un an.', eff: [{ k: 'mat', mult: 1.25, years: 1 }], reflex: 'Un choc déjà annoncé est déjà dans le prix des couvertures : on se couvre avant, pas après.' },
+  { id: 'tradedown', s: 'mdd', t: 'Inflation : ruée sur les MDD', txt: 'Les ménages abandonnent les grandes marques : la demande de MDD grimpe de 12 % pour 2 ans.', eff: [{ k: 'demand', m: 'all', mult: 1.12, years: 2 }], reflex: 'Les MDD sont contracycliques : quand le pouvoir d\u2019achat baisse, les consommateurs descendent en gamme.' },
+  { id: 'inhouse', s: 'mdd', t: 'Une grande enseigne produit elle-même', txt: 'Un distributeur rachète une usine et fabrique ses propres biscuits : 8 % du marché européen échappe aux fabricants pendant 3 ans.', eff: [{ k: 'outside', ms: ['eu'], share: 0.08, years: 3 }], reflex: 'L\u2019intégration verticale du client est le risque ultime du sous-traitant : il faut rester moins cher que le « faire soi-même ».' },
+  { id: 'nutri', s: 'mdd', t: 'Le Nutri-Score devient obligatoire', txt: 'Dès l\u2019an prochain, les enseignes déréférencent les produits mal notés : les recettes avant la génération 3 seront pénalisées pendant 4 ans.', eff: [{ k: 'genReq', min: 3, penalty: 0.6, delay: 1, years: 4 }], reflex: 'Une norme annoncée laisse le temps d\u2019investir en R&D : la R&D tardive se paie en parts de marché.' },
+  { id: 'energy', s: 'mdd', t: 'Flambée du gaz pour les fours', txt: 'Le gaz industriel double : les coûts fixes d\u2019usine grimpent de 10 % pendant 2 ans.', eff: [{ k: 'fixed', mult: 1.10, years: 2 }], reflex: 'Dans une industrie à marge faible, un choc de coûts fixes peut effacer la moitié du résultat.' },
+  // RUN
+  { id: 'marathon', s: 'run', t: 'Boom du marathon', txt: 'Les inscriptions aux marathons explosent : la demande grimpe de 12 % pour 2 ans.', eff: [{ k: 'demand', m: 'all', mult: 1.12, years: 2 }], reflex: 'Une mode dure rarement : capter la demande sans s’endetter pour une usine.' },
+  { id: 'retro', s: 'run', t: 'Le rétro lifestyle est à la mode', txt: 'Les jeunes portent des modèles vintage : la performance compte moins, la marque compte plus.', eff: [{ k: 'quality', mult: 0.6, years: 2 }, { k: 'mktEff', mult: 1.4, years: 2 }], reflex: 'Quand la marque fait la différence, le marketing a un meilleur rendement que la R&D.' },
+  { id: 'chinaRun', s: 'run', t: 'Offensive d’une marque chinoise', txt: 'Une marque chinoise inonde l’Europe et les États-Unis avec des prix 15 % plus bas.', eff: [{ k: 'outside', ms: ['eu', 'us'], share: 0.07, years: 3 }, { k: 'pref', mult: 0.95, years: 3 }], reflex: 'Face au low-cost, il faut un avantage de marque ou de coût, sinon c’est la guerre des prix perdue d’avance.' },
+  { id: 'record', s: 'run', t: 'Record du monde en plaque carbone', txt: 'Le record du marathon tombe : tout le monde veut de la technologie de pointe.', eff: [{ k: 'quality', mult: 1.5, years: 2 }], reflex: 'Une rupture technologique valorise la R&D faite en amont : ceux qui ont investi tôt raflent la mise.' },
+  { id: 'rules', s: 'run', t: 'La fédération limite les semelles', txt: 'Nouvelle règle : semelles plafonnées en compétition. La technologie compte moins pendant 2 ans.', eff: [{ k: 'quality', mult: 0.6, years: 2 }], reflex: 'Le risque réglementaire peut effacer un avantage technologique du jour au lendemain.' },
+  { id: 'doping', s: 'run', t: 'Scandale de dopage', txt: 'L’athlète star d’une marque du secteur est suspendu. L’image de la marque en prend un coup.', eff: [{ k: 'notoriety', delta: -0.5 }], reflex: 'Le sponsoring concentre le risque de réputation sur une seule personne.' },
+  { id: 'oil', s: 'run', t: 'Envolée du pétrole', txt: 'Le baril flambe : l’EVA et le caoutchouc synthétique coûtent 30 % plus cher cette année.', eff: [{ k: 'mat', mult: 1.3, years: 1 }], reflex: 'Un choc déjà annoncé est déjà dans les prix des couvertures : on se couvre avant, pas après.' }
+];
+
+const RUMORS = [
+  { id: 'rRate', t: 'La banque centrale pourrait relever ses taux', p: 0.5, eff: [{ k: 'rate', add: 1.0 }], yes: 'La banque centrale a bien relevé ses taux de 100 pb.', no: 'Fausse alerte : les taux n’ont pas bougé.' },
+  { id: 'rMat', t: 'Tensions sur les matières premières ({mat})', p: 0.55, eff: [{ k: 'mat', mult: 1.3, years: 1 }], yes: 'Le {mat} a flambé de 30 % : les entreprises couvertes sont protégées.', no: 'Le {mat} est resté stable : la couverture n’a servi à rien cette année, comme une assurance.' },
+  { id: 'rFx', t: 'Risque de dévaluation en Kaldavie', p: 0.45, eff: [{ k: 'fx', mult: 0.7, years: 1 }], yes: 'La monnaie kaldave a perdu 30 % : les ventes non couvertes valent 30 % de moins en euros.', no: 'La monnaie kaldave a tenu.' },
+  { id: 'rTariff', t: 'Menace de droits de douane américains', p: 0.4, eff: [{ k: 'tariff', rate: 0.25, years: 3 }], yes: 'Les droits de douane de 25 % sont tombés, pour 3 ans.', no: 'Washington a renoncé aux droits de douane.', cond: w => !w.effects.some(e => e.k === 'tariff') },
+  { id: 'rCrash', t: 'Les marchés sont nerveux, certains parlent de krach', p: 0.35, eff: [{ k: 'multiple', mult: 0.75, years: 1 }], yes: 'Le krach a eu lieu : les multiples ont chuté de 25 %.', no: 'Pas de krach : les marchés se sont calmés.' },
+  { id: 'rStim', t: 'Un plan de relance serait en préparation', p: 0.5, eff: [{ k: 'demand', m: 'all', mult: 1.08, years: 1 }], yes: 'Le plan de relance est voté : la demande a grimpé de 8 %.', no: 'Le plan de relance a été enterré.' }
+];
+
+// Express cards: options with apply(world, firm) for player only
+const EXPRESS = [
+  { id: 'strike', s: 'all', t: 'Grève dans l’usine principale', txt: 'Les syndicats demandent +4 % de salaires. La production est bloquée.',
+    opts: [{ l: 'Accorder +4 %', d: 'Coûts fixes +4 % de façon permanente', fx: { fixedMult: 1.04 } },
+           { l: 'Tenir bon', d: '1 chance sur 2 de perdre 10 % de capacité cette année', fx: { gamble: 0.5, capLoss: 0.10 } }], def: 1,
+    lesson: 'Arbitrer un coût certain et permanent contre un risque ponctuel : comparer en valeur actualisée.' },
+  { id: 'recall', s: 'all', t: 'Défaut sur un modèle', txt: 'Des clients signalent un défaut. Les réseaux sociaux s’emballent.',
+    opts: [{ l: 'Rappel volontaire', d: 'Coût : 2 % du CA, la marque est préservée', fx: { costPctRev: 0.02 } },
+           { l: 'Attendre', d: '1 chance sur 2 de scandale : notoriété −0,5 partout', fx: { gamble: 0.5, notoriety: -0.5 } }], def: 1,
+    lesson: 'La réputation coûte cher à reconstruire : un coût certain et limité vaut souvent mieux qu’un risque de queue.' },
+  { id: 'distrib', s: 'all', t: 'Un gros distributeur négocie', txt: 'Il propose +6 % de volume si vous lui accordez 60 jours de délai de paiement.',
+    opts: [{ l: 'Accepter', d: 'Demande +6 %, créances clients +8 points de CA', fx: { demand: 1.06, recAdd: 0.08 } },
+           { l: 'Refuser', d: 'Rien ne change', fx: {} }], def: 1,
+    lesson: 'Le BFR est du cash immobilisé : la croissance du CA n’est pas gratuite.' },
+  { id: 'supplier', s: 'all', t: 'Un fournisseur clé au bord de la faillite', txt: 'Il demande un prêt de 300 M€ pour passer l’hiver.',
+    opts: [{ l: 'Prêter 300 M€', d: 'Approvisionnement sécurisé ; 60 % de chances d’être remboursé avec 10 %', fx: { loan: 15 } },
+           { l: 'Laisser tomber', d: '40 % de risque de perdre 8 % de capacité', fx: { gamble: 0.4, capLoss: 0.08 } }], def: 1,
+    lesson: 'Sécuriser sa chaîne d’approvisionnement a une valeur d’option : on paie pour éviter le pire.' },
+  { id: 'activist', s: 'all', t: 'Un fonds activiste au capital', txt: 'Il exige un rachat d’actions de 5 % du capital, sinon campagne de presse.',
+    opts: [{ l: 'Racheter 5 %', d: 'Rachat de 5 % des actions au cours du jour', fx: { buybackPct: 0.05 } },
+           { l: 'Refuser', d: 'Campagne de presse : multiple −5 % cette année', fx: { multMult: 0.95 } }], def: 1,
+    lesson: 'Un rachat d’actions ne crée de la valeur que si le titre est sous-évalué et le bilan solide.' },
+  { id: 'cyber', s: 'all', t: 'Cyberattaque', txt: 'Vos systèmes sont chiffrés. Les pirates demandent une rançon.',
+    opts: [{ l: 'Payer 160 M€', d: 'Reprise immédiate, image légèrement écornée (multiple −3 %)', fx: { cost: 8, multMult: 0.97 } },
+           { l: 'Reconstruire', d: 'Capacité −7 % cette année', fx: { capLoss: 0.07 } }], def: 1,
+    lesson: 'Comparer le coût certain à la perte de marge attendue sur la capacité perdue.' },
+  { id: 'tender', s: 'mdd', t: 'Une centrale d\u2019achat propose un contrat géant', txt: 'Volume équivalent à 6 % de votre capacité, mais à prix serré : 12 % sous le prix de référence.',
+    opts: [{ l: 'Signer', d: 'Volume supplémentaire vendu à 88 % du prix de référence, si vous avez la capacité', fx: { tender: 0.06, tenderPx: 0.88 } },
+           { l: 'Décliner', d: 'Rien ne change', fx: {} }], def: 1,
+    lesson: 'Une commande à marge faible vaut le coup si la capacité est inutilisée : raisonner au coût marginal.' },
+  { id: 'athlete', s: 'run', t: 'Une star de l’athlétisme à signer', txt: 'Son agent propose un contrat de 3 ans à 240 M€ par an.',
+    opts: [{ l: 'Signer', d: '240 M€ par an pendant 3 ans, notoriété +0,25 par an', fx: { sponsor: 12 } },
+           { l: 'Refuser', d: 'Rien ne change', fx: {} }], def: 1,
+    lesson: 'Le marketing est un investissement dans un actif immatériel : la marque.' }
+];
+
+const FICHES = {
+  capexTop: { t: 'Investir malgré les signaux d’alerte', bad: true, txt: 'Vous avez lancé de la capacité alors que l’économie sortait d’une surchauffe ou que les indicateurs annonçaient une récession. Jugé sur ce que vous saviez, pas sur ce qui est arrivé : la capacité lancée en haut de cycle arrive souvent quand la demande retombe.' },
+  capexBottom: { t: 'Investissement contracyclique', bad: false, txt: 'Vous avez investi au sortir d’une récession, quand les actifs sont bon marché et que les rivaux hésitent. Bonne décision au vu de l’information disponible, quelle que soit la suite.' },
+  priceWar: { t: 'Guerre des prix sans avantage de coût', bad: true, txt: 'Vous avez fixé vos prix nettement sous ceux que pratiquaient vos rivaux, sans avoir un coût unitaire meilleur que le leur. Ils peuvent suivre : tout le monde y perd sa marge.' },
+  leverage: { t: 'Levier excessif', bad: true, txt: 'Votre dette nette dépasse 3,5 fois l’EBITDA pour la deuxième année. La banque vous surveille : plus de dividendes, plus d’emprunt, spread majoré. Au prochain choc, c’est la faillite.' },
+  overstock: { t: 'Surstockage chronique', bad: true, txt: 'Deux années de suite, votre stock dépasse 25 % de vos ventes. Une fois, c’est la conjoncture ; deux fois, c’est un réglage de production. Ce cash immobilisé coûte 10 % par an.' },
+  underinvest: { t: 'Capacité chroniquement insuffisante', bad: true, txt: 'Deux années de suite, vous avez refusé des clients faute de capacité. Ils sont partis chez les concurrents, qui gagnent en volume et en courbe d’expérience.' },
+  buybackTop: { t: 'Rachat d’actions au plus haut', bad: true, txt: 'Vous avez racheté vos actions alors que les multiples étaient gonflés (surchauffe ou euphorie connue). Racheter un titre cher détruit de la valeur pour les actionnaires qui restent.' },
+  lazyCash: { t: 'Cash dormant', bad: true, txt: 'Deux années de suite, votre trésorerie dépasse 30 % du CA sans projet. Ce cash rapporte moins que votre coût du capital : investissez à VAN positive, rachetez à bon prix ou distribuez.' },
+  hedgeWin: { t: 'Couverture prise à bon escient', bad: false, txt: 'Risque crédible, bilan exposé : vous avez payé l’assurance. Une couverture au juste prix ne crée pas de valeur en espérance, elle achète la survie. C’est une bonne décision, que le choc ait eu lieu ou non.' },
+  unhedged: { t: 'Risque crédible non couvert', bad: true, txt: 'Une rumeur à plus de 50 % et une dette supérieure à 2 fois l’EBITDA, sans couverture. Que le choc ait frappé ou non, c’était un pari sur la survie de l’entreprise.' },
+  hedgeWaste: { t: 'Couverture superflue', bad: true, txt: 'Vous avez payé une couverture sans rumeur sur ce risque. Une assurance sans sinistre possible est une charge pure.' },
+  rdLate: { t: 'R&D en retard', bad: true, txt: 'Le marché attend une nouvelle génération et vous n’avez aucun programme en cours. La R&D prend 2 ans : celui qui commence en retard reste en retard longtemps.' },
+  equityHigh: { t: 'Lever quand le titre est cher', bad: false, txt: 'Vous avez levé des fonds propres avec des multiples élevés : peu de dilution pour beaucoup de cash. Bon réflexe de directeur financier.' },
+  maBottom: { t: 'Acquisition en bas de cycle', bad: false, txt: 'Vous avez acheté au sortir d’une récession. Les prix sont bas parce que les vendeurs sont contraints : c’est là que se font les meilleurs deals.' },
+  maTop: { t: 'Acquisition en haut de cycle', bad: true, txt: 'Acheter après une surchauffe, c’est payer la prime de contrôle sur des résultats au plus haut.' },
+  maOverpay: { t: 'Malédiction du vainqueur', bad: true, txt: 'Votre offre dépassait la valeur intrinsèque plus la valeur des synergies attendues. Dans une enchère, celui qui gagne est souvent celui qui a le plus surestimé la cible.' },
+  winnersCurse: { t: 'Contrat gagné sous le coût complet', bad: true, txt: 'Vous avez remporté un contrat d’enseigne à un prix inférieur à votre coût complet. Raisonner au coût marginal ne vaut que si la capacité est vraiment inutilisée.' },
+  valueDestroy: { t: 'ROCE inférieur au WACC', bad: true, txt: 'Deux années de suite, la rentabilité de vos capitaux employés est inférieure au coût de votre capital. Chaque euro investi détruit de la valeur : réduisez les capitaux ou relevez les marges.' },
+  watch: { t: 'Covenant franchi', bad: true, txt: 'Dette nette / EBITDA au-dessus de 3,5 : la banque reprend la main. Pas de dividende, pas de rachat, pas de nouvel emprunt tant que le ratio ne redescend pas.' }
+};
+
+// ---------- WORLD SETUP ----------
+function newWorld(sectorId, seed, playerName, difficulty, opts) {
+  const S = SECTORS[sectorId];
+  const w = { v: 2, sector: sectorId, seed, rs: seed | 0, rs2: (seed * 31 + 7) | 0, year: 0, rate: R_STAR, difficulty: difficulty || 'analyste',
+    cycle: { last: 'exp', next: null }, effects: [], usedEvents: [], trend: { eu: 1, us: 1, em: 1 },
+    firms: [], round: null, history: [], over: false, pendingRumor: null,
+    tutorial: !!(opts && opts.tutorial), board: { conf: 60, target: null, hist: [] } };
+  const startDemand = MKTS.filter(m => S.markets[m].start).reduce((a, m) => a + S.markets[m].base, 0);
+  const cap = Math.round(startDemand / 4 / 0.86);
+  const names = [[playerName || 'Groupe Pinch', 'player'], ...S.rivals];
+  names.forEach(([name, profile], i) => {
+    const ppe = cap * S.capexPerUnit * 0.6 / 1000; // M€
+    const f = { id: i, name, profile, color: PROFILE[profile].color, alive: true, status: 'ok',
+      cap, pipeline: [], usCap: 0, gen: 1, rd: null, N: {}, present: {}, entryAt: null,
+      cumVol: cap * 4, inv: Math.round(cap * 0.06), cash: 0, debt: 0, ppe, rec: 0, shares: 50,
+      lossCF: 0, fixedMult: 1, divCum: 0, price0: 0, price: 0, watch: false, revolver: false,
+      hedge: { fx: false, mat: false }, distressYears: 0, sponsor: 0, loan: null,
+      lastDec: null, last: null, recRate: 0.12, flags: {}, synergy: 0, mkHist: [] };
+    MKTS.forEach(m => { f.present[m] = S.markets[m].start; f.N[m] = S.markets[m].start ? 1 : 0; });
+    const rev = startDemand / 4 * S.pRef / 1000;
+    f.rec = rev * 0.12;
+    f.cash = Math.round(rev * 0.07);
+    f.debt = Math.round(rev * S.initMargin * 1.6);
+    f.lastDec = defaultDecision(w, f, S);
+    w.firms.push(f);
+  });
+  computeMods(w);
+  // initial valuation: run a synthetic base year snapshot
+  w.firms.forEach(f => {
+    const rev = startDemand / 4 * S.pRef / 1000;
+    const ebitda = rev * S.initMargin;
+    f.last = { ebitda, revenue: rev, ni: ebitda * 0.5, nd: f.debt - f.cash, units: startDemand / 4, sales: { eu: S.markets.eu.base / 4, us: S.markets.us.base / 4, em: 0 }, dem: { eu: S.markets.eu.base / 4, us: S.markets.us.base / 4, em: 0 }, unitCost: S.c0, util: 0.86, share: { eu: 0.25, us: 0.25, em: 0 }, price: { eu: S.pRef, us: S.pRef, em: S.pRef }, mkt: f.lastDec.mkt, lost: 0, growth: 0.05 };
+    f.ebHist = [ebitda, ebitda];
+    f.mkHist = [MKTS.reduce((a, m) => a + (f.lastDec.mkt[m] || 0), 0)];
+    f.price = valuation(w, f, ebitda, 0.05, 'exp');
+    f.price0 = f.price;
+  });
+  w.history.push(snapshot(w, null));
+  return w;
+}
+
+function defaultDecision(w, f, S) {
+  S = S || SECTORS[w.sector];
+  const pr = prefT(w);
+  const d = { price: {}, mkt: {}, util: 0.88, payout: 0.3, big: [] };
+  MKTS.forEach(m => { d.price[m] = roundP(w, pr); d.mkt[m] = f.present[m] ? S.mktRef : 0; });
+  return d;
+}
+
+function prefT(w) { const S = SECTORS[w.sector]; return S.pRef * Math.pow(1 - (S.defl || 0.03), w.year) * (w.mods ? w.mods.pref : 1); }
+
+function computeMods(w) {
+  const m = { demand: { eu: 1, us: 1, em: 1 }, mat: 1, fx: 1, tariff: 0, multiple: 1, spread: 0, outside: { eu: 0, us: 0, em: 0 },
+    pref: 1, disruption: 1, quality: 1, genReq: null, mktEff: 1, fixed: 1, matFresh: 1, fxFresh: 1 };
+  for (const e of w.effects) {
+    if (e.delay && e.delay > 0) continue;
+    switch (e.k) {
+      case 'demand': (e.m === 'all' ? MKTS : [e.m]).forEach(k => m.demand[k] *= e.mult); break;
+      case 'mat': m.mat *= e.mult; if (e.fresh) m.matFresh *= e.mult; break;
+      case 'fx': m.fx *= e.mult; if (e.fresh) m.fxFresh *= e.mult; break;
+      case 'tariff': m.tariff = Math.max(m.tariff, e.rate); break;
+      case 'multiple': m.multiple *= e.mult; break;
+      case 'spread': m.spread += e.add; break;
+      case 'outside': e.ms.forEach(k => m.outside[k] = Math.min(0.3, m.outside[k] + e.share)); break;
+      case 'pref': m.pref *= e.mult; break;
+      case 'disruption': m.disruption *= e.mult; break;
+      case 'quality': m.quality *= e.mult; break;
+      case 'genReq': m.genReq = { min: e.min, penalty: e.penalty }; break;
+      case 'mktEff': m.mktEff *= e.mult; break;
+      case 'fixed': m.fixed *= e.mult; break;
+    }
+  }
+  w.mods = m;
+  return m;
+}
+
+function addEffects(w, effs, sim, fresh) {
+  for (const e0 of effs) {
+    const e = Object.assign({}, e0);
+    if (e.k === 'rate') { w.rate = clamp(w.rate + e.add, 0.25, 7); continue; }
+    if (e.k === 'tariffOff') { w.effects = w.effects.filter(x => x.k !== 'tariff'); continue; }
+    if (e.k === 'notoriety') {
+      const alive = w.firms.filter(f => f.alive);
+      const f = alive[Math.floor((sim ? 0.5 : rand(w)) * alive.length)];
+      MKTS.forEach(k => { if (f.present[k]) f.N[k] = Math.max(0.1, f.N[k] + e.delta); });
+      w.lastNotorietyHit = f.name;
+      continue;
+    }
+    e.left = e.years || 1;
+    if (fresh) e.fresh = true;
+    w.effects.push(e);
+  }
+  computeMods(w);
+}
+
+// ---------- ROUND SETUP ----------
+function setupRound(w) {
+  if (w.year >= N_ROUNDS) { w.over = true; return; }
+  const S = SECTORS[w.sector];
+  const next = drawState(w, w.cycle.last);
+  w.cycle.next = next;
+  const noise = { etudiant: 1.6, analyste: 2.2, associe: 2.6 }[w.difficulty] || 2.2;
+  const pmi = Math.round((PMI_MEAN[next] + gauss(w) * noise) * 10) / 10;
+  const dem = Math.round((100 + (KAPPA[next] - 1) * 120 + gauss(w) * 4) * 10) / 10;
+  const curveInv = next === 'rec' ? rand(w) < 0.7 : rand(w) < 0.12;
+  const curve = Math.round((curveInv ? -0.2 - rand(w) * 0.6 : 0.4 + rand(w) * 1.0) * 100) / 100;
+  let consensus = next;
+  if (rand(w) > 2 / 3) consensus = pick(w, STATES.filter(s => s !== next));
+  const r = { year: w.year, indicators: { pmi, dem, curve, consensus, rate: w.rate }, event: null, rumor: null, targets: [], express: null };
+  // public event
+  if (rand(w) < 0.85) {
+    const pool = EVENTS.filter(e => (e.s === 'all' || e.s === S.id) && !w.usedEvents.includes(e.id) && (!e.cond || e.cond(w)));
+    if (pool.length) {
+      const ev = pick(w, pool);
+      w.usedEvents.push(ev.id);
+      r.event = ev.id;
+      w.lastNotorietyHit = null;
+      addEffects(w, ev.eff, false);
+      r.eventVictim = w.lastNotorietyHit;
+    }
+  }
+  r.rate = w.rate;
+  // rumor
+  if (rand(w) < 0.8) {
+    const pool = RUMORS.filter(x => !x.cond || x.cond(w));
+    const ru = pick(w, pool);
+    const shown = clamp(Math.round((ru.p + (rand(w) - 0.5) * 0.2) * 100), 15, 85);
+    r.rumor = { id: ru.id, shownP: shown, real: rand(w) < ru.p };
+  }
+  // banker targets: sealed-bid auctions with control premium and uncertain synergies
+  const fin = t => { t.V = Math.max(2, Math.round(t.V)); t.reserve = Math.round(t.V * 1.25); t.price = t.reserve; t.synLo = Math.max(1, Math.round(t.V * 0.02)); t.synHi = Math.max(2, Math.round(t.V * 0.08)); return t; };
+  if (unlocked(w, 'ma') && rand(w) < 0.6) {
+    const kind = pick(w, ['startup', 'distrib', 'plant']);
+    const sent = SENTIMENT[w.cycle.last];
+    let t;
+    if (kind === 'startup') t = { kind, name: 'Start-up technologique', desc: 'Apporte immédiatement la génération de produit suivante.', V: S.rdCost * 1.1 * sent };
+    if (kind === 'distrib') t = { kind, name: 'Distributeur kaldave', desc: 'Entrée immédiate en Kaldavie avec une bonne notoriété (0,8).', V: S.entryCost * 1.7 * sent };
+    if (kind === 'plant') { const units = Math.round(w.firms[0].cap * 0.2); t = { kind, name: 'Usine d’un groupe étranger', desc: `+${fmtU(units, S)} de capacité, disponible tout de suite.`, units, V: units * S.capexPerUnit / 1000 * 0.65 * sent }; }
+    t.id = 'T' + w.year;
+    r.targets.push(fin(t));
+  }
+  if (unlocked(w, 'ma')) w.firms.forEach(f => {
+    if (f.alive && f.status === 'distress' && f.profile !== 'player') {
+      const eq = Math.max(f.price * f.shares, 5);
+      r.targets.push(fin({ id: 'F' + f.id, kind: 'rival', firm: f.id, name: f.name + ' (en détresse)', desc: `Rachat du concurrent : capacité, clients et dette (${Math.round(f.debt * DSCALE).toLocaleString('fr-FR')} M€) reprises.`, V: eq }));
+    }
+  });
+  // retailer tenders (private label)
+  if (S.contracts && (!w.tutorial || w.year >= 1)) {
+    const n = rand(w) < 0.5 ? 3 : 4, used = {};
+    r.contracts = ['eu', 'eu', 'us', 'us'].slice(0, n).map((m, i) => {
+      const name = pick(w, RETAILERS[m].filter(x => !used[x])); used[name] = 1;
+      const vol = Math.round(S.markets[m].base * Math.pow(1 + S.markets[m].g, w.year) * pick(w, [0.04, 0.05, 0.06]));
+      return { id: 'C' + w.year + '_' + i, name, m, vol };
+    });
+  }
+  // express
+  if (w.year >= 1 && rand(w) < 0.55) {
+    const pool = EXPRESS.filter(x => x.s === 'all' || x.s === S.id);
+    r.express = pick(w, pool).id;
+  }
+  w.round = r;
+  w.board.target = boardTarget(w);
+}
+
+// ---------- BIG DECISIONS ----------
+const BIG = {
+  agrandir: { l: 'Agrandir l’usine', cat: 'Capacité' },
+  usine: { l: 'Nouvelle usine', cat: 'Capacité' },
+  usineUS: { l: 'Usine aux États-Unis', cat: 'Capacité' },
+  fermer: { l: 'Fermer une ligne', cat: 'Capacité' },
+  rd: { l: 'Lancer la génération suivante', cat: 'R&D' },
+  borrow: { l: 'Emprunter', cat: 'Financement' },
+  repay: { l: 'Rembourser la dette', cat: 'Financement' },
+  equity: { l: 'Augmentation de capital', cat: 'Financement' },
+  buyback: { l: 'Rachat d’actions', cat: 'Financement' },
+  ma: { l: 'Acquisition', cat: 'M&A' },
+  hedge: { l: 'Couvertures', cat: 'Couverture' },
+  entry: { l: 'Entrer en Kaldavie', cat: 'International' },
+  exitUS: { l: 'Sortir des États-Unis', cat: 'International' }
+};
+
+function capexCost(w, f, type) {
+  const S = SECTORS[w.sector];
+  if (type === 'agrandir') { const u = Math.round(f.cap * 0.15); return { units: u, cost: u * S.capexPerUnit / 1000, delay: 1 }; }
+  if (type === 'usine') { const u = Math.round(f.cap * 0.35); return { units: u, cost: u * S.capexPerUnit * 0.9 / 1000, delay: 2 }; }
+  if (type === 'usineUS') { const u = Math.round(f.cap * 0.25); return { units: u, cost: u * S.capexPerUnit * 1.15 / 1000, delay: 2, us: true }; }
+  if (type === 'fermer') { const u = Math.round(f.cap * 0.15); return { units: -u, cost: -(u * S.capexPerUnit / 1000) * 0.25 + u * S.capexPerUnit / 1000 * 0.08, delay: 0 }; }
+}
+
+function unlocked(w, type) {
+  if (!w.tutorial) return true;
+  const cat = BIG[type].cat, y = w.year;
+  if (cat === 'Capacité' || cat === 'Financement') return y >= 1;
+  if (cat === 'M&A') return y >= 3;
+  return y >= 2;
+}
+function maxBig(w) { return w.board && w.board.conf < 35 ? 2 : 3; }
+
+function bigAllowed(w, f, type) {
+  const S = SECTORS[w.sector];
+  if (!unlocked(w, type)) return false;
+  if (type === 'rd') return !f.rd && f.gen < 4;
+  if (type === 'entry') return !f.present.em && f.entryAt == null;
+  if (type === 'exitUS') return f.present.us;
+  if (type === 'borrow') return !f.watch;
+  if (type === 'buyback') return !f.watch;
+  if (type === 'ma') return w.round && w.round.targets.length > 0;
+  if (type === 'usineUS') return f.usCap === 0 && !f.pipeline.some(p => p.us);
+  return true;
+}
+
+function borrowCap(w, f) {
+  const eb = f.last ? Math.max(f.last.ebitda, 0) : 0;
+  return Math.max(0, Math.floor(3.25 * eb - (f.debt - f.cash)));
+}
+
+function applyBig(w, f, b, flows, sim) {
+  const S = SECTORS[w.sector];
+  const P = Math.max(f.price, 0.5);
+  switch (b.type) {
+    case 'agrandir': case 'usine': case 'usineUS': {
+      const c = capexCost(w, f, b.type);
+      f.pipeline.push({ units: c.units, at: w.year + c.delay, us: !!c.us });
+      flows.capex += c.cost; f.ppe += c.cost; break;
+    }
+    case 'fermer': {
+      const c = capexCost(w, f, 'fermer');
+      const u = -c.units; f.cap = Math.max(Math.round(f.cap * 0.3), f.cap - u);
+      const val = u * S.capexPerUnit / 1000;
+      f.ppe = Math.max(0, f.ppe - val * 0.6);
+      flows.capex -= val * 0.25; flows.other += val * 0.08; break;
+    }
+    case 'rd': f.rd = { readyAt: w.year + 2, remaining: S.rdCost / 2 }; flows.rd += S.rdCost / 2; break;
+    case 'borrow': { const a = Math.min(Math.max(0, b.amount || 0), borrowCap(w, f)); f.debt += a; flows.fin += a; b.done = a; break; }
+    case 'repay': { const a = Math.min(Math.max(0, b.amount || 0), f.debt); f.debt -= a; flows.fin -= a; break; }
+    case 'equity': { const a = Math.max(0, b.amount || 0); const px = P * 0.9; f.shares += a / px; flows.fin += a; f.flags.equityAt = w.year; break; }
+    case 'buyback': { const a = Math.max(0, b.amount || 0); const px = P * 1.05; f.shares = Math.max(f.shares * 0.5, f.shares - a / px); flows.fin -= a; f.flags.buybackAt = w.year; break; }
+    case 'hedge': f.hedge = { fx: !!b.fx, mat: !!b.mat }; break;
+    case 'entry': f.entryAt = w.year + 1; flows.capex += S.entryCost; f.ppe += S.entryCost * 0.5; break;
+    case 'exitUS': f.present.us = false; f.N.us = 0; break;
+    case 'ma': {
+      const t = (w.round.targets || []).find(x => x.id === b.target);
+      if (!t || t.taken !== f.id) break;
+      flows.ma += t.paid;
+      f.flags.maAt = w.year;
+      const mid = (t.synLo + t.synHi) / 2;
+      let syn = sim ? mid : t.synLo + rand(w, 'rs2') * (t.synHi - t.synLo);
+      if (!sim && rand(w, 'rs2') < 0.25) { syn *= 0.3; t.failed = true; }
+      f.synergy = (f.synergy || 0) + syn; t.synReal = syn;
+      if (t.kind === 'startup') { f.gen = Math.min(4, f.gen + 1); if (f.rd && f.gen >= 4) f.rd = null; }
+      if (t.kind === 'distrib') { f.present.em = true; f.N.em = Math.max(f.N.em, 0.8); f.entryAt = null; }
+      if (t.kind === 'plant') { f.cap += t.units; f.ppe += t.paid * 0.8; }
+      if (t.kind === 'rival') {
+        const r = w.firms[t.firm];
+        if (r && r.alive) {
+          f.cap += r.cap; f.pipeline.push(...r.pipeline.map(p => Object.assign({}, p)));
+          f.usCap += r.usCap; f.gen = Math.max(f.gen, r.gen); f.cumVol += r.cumVol;
+          MKTS.forEach(m => { if (r.present[m]) { f.present[m] = true; f.N[m] = Math.max(f.N[m], r.N[m] * 0.9); } });
+          f.inv += r.inv; f.cash += r.cash; f.debt += r.debt; f.ppe += r.ppe; f.rec += r.rec;
+          r.alive = false; r.status = 'acquired'; r.acquiredBy = f.id; r.price = t.paid / Math.max(r.shares, 1);
+        }
+      }
+      break;
+    }
+  }
+}
+
+// ---------- RESOLUTION ----------
+function resolveYear(w, decisions, opts) {
+  opts = opts || {};
+  const sim = !!opts.sim;
+  const S = SECTORS[w.sector];
+  const state = opts.state || w.cycle.next;
+  const out = { year: w.year, state, rumor: null, firms: {} };
+  const alive0 = w.firms.filter(f => f.alive);
+  // reset per-year
+  const flows = {};
+  alive0.forEach(f => { flows[f.id] = { capex: 0, fin: 0, ma: 0, rd: 0, other: 0, hedgeCost: 0 }; f.hedge = { fx: false, mat: false }; });
+  // rumor realisation
+  if (!sim && w.round && w.round.rumor) {
+    const ru = RUMORS.find(x => x.id === w.round.rumor.id);
+    if (w.round.rumor.real) addEffects(w, ru.eff, false, true);
+    out.rumor = { id: ru.id, real: w.round.rumor.real };
+  }
+  if (sim && opts.forceRumor && w.round && w.round.rumor) addEffects(w, RUMORS.find(x => x.id === w.round.rumor.id).eff, true, true);
+  // R&D second tranche
+  alive0.forEach(f => { if (f.rd && f.rd.readyAt === w.year + 1 && f.rd.remaining > 0) { flows[f.id].rd += f.rd.remaining; f.rd.remaining = 0; } });
+  // big decisions: player first, then others
+  const lim = f => f.profile === 'player' ? maxBig(w) : 3;
+  ((w.round && w.round.targets) || []).forEach(t => {
+    if (t.taken != null) return;
+    const bidsT = [];
+    alive0.forEach(f => {
+      const d = decisions[f.id]; if (!d || t.firm === f.id || !bigAllowed(w, f, 'ma')) return;
+      const b = (d.big || []).slice(0, lim(f)).find(x => x.type === 'ma' && x.target === t.id);
+      if (!b) return;
+      const bid = Math.round(b.bid || t.reserve);
+      if (bid >= t.reserve) bidsT.push({ f: f.id, bid });
+    });
+    bidsT.sort((a, b) => b.bid - a.bid || a.f - b.f);
+    t.bids = bidsT;
+    if (bidsT.length) { t.taken = bidsT[0].f; t.paid = bidsT[0].bid; }
+  });
+  const order = alive0.slice().sort((a, b) => (a.profile === 'player' ? -1 : 0) - (b.profile === 'player' ? -1 : 0));
+  for (const f of order) {
+    const d = decisions[f.id]; if (!d || !f.alive) continue;
+    for (const b of (d.big || []).slice(0, lim(f))) { if (bigAllowed(w, f, b.type)) applyBig(w, f, b, flows[f.id], sim); }
+  }
+  // express effects (player)
+  const ex = (!sim && opts.express) ? opts.express : null;
+  const exFx = {};
+  if (ex) {
+    const card = EXPRESS.find(x => x.id === ex.id), fx = card.opts[ex.choice].fx, p = w.firms[0];
+    exFx.fx = fx; exFx.firm = 0;
+    let hit = true;
+    if (fx.gamble) { hit = rand(w, 'rs2') < fx.gamble; }
+    exFx.hit = hit;
+    if (fx.fixedMult) p.fixedMult *= fx.fixedMult;
+    if (fx.buybackPct && !p.watch) { const a = p.shares * fx.buybackPct * p.price * 1.05; p.shares *= (1 - fx.buybackPct); flows[0].fin -= a; }
+    if (fx.notoriety && hit) MKTS.forEach(m => { if (p.present[m]) p.N[m] = Math.max(0.1, p.N[m] + fx.notoriety); });
+    if (fx.cost) flows[0].other += fx.cost;
+    if (fx.loan) { flows[0].other += 0; p.loan = { amount: fx.loan, at: w.year + 1 }; flows[0].ma += fx.loan; }
+    if (fx.sponsor) p.sponsor = 3;
+    if (fx.recAdd) p.recRate += fx.recAdd;
+  }
+  // deliveries & entries
+  w.firms.forEach(f => {
+    if (!f.alive) return;
+    f.cap = Math.round(f.cap * (1 - WEAR)); f.usCap = Math.round(f.usCap * (1 - WEAR));
+    const due = f.pipeline.filter(p => p.at <= w.year);
+    due.forEach(p => { f.cap += p.units; if (p.us) f.usCap += p.units; });
+    f.pipeline = f.pipeline.filter(p => p.at > w.year);
+    if (f.entryAt != null && f.entryAt <= w.year) { f.present.em = true; f.N.em = Math.max(f.N.em, 0.3); f.entryAt = null; }
+    if (f.rd && f.rd.readyAt <= w.year) { f.gen = Math.min(4, f.gen + 1); f.rd = null; }
+  });
+  const M = w.mods;
+  const alive = w.firms.filter(f => f.alive);
+  const pr = prefT(w);
+  // retailer tenders: lowest quality-adjusted price wins, pay-as-bid
+  const carved = { eu: 0, us: 0, em: 0 }, won = {};
+  alive.forEach(f => { won[f.id] = []; });
+  ((w.round && w.round.contracts) || []).forEach(c => {
+    const offers = [];
+    alive.forEach(f => {
+      if (!f.present[c.m]) return;
+      const d = decisions[f.id]; if (!d) return;
+      let p = d.bids ? d.bids[c.id] : null;
+      if (p == null && !d.bids && d.bidF) {
+        const com = won[f.id].reduce((a, x) => a + x.vol, 0);
+        if (com + c.vol <= 0.3 * f.cap) p = roundP(w, Math.max(pr * d.bidF, (f.last ? f.last.unitCost : S.c0) * 1.06));
+      }
+      if (p == null || !(p > 0) || p > pr * 1.02 + 1e-9) return;
+      offers.push({ f: f.id, p, score: p * (1 - 0.02 * (f.gen - 1)) - 1e-6 * (f.N[c.m] || 0) });
+    });
+    offers.sort((a, b) => a.score - b.score || a.f - b.f);
+    c.offers = offers.map(o => ({ f: o.f, p: o.p }));
+    if (offers.length) { c.winner = offers[0].f; c.price = offers[0].p; carved[c.m] += c.vol; won[c.winner].push(c); } else c.winner = null;
+  });
+  // demand per market
+  const t = w.year;
+  const mediaF = Math.pow(MEDIA, t);
+  const kap = 1 + S.amp * (KAPPA[state] - 1);
+  const rateF = Math.exp(-S.rateBeta * (w.rate - R_STAR));
+  const res = {};
+  alive.forEach(f => { res[f.id] = { dem: {}, sales: {}, price: {}, mkt: {}, share: {}, lostUnits: 0 }; });
+  const mkTotals = {};
+  for (const m of MKTS) {
+    const base0 = S.markets[m].base * Math.pow(1 + S.markets[m].g, t) * kap * rateF * M.demand[m] * w.trend[m];
+    const base = Math.max(0.4 * base0, base0 - carved[m]);
+    const players = alive.filter(f => f.present[m]);
+    if (!players.length) { mkTotals[m] = { base, total: 0 }; continue; }
+    const U = players.map(f => {
+      const d = decisions[f.id] || f.lastDec;
+      const p = Math.max(1, d.price[m] || pr);
+      const mk = Math.max(0, d.mkt[m] || 0) * M.mktEff / mediaF;
+      let u = S.a * M.quality * f.gen - S.b * Math.log(p / pr) + S.c * Math.log(1 + mk / S.mktRef) + S.d * f.N[m];
+      u -= S.a * M.quality * Math.max(0, expGen(w) - f.gen); // obsolescence
+      if (M.genReq && f.gen < M.genReq.min) u -= M.genReq.penalty;
+      return u;
+    });
+    // outside option (imports, substitutes): 10 % when every firm is standard and up to date
+    const U0 = S.a * M.quality * expGen(w) + S.c * Math.LN2 + S.d + Math.log(players.length * OUT0 / (1 - OUT0));
+    const mx = Math.max(U0, ...U);
+    const E = U.map(u => Math.exp(u - mx)), sE = E.reduce((a, b) => a + b, 0);
+    const s0 = Math.exp(U0 - mx) / (Math.exp(U0 - mx) + sE);
+    const shares = E.map(e => e / sE);
+    const pAvg = players.reduce((a, f, i) => a + shares[i] * Math.max(1, (decisions[f.id] || f.lastDec).price[m] || pr), 0);
+    const total = base * Math.pow(pAvg / pr, -S.eps) * (1 - M.outside[m]) * (1 - s0) / (1 - OUT0);
+    mkTotals[m] = { base, total, pAvg };
+    players.forEach((f, i) => {
+      const d = decisions[f.id] || f.lastDec;
+      let dm = shares[i] * total;
+      if (ex && f.id === 0 && exFx.fx.demand) dm *= exFx.fx.demand;
+      res[f.id].dem[m] = dm; res[f.id].price[m] = Math.max(1, d.price[m] || pr); res[f.id].mkt[m] = Math.max(0, d.mkt[m] || 0);
+    });
+  }
+  // supply
+  alive.forEach(f => {
+    const d = decisions[f.id] || f.lastDec;
+    let capEff = f.cap * M.disruption;
+    if (ex && f.id === 0 && exFx.fx.capLoss && exFx.hit) capEff *= (1 - exFx.fx.capLoss);
+    const util = clamp(d.util == null ? 0.88 : d.util, 0.4, 1.0);
+    const prod = capEff * util;
+    const r = res[f.id];
+    r.prod = prod; r.capEff = capEff; r.util = util;
+    r.avail = prod + f.inv;
+    if (ex && f.id === 0 && exFx.fx.tender) { r.tender = Math.min(f.cap * exFx.fx.tender, Math.max(0, r.avail * 0.5)); r.avail -= r.tender; } else r.tender = 0;
+    r.cUnits = { eu: 0, us: 0, em: 0 }; r.cRev = 0; r.cPen = 0; r.cList = [];
+    won[f.id].forEach(c => { const del = Math.min(c.vol, Math.max(0, r.avail)); r.avail -= del; r.cUnits[c.m] += del; r.cRev += del * c.price / 1000; r.cPen += (c.vol - del) * c.price * 0.15 / 1000; r.cList.push({ id: c.id, name: c.name, m: c.m, vol: c.vol, del, price: c.price }); });
+    const totDem = MKTS.reduce((a, m) => a + (r.dem[m] || 0), 0);
+    const ratio = totDem > 0 ? Math.min(1, r.avail / totDem) : 0;
+    MKTS.forEach(m => { r.sales[m] = (r.dem[m] || 0) * ratio; });
+    r.left = r.avail - MKTS.reduce((a, m) => a + r.sales[m], 0);
+    r.lostUnits = totDem - (totDem * ratio);
+  });
+  // spill unserved demand once (50%)
+  for (const m of MKTS) {
+    const unserved = alive.reduce((a, f) => a + Math.max(0, (res[f.id].dem[m] || 0) - res[f.id].sales[m]), 0) * 0.5;
+    if (unserved < 1e-6) continue;
+    const takers = alive.filter(f => f.present[m] && res[f.id].left > 0.5);
+    const tw = takers.reduce((a, f) => a + (res[f.id].dem[m] || 0), 0);
+    takers.forEach(f => {
+      const share = tw > 0 ? (res[f.id].dem[m] || 0) / tw : 1 / takers.length;
+      const add = Math.min(res[f.id].left, unserved * share);
+      res[f.id].sales[m] += add; res[f.id].left -= add;
+    });
+  }
+  // financials
+  const sumUnits = {};
+  alive.forEach(f => {
+    const r = res[f.id], d = decisions[f.id] || f.lastDec, fl = flows[f.id];
+    const cU = r.cUnits.eu + r.cUnits.us + r.cUnits.em;
+    const units = MKTS.reduce((a, m) => a + r.sales[m], 0) + r.tender + cU;
+    sumUnits[f.id] = units;
+    const learn = Math.pow(Math.max(f.cumVol, 1) / (f.cap0 || (f.cap0 = f.cumVol)), -(S.learn || 0.234));
+    const matF = 1 + S.matShare * ((f.hedge.mat ? M.mat / M.matFresh : M.mat) - 1) * (1 - (S.passThrough || 0));
+    let unitCost = S.c0 * learn * matF * (f.flags.newPlantBonus ? 0.97 : 1);
+    const fxF = f.hedge.fx ? M.fx / M.fxFresh : M.fx;
+    let revenue = 0;
+    MKTS.forEach(m => { revenue += r.price[m] ? r.price[m] * r.sales[m] / 1000 * (m === 'em' ? fxF : 1) : 0; });
+    revenue += r.tender * pr * ((exFx.fx && exFx.fx.tenderPx) || 0.85) / 1000 + r.cRev;
+    const tariffUnits = Math.max(0, r.sales.us + r.cUnits.us - f.usCap);
+    const tariffCost = M.tariff * unitCost * tariffUnits / 1000;
+    const cogs = unitCost * units / 1000 + tariffCost;
+    const fixed = S.fixedPerCap * f.cap / 1000 * M.fixed * f.fixedMult;
+    const mktSpend = MKTS.reduce((a, m) => a + (f.present[m] ? r.mkt[m] : 0), 0) + (f.sponsor > 0 ? 12 : 0);
+    const sga = S.sga * revenue;
+    const invVal0 = f.inv * unitCost / 1000;
+    const newInv = Math.max(0, r.left);
+    const invVal1 = newInv * unitCost / 1000;
+    const carry = 0.1 * (invVal0 + invVal1) / 2;
+    // hedge cost: base premium + already-known shock priced in
+    let hedgeCost = 0;
+    if (f.hedge.mat) hedgeCost += S.matShare * (1 - (S.passThrough || 0)) * S.c0 * learn * units / 1000 * hedgeRate(w, 'mat');
+    if (f.hedge.fx) hedgeCost += (r.price.em ? r.price.em * r.sales.em / 1000 : 0) * hedgeRate(w, 'fx');
+    const rd = fl.rd;
+    let other = fl.other + r.cPen - (f.synergy || 0);
+    if (ex && f.id === 0 && exFx.fx.costPctRev) other += revenue * exFx.fx.costPctRev;
+    if (ex && f.id === 0 && exFx.fx.notoriety && exFx.hit) other += revenue * 0.01;
+    const ebitda = revenue - cogs - fixed - mktSpend - sga - carry - hedgeCost - rd - other;
+    const da = f.ppe * 0.1;
+    const ebit = ebitda - da;
+    const lastEbitda = f.last ? f.last.ebitda : ebitda;
+    const ndPrev = f.debt - f.cash;
+    const lev = lastEbitda > 0 ? ndPrev / lastEbitda : 9;
+    let spread = lev <= 1 ? 1.0 : lev <= 2 ? 1.5 : lev <= 3 ? 2.5 : lev <= 4 ? 4 : 6.5;
+    spread += M.spread + (f.watch ? 1.5 : 0) + (f.revolver ? 2 : 0);
+    const interest = f.debt * (w.rate + spread) / 100 - Math.max(0, f.cash) * Math.max(0, w.rate - 1) / 100;
+    let ebt = ebit - interest;
+    if (f.loan && f.loan.at === w.year && !sim) { const back = rand(w, 'rs2') < 0.6; if (back) { ebt += f.loan.amount * 0.1; fl.ma -= f.loan.amount * 1.0; } else { ebt -= f.loan.amount; } f.loanOutcome = back; f.loan = null; }
+    let taxable = ebt + Math.min(0, f.lossCF);
+    let tax = 0;
+    if (ebt > 0) { const use = Math.min(-f.lossCF, ebt); f.lossCF += use; taxable = ebt - use; tax = Math.max(0, taxable) * 0.25; } else f.lossCF += ebt;
+    const ni = ebt - tax;
+    // working capital
+    const rec1 = revenue * f.recRate;
+    const dWC = (invVal1 - invVal0) + (rec1 - f.rec);
+    const cfo = ni + da - dWC;
+    // dividends
+    const payout = clamp(d.payout || 0, 0, 0.8);
+    let div = (!f.watch && ni > 0) ? ni * payout : 0;
+    let cash = f.cash + cfo - fl.capex - fl.ma + fl.fin - div;
+    f.ppe = Math.max(0, f.ppe - da);
+    f.inv = newInv; f.rec = rec1;
+    f.cumVol += r.prod;
+    // revolver / distress
+    const minCash = Math.max(5, revenue * 0.02);
+    f.revolver = false;
+    let bankrupt = false;
+    if (cash < minCash) {
+      const need = minCash - cash;
+      const ndAfter = f.debt + need - minCash;
+      if (ebitda > 0 && ndAfter / ebitda <= 6) { f.debt += need; cash = minCash; f.revolver = true; }
+      else if (cash < 0) {
+        if (div > 0) { cash += div; div = 0; }
+        if (cash < 0) bankrupt = true;
+      }
+    }
+    f.cash = cash;
+    f.divCum += div / f.shares;
+    const nd = f.debt - f.cash;
+    const levNow = ebitda > 0 ? nd / ebitda : (nd > 0 ? 99 : 0);
+    const watchBefore = f.watch;
+    f.watch = levNow > 3.5;
+    const lostUnits = r.lostUnits;
+    // notoriety update
+    MKTS.forEach(m => { if (f.present[m]) f.N[m] = clamp(f.N[m] * 0.7 + 0.3 * Math.log(1 + (r.mkt[m] * M.mktEff / mediaF) / S.mktRef) / Math.LN2 + (f.sponsor > 0 ? 0.25 : 0), 0.05, 2.2); });
+    if (f.sponsor > 0) f.sponsor--;
+    const revPrev = f.last ? f.last.revenue : revenue;
+    const growth = revPrev > 0 ? revenue / revPrev - 1 : 0;
+    const shareM = {};
+    MKTS.forEach(m => { const tot = alive.reduce((a, g) => a + (res[g.id].sales[m] || 0), 0) / Math.max(1e-9, 1 - M.outside[m]); shareM[m] = tot > 0 ? r.sales[m] / tot : 0; });
+    const mh = (f.mkHist || []).slice(-2);
+    const cut = mh.length ? Math.max(0, 0.9 * mh.reduce((a, b) => a + b, 0) / mh.length - mktSpend) : 0;
+    const adj = ebitda - cut + rd; // the market looks through R&D spending and through marketing cuts
+    f.mkHist = (f.mkHist || []).concat([mktSpend]).slice(-3);
+    f.lastPref = pr;
+    f.last = { adj, contracts: r.cList, cPen: r.cPen, synergy: f.synergy || 0, cUnits: cU, year: w.year, revenue, cogs, fixed, mktSpend, sga, carry, hedgeCost, rd, other, tariffCost, ebitda, da, ebit, interest, tax, ni, div, cfo, capex: fl.capex, ma: fl.ma, fin: fl.fin, dWC,
+      cash: f.cash, debt: f.debt, nd, lev: levNow, units, sales: Object.assign({}, r.sales), dem: Object.assign({}, r.dem), price: Object.assign({}, r.price), mkt: Object.assign({}, r.mkt),
+      unitCost, util: r.capEff > 0 ? r.prod / r.capEff : 0, prod: r.prod, inv: f.inv, invVal: invVal1, lost: lostUnits, share: shareM, growth, cap: f.cap, gen: f.gen, spread, watchBefore };
+    f.lastDec = clone(d);
+    if (bankrupt) { f.status = 'bankrupt'; f.alive = false; f.price = 0; }
+    else if (levNow > 4.5 || (ebitda <= 0 && f.revolver)) { f.status = 'distress'; f.distressYears++; }
+    else { f.status = f.watch ? 'watch' : 'ok'; f.distressYears = 0; }
+  });
+  // liquidate IA distressed for 2+ years
+  w.firms.forEach(f => { if (f.alive && f.profile !== 'player' && f.distressYears >= 2 && !sim) { f.alive = false; f.status = 'liquidated'; f.price = 0; } });
+  // valuation
+  const final = w.year >= N_ROUNDS - 1;
+  w.firms.forEach(f => { if (f.alive) { f.price = valuation(w, f, f.last.adj, f.last.growth, state, final); f.ebHist = (f.ebHist || []).concat([f.last.adj]).slice(-3); f.last.wacc = wacc(w, f); f.last.roce = roce(f); } });
+  // effects aging
+  w.effects.forEach(e => { e.fresh = false; if (e.delay > 0) e.delay--; else e.left--; });
+  w.effects = w.effects.filter(e => e.left > 0);
+  // trends
+  if (!sim) MKTS.forEach(m => { w.trend[m] = clamp(w.trend[m] * Math.exp(gauss(w) * S.trendSd), 0.8, 1.25); });
+  // macro update
+  w.rate = clamp(Math.round((w.rate + 0.5 * (TAYLOR[state] - w.rate)) * 4) / 4, 0.25, 7);
+  w.cycle.last = state;
+  w.cycle.next = null;
+  out.mkTotals = mkTotals; out.exFx = exFx; out.rate = w.rate;
+  w.year++;
+  computeMods(w);
+  if (!sim) { boardReview(w); w.history.push(snapshot(w, out, decisions)); if (w.year >= N_ROUNDS || !w.firms[0].alive || w.board.revoked) w.over = true; }
+  return out;
+}
+
+function valuation(w, f, ebitda, growth, state, final) {
+  const S = SECTORS[w.sector];
+  const M = w.mods || { multiple: 1 };
+  const nd = f.debt - f.cash;
+  const lev = ebitda > 0 ? nd / ebitda : 9;
+  const g = clamp(growth || 0, -0.2, 0.3);
+  // final ranking is cycle-neutral: the last year's mood does not pick the winner
+  const sent = final ? 1 : (1 + (S.sentBeta == null ? 1 : S.sentBeta) * (SENTIMENT[state] - 1)) * M.multiple;
+  let mult = S.multiple * sent * (1 + 0.8 * g) * (1 - 0.06 * Math.max(0, lev - 2));
+  if (f.status === 'distress') mult *= 0.8;
+  mult = Math.max(2, mult);
+  const h = (f.ebHist || []).slice(-2);
+  const h1 = h.length ? h[h.length - 1] : ebitda, h2 = h.length > 1 ? h[0] : h1;
+  const norm = 0.5 * ebitda + 0.3 * h1 + 0.2 * h2; // 3-year normalised EBITDA
+  let ev = norm > 0 ? mult * norm : 0.5 * f.ppe;
+  ev += f.pipeline.reduce((a, p) => a + p.units * S.capexPerUnit / 1000 * 0.6, 0);
+  const eq = Math.max(ev - nd, 0.02 * ev + 1);
+  return eq / f.shares;
+}
+
+function hedgeRate(w, kind) {
+  const ru = w.round && w.round.rumor;
+  const p = ru && ((kind === 'mat' && ru.id === 'rMat') || (kind === 'fx' && ru.id === 'rFx')) ? ru.shownP / 100 : 0;
+  return 0.004 + 0.9 * p * 0.3; // near-fair premium: probability × size of the shock
+}
+function hedgeQuote(w, f) {
+  const S = SECTORS[w.sector], L = f.last || {};
+  const mat = S.matShare * (1 - (S.passThrough || 0)) * (L.unitCost || S.c0) * (L.units || 0) / 1000;
+  const fx = f.present.em && L.price && L.sales ? (L.price.em || 0) * (L.sales.em || 0) / 1000 : 0;
+  return { mat: mat * hedgeRate(w, 'mat'), fx: fx * hedgeRate(w, 'fx'), matExp: mat * 0.3, fxExp: fx * 0.3 };
+}
+function wacc(w, f) {
+  const S = SECTORS[w.sector], L = f.last || {};
+  const ke = w.rate + 5.5 * (S.beta || 1), kd = (w.rate + (L.spread || 1.5)) * 0.75;
+  const E = Math.max(f.price * f.shares, 1), D = Math.max(f.debt, 0);
+  return (E * ke + D * kd) / (E + D) / 100;
+}
+function roce(f) {
+  const L = f.last; if (!L || L.ebit == null) return null;
+  const ce = f.ppe + (L.invVal || 0) + f.rec;
+  return ce > 0 ? L.ebit * 0.75 / ce : 0;
+}
+function boardTarget(w) {
+  const S = SECTORS[w.sector], p = w.firms[0];
+  const h = (p.ebHist || []).slice(-2), base = h.length ? h.reduce((a, b) => a + b, 0) / h.length : 0;
+  if (base <= 0) return 0;
+  return base * (1.03 + 1.2 * S.amp * (KAPPA[w.round.indicators.consensus] - 1));
+}
+function boardReview(w) {
+  const p = w.firms[0], B = w.board, L = p.last; if (!p.alive || !L) return;
+  const reasons = []; let d = 0;
+  const add = (txt, v) => { d += v; reasons.push([txt, v]); };
+  const tgt = B.target;
+  if (tgt != null) {
+    const r = tgt > 0 ? L.ebitda / tgt : (L.ebitda > 0 ? 1.1 : 0.7);
+    if (r >= 1.05) add('Objectif d’EBITDA dépassé', 8); else if (r >= 0.95) add('Objectif d’EBITDA atteint', 3); else if (r >= 0.8) add('Objectif d’EBITDA manqué', -5); else add('Objectif d’EBITDA largement manqué', -10);
+  }
+  const rk = w.firms.slice().sort((a, b) => tsr(b) - tsr(a)).indexOf(p);
+  add(['Premier du secteur en création de valeur', 'Deuxième du secteur en création de valeur', 'Troisième du secteur en création de valeur', 'Dernier du secteur en création de valeur'][rk], [6, 2, -2, -6][rk]);
+  if (p.watch) add('Covenant bancaire franchi', -10);
+  if (L.div > 0) add('Dividende versé', 1);
+  B.conf = clamp(B.conf + d, 0, 100);
+  B.hist.push({ year: L.year, target: tgt, ebitda: L.ebitda, delta: d, conf: B.conf, reasons });
+  if (B.conf < 15 && w.year >= 3 && w.year < N_ROUNDS && w.difficulty !== 'etudiant') { B.revoked = true; p.status = 'revoked'; }
+}
+
+function snapshot(w, out, decisions) {
+  return { year: w.year, state: out ? out.state : null, rate: w.rate, rumor: out ? out.rumor : null,
+    firms: w.firms.map(f => ({ id: f.id, name: f.name, alive: f.alive, status: f.status, price: f.price, divCum: f.divCum,
+      revenue: f.last ? f.last.revenue : 0, ebitda: f.last ? f.last.ebitda : 0, nd: f.debt - f.cash, cap: f.cap, gen: f.gen, units: f.last ? f.last.units : 0,
+      big: decisions && decisions[f.id] ? (decisions[f.id].big || []).map(b => b.type + (b.target ? ':' + b.target : '')) : [] })) };
+}
+
+function tsr(f) { return f.price0 > 0 ? ((f.alive || f.status === 'acquired' ? f.price : 0) + f.divCum) / f.price0 - 1 : 0; }
+
+// ---------- AI ----------
+function cyclePosterior(w, noiseMult) {
+  const last = w.cycle.last, ind = w.round.indicators;
+  const sd = 2.2 * (noiseMult || 1);
+  const post = {};
+  let tot = 0;
+  STATES.forEach(s => {
+    const prior = TRANS[last][s];
+    const lik = Math.exp(-0.5 * Math.pow((ind.pmi - PMI_MEAN[s]) / sd, 2)) * (ind.consensus === s ? 2 : 1);
+    post[s] = prior * lik; tot += post[s];
+  });
+  STATES.forEach(s => post[s] = tot > 0 ? post[s] / tot : 0.25);
+  return post;
+}
+
+function othersAssumed(w, self) {
+  const ds = {};
+  w.firms.forEach(f => { if (f.alive && f.id !== self.id) ds[f.id] = rollDec(w, f); });
+  return ds;
+}
+
+// what a firm does if it simply keeps its relative positioning: same price gap to the reference, same real marketing, production matched to demand
+function rollDec(w, f) {
+  const d = clone(f.lastDec || defaultDecision(w, f)); d.big = []; delete d.bids;
+  const k = f.lastPref ? prefT(w) / f.lastPref : 1, L = f.last || {};
+  MKTS.forEach(m => { if (d.price[m]) d.price[m] = roundP(w, d.price[m] * k); if (d.mkt[m]) d.mkt[m] = d.mkt[m] * MEDIA; });
+  const dem = L.dem ? MKTS.reduce((x, m) => x + (L.dem[m] || 0), 0) + (L.cUnits || 0) : 0;
+  d.util = clamp((Math.max(L.units || f.cap * 0.85, dem) * 1.03 - f.inv) / Math.max(1, f.cap * (1 - WEAR) * w.mods.disruption), 0.5, 1);
+  return d;
+}
+function centralPath(s0, H) { const path = [s0]; while (path.length < H) { const s = path[path.length - 1]; path.push(STATES.slice().sort((a, b) => TRANS[s][b] - TRANS[s][a])[0]); } return path; }
+function simPath(w, fid, dec, states) {
+  const sw = clone(w); sw.rs = 777; sw.rs2 = 777; const flows = [];
+  for (let t = 0; t < states.length; t++) {
+    const f = sw.firms[fid]; if (!f.alive) return { dead: true, flows };
+    const ds = othersAssumed(sw, f);
+    ds[fid] = t === 0 ? clone(dec) : rollDec(sw, f);
+    if (t > 0) sw.round = { targets: [] };
+    resolveYear(sw, ds, { sim: true, state: states[t] });
+    const g = sw.firms[fid]; if (!g.alive) return { dead: true, flows };
+    flows.push({ fcf: g.last.cfo - g.last.capex - g.last.ma, ebitda: g.last.ebitda });
+  }
+  return { dead: false, flows };
+}
+// NPV and IRR of each big decision taken alone, against the same plan without it (DAF central scenario, rivals unchanged)
+function projectNPVs(w, f, baseDec, items, H) {
+  H = H || 5;
+  const S = SECTORS[w.sector], k = wacc(w, f), st = centralPath(w.round.indicators.consensus, H);
+  const b0 = clone(baseDec); b0.big = [];
+  const A = simPath(w, f.id, b0, st);
+  return items.map(item => {
+    if (A.dead) return null;
+    const b1 = clone(b0); b1.big = [item];
+    const B = simPath(w, f.id, b1, st);
+    if (B.dead) return { dead: true, wacc: k };
+    const fl = B.flows.map((x, i) => x.fcf - A.flows[i].fcf);
+    fl[H - 1] += (B.flows[H - 1].ebitda - A.flows[H - 1].ebitda) * S.multiple * 0.7;
+    const npv = r => fl.reduce((a, c, i) => a + c / Math.pow(1 + r, i), 0);
+    let irr = null, lo = -0.9, hi = 3;
+    if (npv(lo) * npv(hi) < 0) { for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (npv(lo) * npv(mid) <= 0) hi = mid; else lo = mid; } irr = (lo + hi) / 2; }
+    return { npv: npv(k), irr, wacc: k };
+  });
+}
+// everything the player could know before the year is resolved: used to judge decisions, not outcomes
+function capturePre(w) {
+  const p = w.firms[0], L = p.last || {}, rivals = w.firms.filter(f => f.alive && f.id !== 0);
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+  return { last: w.cycle.last, post: cyclePosterior(w, 1), rumor: w.round.rumor ? { id: w.round.rumor.id, shownP: w.round.rumor.shownP } : null,
+    lev: L.lev || 0, multiple: w.mods.multiple, myC: L.unitCost || 0, gen: p.gen, rd: !!p.rd, inv: L.inv || 0, units: L.units || 1, lost: L.lost || 0, cash: p.cash, revenue: L.revenue || 1,
+    rivalP: avg(rivals.map(f => rollDec(w, f).price.eu || 0)), rivalC: avg(rivals.map(f => (f.last || {}).unitCost || 0)), maxGen: rivals.length ? Math.max(...rivals.map(f => f.gen)) : 1,
+    expGen: expGen(w, w.year + 1), targets: (w.round.targets || []).map(t => ({ id: t.id, V: t.V, synLo: t.synLo, synHi: t.synHi })) };
+}
+
+function simulatePlan(w, f, plan, states) {
+  // returns objective components over 2 years
+  const sw = clone(w);
+  sw.rs = 12345;
+  const ds = othersAssumed(sw, f);
+  ds[f.id] = plan;
+  const p0 = sw.firms[f.id].price * sw.firms[f.id].shares;
+  const div0 = sw.firms[f.id].divCum;
+  resolveYear(sw, ds, { sim: true, state: states[0] });
+  const g = sw.firms[f.id];
+  if (!g.alive) return { dead: true };
+  const y1 = clone(g.last);
+  const plan2 = clone(plan); plan2.big = [];
+  const ds2 = othersAssumed(sw, g); ds2[f.id] = plan2;
+  sw.round = { targets: [] };
+  resolveYear(sw, ds2, { sim: true, state: states[1] });
+  const h = sw.firms[f.id];
+  if (!h.alive) return { dead: true };
+  return { dead: false, value: h.price * h.shares, value0: p0, div: (h.divCum - div0) * h.shares, rev: h.last.revenue, rev1: y1.revenue,
+    share: (h.last.share.eu + h.last.share.us) / 2, cash: h.cash, lev: Math.max(y1.lev, h.last.lev), watch: h.watch || y1.lev > 3.5, cap: h.cap, ebitda: h.last.ebitda };
+}
+
+function aiScore(profile, r, belief) {
+  if (r.dead) return -1e9;
+  let s = r.value + r.div;
+  const pen = r.lev > 3.5 ? 0.7 * r.value : r.lev > 3 ? 0.2 * r.value : 0;
+  if (profile === 'builder') s += 0.35 * r.rev + 900 * r.share - pen - (r.lev > 3 ? 0.1 * r.value : 0);
+  if (profile === 'manager') s += 1.2 * r.div + 0.4 * r.cash - pen * 1.5 - Math.max(0, r.lev - 1.5) * 0.08 * r.value;
+  if (profile === 'opportunist') {
+    const late = belief.sur + belief.exp * 0.4;
+    s += late * 0.35 * r.cash - pen;
+  }
+  return s;
+}
+
+function aiDecide(w, f) {
+  const S = SECTORS[w.sector];
+  const noiseMult = { etudiant: 1.8, analyste: 1.2, associe: 0.9 }[w.difficulty] || 1.2;
+  const post = cyclePosterior(w, noiseMult);
+  const ranked = STATES.slice().sort((a, b) => post[b] - post[a]);
+  const s1 = ranked[0];
+  const s2alt = ranked[1];
+  const follow = s => STATES.slice().sort((a, b) => TRANS[s][b] - TRANS[s][a])[0];
+  const scen = [[s1, follow(s1), post[s1]], [s2alt, follow(s2alt), post[s2alt]]];
+  const pr = prefT(w);
+  const last = f.last || {};
+  const cost = last.unitCost || S.c0;
+  const prof = f.profile;
+  const pf = prof === 'builder' ? [0.9, 0.95, 1.0, 1.04] : prof === 'manager' ? [0.97, 1.02, 1.06, 1.1] : [0.93, 0.98, 1.02, 1.06];
+  const mf = (w.tutorial && w.year === 0) ? [1] : prof === 'manager' ? [0.6, 0.9, 1.2] : [0.8, 1.1, 1.5];
+  const mInf = Math.pow(MEDIA, w.year);
+  const expDem = (last.units || f.cap * 0.85) * (1.04 + S.amp * (KAPPA[s1] - KAPPA[w.cycle.last]));
+  const util = clamp((expDem * 1.03 - f.inv) / Math.max(1, f.cap * (1 - WEAR) * w.mods.disruption), 0.5, 1);
+  let bidF = null;
+  if (S.contracts && w.round.contracts) {
+    bidF = { builder: 0.9, manager: 0.97, opportunist: 0.93 }[prof] + ((last.util || 0.88) < 0.85 ? -0.03 : (last.util || 0.88) > 0.97 ? 0.03 : 0) + (rand(w, 'rs2') - 0.5) * 0.03;
+  }
+  const payout = prof === 'manager' ? 0.5 : prof === 'builder' ? 0.15 : 0.3;
+  const mk = (pfac, mfac, big) => {
+    const d = { price: {}, mkt: {}, util, payout, big: big || [] };
+    if (bidF) d.bidF = bidF;
+    MKTS.forEach(m => { d.price[m] = roundP(w, Math.max(pr * pfac, cost * 1.08)); d.mkt[m] = f.present[m] || (m === 'em' && (big || []).some(b => b.type === 'entry' || (b.type === 'ma'))) ? Math.round(S.mktRef * mfac * mInf) : 0; });
+    return d;
+  };
+  const evalPlan = d => { let s = 0, wsum = 0; for (const [a, b, p] of scen) { const r = simulatePlan(w, f, d, [a, b]); s += p * aiScore(prof, r, post); wsum += p; } return s / Math.max(wsum, 1e-9); };
+  let best = null, bestS = -Infinity, cands = [];
+  for (const p of pf) for (const m of mf) { const d = mk(p, m); const s = evalPlan(d); cands.push([s, d]); if (s > bestS) { bestS = s; best = d; } }
+  const bp = best;
+  // big decision candidates
+  const bigs = [];
+  const lev = last.lev || 1;
+  const recBelief = post.rec + post.rep;
+  const add = arr => bigs.push(arr);
+  const capOk = f.pipeline.length === 0 && (last.util || 0) > (prof === 'manager' ? 0.95 : prof === 'builder' ? 0.84 : 0.8) && f.inv < 0.1 * (last.units || 1);
+  if (capOk) add([{ type: 'agrandir' }]);
+  if (capOk && prof !== 'manager') add([{ type: 'usine' }]);
+  if (bigAllowed(w, f, 'rd')) add([{ type: 'rd' }]);
+  if (bigAllowed(w, f, 'entry')) add([{ type: 'entry' }]);
+  if (w.mods.tariff > 0 && bigAllowed(w, f, 'usineUS')) add([{ type: 'usineUS' }]);
+  if (w.round.rumor && lev > 1.5 && w.round.rumor.shownP >= 45) {
+    const ru = w.round.rumor;
+    if (ru.id === 'rMat') add([{ type: 'hedge', mat: true, fx: false }]);
+    if (ru.id === 'rFx' && f.present.em) add([{ type: 'hedge', fx: true, mat: false }]);
+  }
+  if (f.debt > 0 && prof !== 'builder') add([{ type: 'repay', amount: Math.round(Math.min(f.debt, Math.max(0, f.cash - (last.revenue || 500) * 0.05)) * 0.6) }]);
+  if (!f.watch && prof !== 'builder' && f.cash > (last.revenue || 500) * 0.12) add([{ type: 'buyback', amount: Math.round(f.cash * 0.4) }]);
+  if (capOk && !f.watch && prof === 'builder') add([{ type: 'usine' }, { type: 'borrow', amount: Math.round(capexCost(w, f, 'usine').cost) }]);
+  (w.round.targets || []).forEach(t => {
+    if (t.taken != null || t.firm === f.id) return;
+    const u = rand(w, 'rs2');
+    let prem = null;
+    if (prof === 'builder') prem = u * 0.2;
+    else if (prof === 'opportunist') { if (recBelief > 0.45 || t.kind === 'rival') prem = u * 0.15; }
+    else if (t.kind === 'startup' && f.gen < expGen(w, w.year + 1)) prem = u * 0.05;
+    if (prem == null) return;
+    const bid = Math.round(t.reserve * (1 + prem));
+    if (f.cash + borrowCap(w, f) < bid) return;
+    const tb = [{ type: 'ma', target: t.id, bid }];
+    if (f.cash < bid * 1.1 && !f.watch) tb.push({ type: 'borrow', amount: Math.round(bid - f.cash * 0.5) });
+    add(tb);
+  });
+  const scored = [[bestS, []]];
+  const fragile = f.watch || f.status === 'distress' || lev > 3;
+  for (const b of bigs) {
+    if (!b.every(x => unlocked(w, x.type))) continue;
+    if (fragile && b.some(x => ['agrandir', 'usine', 'usineUS', 'ma', 'borrow', 'buyback', 'entry'].includes(x.type))) continue;
+    const d = clone(bp); d.big = b.filter(x => !(x.amount != null && x.amount <= 0));
+    if (d.big.some(x => x.type === 'entry')) d.mkt.em = Math.round(S.mktRef * mInf);
+    let s = evalPlan(d);
+    // heuristics per profile
+    const isCap = b.some(x => ['agrandir', 'usine', 'usineUS'].includes(x.type));
+    if (isCap) {
+      if (prof === 'opportunist') s += (recBelief - 0.5) * 0.15 * Math.abs(bestS);
+      if (prof === 'builder' && (last.util || 0) > 0.85) s += 0.04 * Math.abs(bestS);
+      if (prof === 'manager') s -= 0.03 * Math.abs(bestS);
+    }
+    if (b.some(x => x.type === 'rd')) s += (f.gen < expGen(w, w.year + 2) ? (prof === 'manager' ? 0.05 : 0.08) : 0.01) * Math.abs(bestS);
+    if (b.some(x => x.type === 'entry')) s += (prof === 'builder' ? 0.05 : 0.02) * Math.abs(bestS);
+    if (b.some(x => x.type === 'ma')) { if (prof === 'opportunist') s += recBelief * 0.06 * Math.abs(bestS); }
+    if (b.some(x => x.type === 'hedge')) s += (lev > 2.5 ? 0.04 : 0.015) * Math.abs(bestS);
+    scored.push([s, d.big]);
+  }
+  scored.sort((a, b) => b[0] - a[0]);
+  // combine up to 3 non-conflicting improvements
+  const chosen = [];
+  const cats = new Set();
+  for (const [s, b] of scored) {
+    if (chosen.length >= 3) break;
+    if (s <= bestS * (bestS > 0 ? 1.002 : 0.998)) break;
+    if (!b.length) continue;
+    const cs = b.map(x => BIG[x.type].cat);
+    if (cs.some(c => cats.has(c) && c !== 'Financement')) continue;
+    if (chosen.length + b.length > 3) continue;
+    b.forEach(x => { chosen.push(x); cats.add(BIG[x.type].cat); });
+  }
+  // noise: sometimes skip the marginal last decision
+  const r = rand(w, 'rs2');
+  if (chosen.length > 1 && r < (w.difficulty === 'etudiant' ? 0.35 : 0.15)) chosen.pop();
+  bp.big = chosen;
+  bp._belief = s1;
+  return bp;
+}
+
+// ---------- ANALYSIS ----------
+function bridge(w, p, r) {
+  const a = p.last, b = r.last;
+  let price = 0;
+  MKTS.forEach(m => { if (a.sales[m] > 0) price += ((a.price[m] || 0) - (b.price[m] || a.price[m] || 0)) * a.sales[m] / 1000; });
+  const unitM_b = b.units > 0 ? (b.revenue - b.cogs) / b.units : 0;
+  const volume = (a.units - b.units) * unitM_b; // k units × k€/unit = M€
+  const costE = -(a.unitCost - b.unitCost) * a.units / 1000;
+  const rest = (a.ebitda - b.ebitda) - price - volume - costE;
+  return { start: b.ebitda, price, volume, cost: costE, rest, end: a.ebitda };
+}
+
+// decisions are judged on what was knowable when they were taken (pre = capturePre before resolution)
+function detectFiches(w, f, dec, out, pre) {
+  pre = pre || {};
+  const got = [], L = f.last, bigs = (dec && dec.big) || [], big = bigs.map(b => b.type);
+  const known = pre.last || 'exp', post = pre.post || {};
+  const alarm = known === 'sur' || (post.rec || 0) > 0.45, trough = known === 'rec' || known === 'rep';
+  if (big.some(t => ['agrandir', 'usine', 'usineUS'].includes(t))) got.push(alarm ? 'capexTop' : trough ? 'capexBottom' : null);
+  if (pre.rivalP && dec.price && (dec.price.eu || 0) < pre.rivalP * 0.93 && pre.myC >= pre.rivalC * 0.99) got.push('priceWar');
+  const startup = f.flags.maAt === L.year;
+  if (!pre.rd && !big.includes('rd') && !startup && pre.gen < 4 && (pre.maxGen > pre.gen || pre.expGen - pre.gen >= 0.8) && !f.flags.rdLateSeen && unlocked({ tutorial: w.tutorial, year: L.year }, 'rd')) { got.push('rdLate'); f.flags.rdLateSeen = true; }
+  if (L.lev > 3.5) got.push(L.watchBefore ? 'leverage' : 'watch');
+  if (L.inv > 0.25 * L.units && pre.inv > 0.25 * pre.units) got.push('overstock');
+  if (L.lost > 0.06 * (L.units + L.lost) && pre.lost > 0.06 * (pre.units + pre.lost)) got.push('underinvest');
+  const rich = known === 'sur' || (pre.multiple || 1) > 1.05;
+  if (big.includes('buyback') && rich) got.push('buybackTop');
+  if (big.includes('equity') && rich) got.push('equityHigh');
+  const ma = bigs.find(b => b.type === 'ma');
+  if (ma && f.flags.maAt === L.year) {
+    got.push(trough ? 'maBottom' : known === 'sur' ? 'maTop' : null);
+    const t = (pre.targets || []).find(x => x.id === ma.target);
+    if (t && (ma.bid || 0) > t.V + 6 * (t.synLo + t.synHi) / 2) got.push('maOverpay');
+  }
+  if (f.cash > 0.3 * L.revenue && pre.cash > 0.3 * pre.revenue) got.push('lazyCash');
+  const h = bigs.find(b => b.type === 'hedge') || {}, ru = pre.rumor;
+  const rel = k => ru && ((k === 'mat' && ru.id === 'rMat') || (k === 'fx' && ru.id === 'rFx' && f.present.em));
+  ['mat', 'fx'].forEach(k => {
+    if (rel(k)) { if (!h[k] && ru.shownP >= 50 && pre.lev > 2) got.push('unhedged'); if (h[k] && ru.shownP >= 40 && pre.lev > 1) got.push('hedgeWin'); }
+    else if (h[k]) got.push('hedgeWaste');
+  });
+  if ((L.contracts || []).some(c => c.price < pre.myC * 1.12)) got.push('winnersCurse');
+  if (L.roce != null && L.wacc != null) { const low = L.roce < L.wacc - 0.02; if (low && f.flags.lowRoce) got.push('valueDestroy'); f.flags.lowRoce = low; }
+  return got.filter((x, i, a) => x && a.indexOf(x) === i);
+}
+
+function fmtU(u0, S) { // u in k units (model scale)
+  const u = u0 * DSCALE;
+  if (u >= 1e6) return (u / 1e6).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' Md ' + S.unit;
+  if (u >= 1000) return (u / 1000).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' M ' + S.unit;
+  return Math.round(u).toLocaleString('fr-FR') + ' k ' + S.unit;
+}
+
+if (typeof module !== 'undefined' && typeof window === 'undefined') module.exports = { WEAR, MEDIA, expGen, unlocked, maxBig, rollDec, simPath, projectNPVs, capturePre, hedgeQuote, hedgeRate, wacc, roce, boardTarget, centralPath, DSCALE, roundP, othersAssumed, cyclePosterior, BIG, PROFILE, STATE_LABEL, MKT_LABEL, N_ROUNDS, Y0, fmtU, borrowCap, SECTORS, EVENTS, RUMORS, EXPRESS, FICHES, STATES, newWorld, setupRound, resolveYear, aiDecide, defaultDecision, tsr, bridge, detectFiches, valuation, simulatePlan, capexCost, bigAllowed, prefT, clone, MKTS };
+// ===== ENGINE END =====
+
+// ===== ART · corporate noir =====
+const C = { bg: '#07090d', navy: '#0e1626', navy2: '#142036', steel: '#3a4759', steel2: '#5d6b7e', line: '#24324a', gold: '#c9a75c', gold2: '#e3cf9a', text: '#ece8df', red: '#9e2b25', green: '#4f9a6e' };
+
+function sil(kind) {
+  // editorial silhouette bust, flat steel on navy
+  const head = '<ellipse cx="60" cy="52" rx="19" ry="23" fill="#4a586c"/>';
+  const neck = '<rect x="52" y="70" width="16" height="14" fill="#3f4c5f"/>';
+  let body = '<path d="M16 132c3-30 20-46 44-46s41 16 44 46z" fill="#2a3445"/>';
+  let hair = '';
+  if (kind === 'margo') { hair = '<path d="M38 56c-4-28 10-40 23-40 16 0 27 12 23 40-2 12-6 22-6 22l-4-26c-6-6-12-12-14-20-4 10-12 16-18 20l-2 26s-2-10-2-22z" fill="#1b2230"/>'; body = '<path d="M16 132c3-30 20-46 44-46s41 16 44 46z" fill="#1f2735"/><path d="M50 86l10 22 10-22" fill="#d9d4c8"/>'; }
+  if (kind === 'daf') { hair = '<path d="M41 50c0-18 9-28 19-28s19 10 19 28c-6-8-12-12-19-12s-13 4-19 12z" fill="#1b2230"/><circle cx="60" cy="24" r="9" fill="#1b2230"/>'; }
+  if (kind === 'journaliste') { hair = '<path d="M38 58c-2-26 8-38 22-38s24 12 22 38c-4-10-10-16-22-18-10 2-18 8-22 18z" fill="#1b2230"/><path d="M80 52c6 14 4 30-2 38" stroke="#1b2230" stroke-width="7" fill="none"/>'; body = '<path d="M16 132c3-30 20-46 44-46s41 16 44 46z" fill="#5a4a32"/>'; }
+  if (kind === 'banquier') { hair = '<path d="M41 48c0-18 9-26 19-26s19 8 19 26c-6-6-10-12-12-16-8 6-18 10-26 16z" fill="#1b2230"/>'; body = '<path d="M16 132c3-30 20-46 44-46s41 16 44 46z" fill="#1f2735"/><path d="M52 86l8 14 8-14" fill="#d9d4c8"/><path d="M60 92l-3 6 3 16 3-16z" fill="#7a1f1c"/>'; }
+  if (kind === 'board') { hair = '<path d="M41 46c2-14 9-22 19-22s17 8 19 22c-4-6-8-9-12-10-6 2-16 4-26 10z" fill="#8a93a0"/>'; body = '<path d="M16 132c3-30 20-46 44-46s41 16 44 46z" fill="#161c28"/><path d="M52 86l8 14 8-14" fill="#d9d4c8"/><path d="M60 92l-3 6 3 16 3-16z" fill="#c9a75c"/>'; }
+  if (kind === 'activiste') { hair = '<rect x="44" y="46" width="14" height="7" rx="2" fill="#0b0f16"/><rect x="62" y="46" width="14" height="7" rx="2" fill="#0b0f16"/><path d="M58 49h4" stroke="#0b0f16" stroke-width="2"/>'; body = '<path d="M16 132c3-30 20-46 44-46s41 16 44 46z" fill="#111722"/>'; }
+  return `<svg viewBox="0 0 120 132" class="portrait" aria-hidden="true"><rect width="120" height="132" fill="${C.navy2}"/><circle cx="60" cy="60" r="56" fill="none" stroke="${C.gold}" stroke-opacity=".35"/>${body}${neck}${head}${hair}</svg>`;
+}
+function portrait(kind) { return sil(kind); }
+
+function windows(x, y, w, h, seed, lit) {
+  let s = '', k = seed;
+  for (let r = y + 6; r < y + h - 4; r += 7) for (let c = x + 4; c < x + w - 4; c += 6) { k = (k * 9301 + 49297) % 233280; if (k / 233280 < lit) s += `<rect x="${c}" y="${r}" width="3" height="3.4" fill="${C.gold}" fill-opacity="${0.35 + (k % 50) / 100}"/>`; }
+  return s;
+}
+function towers(W, H, lit, tint) {
+  const t = [[0, 60, 30], [26, 96, 26], [50, 70, 34], [90, 128, 30], [118, 84, 28], [150, 150, 36], [190, 104, 30], [222, 136, 26], [252, 90, 34], [290, 118, 28], [322, 76, 30], [354, 108, 26], [378, 66, 30]];
+  let s = '';
+  t.forEach(([x, h, w], i) => { const y = H - h * H / 180; s += `<rect x="${x}" y="${y}" width="${w}" height="${H - y}" fill="${i % 3 ? '#0d1422' : '#111a2b'}" stroke="${tint || C.line}" stroke-width=".6"/>` + windows(x, y, w, H - y, i * 77 + 13, lit); });
+  // Grande Arche-like cube
+  s += `<g transform="translate(58 ${H - 46})"><path d="M0 0h46v46H0z M7 7v39h32V7z" fill="#1c2638" fill-rule="evenodd" stroke="${C.steel2}" stroke-width=".8"/><path d="M7 7h32" stroke="${C.gold}" stroke-opacity=".5"/></g>`;
+  return s;
+}
+function sky(W, H, top, bottom) { return `<defs><linearGradient id="sk${top.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk${top.slice(1)})"/>`; }
+
+function scene(kind, opts) {
+  opts = opts || {};
+  const W = 400, H = 180;
+  let s = '';
+  if (kind === 'city' || kind === 'skyline') {
+    s = sky(W, H, '#05070b', '#14203a') + `<path d="M0 ${H - 2}H${W}" stroke="${C.gold}" stroke-opacity=".5"/>` + towers(W, H, 0.42);
+  } else if (kind === 'board') {
+    s = sky(W, H, '#05070b', '#101a2e');
+    s += `<g opacity=".9">${towers(W, 120, 0.35)}</g>`;
+    s += `<rect x="0" y="0" width="${W}" height="${H}" fill="none"/>`;
+    [80, 160, 240, 320].forEach(x => s += `<path d="M${x} 0V120" stroke="#0a0f18" stroke-width="5"/>`);
+    s += `<rect x="0" y="118" width="${W}" height="62" fill="#090d14"/>`;
+    s += `<path d="M40 180 L150 132 H250 L360 180 Z" fill="#1a1410" stroke="${C.gold}" stroke-opacity=".35"/>`;
+    [[118, 136], [150, 132], [250, 132], [282, 136], [96, 150], [304, 150]].forEach(([x, y]) => s += `<rect x="${x - 9}" y="${y - 22}" width="18" height="22" rx="4" fill="#06080c"/>`);
+    s += `<path d="M120 8h160" stroke="${C.gold}" stroke-opacity=".4"/>`;
+  } else if (kind === 'trading' || kind === 'market') {
+    s = `<rect width="${W}" height="${H}" fill="#06080c"/>`;
+    const rows = opts.rows || [];
+    if (rows.length) {
+      rows.forEach((r, i) => { const y = 34 + i * 36; s += `<path d="M16 ${y + 12}H384" stroke="${C.line}"/><text x="20" y="${y}" fill="${C.text}" font-family="Oswald, 'Arial Narrow', sans-serif" font-size="19" letter-spacing="1">${r[0]}</text><text x="380" y="${y}" text-anchor="end" fill="${r[1] >= 0 ? '#6fbf8e' : '#d0564c'}" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600" style="font-variant-numeric:tabular-nums">${r[1] >= 0 ? '▲' : '▼'} ${Math.abs(r[1]).toFixed(1).replace('.', ',')} %</text>`; });
+    } else {
+      for (let i = 0; i < 3; i++) { const x = 14 + i * 128; s += `<rect x="${x}" y="20" width="116" height="78" fill="#0b1120" stroke="${C.line}"/>`; let p = `M${x + 6} 80`; let v = 60; for (let j = 1; j < 14; j++) { v += Math.sin(i * 3 + j * 1.7) * 9; p += ` L${x + 6 + j * 8} ${Math.max(28, Math.min(92, v))}`; } s += `<path d="${p}" fill="none" stroke="${i === 1 ? '#d0564c' : '#6fbf8e'}" stroke-width="1.6"/>`; }
+      s += `<rect x="0" y="112" width="${W}" height="68" fill="#0a0e16"/><path d="M0 112H${W}" stroke="${C.gold}" stroke-opacity=".4"/>`;
+    }
+  } else if (kind === 'jet') {
+    s = sky(W, H, '#0a0d16', '#3a2c22');
+    s += `<rect y="128" width="${W}" height="52" fill="#090b10"/>`;
+    for (let x = 10; x < W; x += 34) s += `<circle cx="${x}" cy="150" r="1.6" fill="${C.gold}"/>`;
+    s += `<g transform="translate(110 92)"><path d="M0 26 C40 18 140 16 190 20 L206 24 L190 30 C140 34 40 34 0 30 Z" fill="#c9ccd2"/><path d="M80 24 L120 2 L134 2 L110 24Z" fill="#aeb3bb"/><path d="M84 30 L118 50 L132 50 L108 30Z" fill="#9aa0a9"/><path d="M170 20 L186 0 L196 0 L188 22Z" fill="#aeb3bb"/>${[40, 52, 64, 76, 88, 100, 112, 124, 136].map(x => `<rect x="${x}" y="22" width="5" height="4" rx="1" fill="#1b2230"/>`).join('')}</g>`;
+  } else if (kind === 'plant') {
+    s = sky(W, H, '#05070b', '#141c2e');
+    s += `<rect y="140" width="${W}" height="40" fill="#0a0d13"/><path d="M0 140H${W}" stroke="${C.gold}" stroke-opacity=".35"/>`;
+    [40, 70, 100].forEach(x => s += `<rect x="${x}" y="60" width="26" height="80" rx="13" fill="#1a2232" stroke="${C.line}"/><rect x="${x + 11}" y="48" width="4" height="14" fill="#1a2232"/>`);
+    s += `<path d="M140 140V92l40 18V92l40 18V92l40 18V74h30v66z" fill="#121a29" stroke="${C.line}"/>` + windows(146, 112, 140, 26, 5, 0.6);
+    s += `<rect x="276" y="40" width="10" height="34" fill="#1a2232"/><path d="M281 40c-6-12 8-14 2-26" stroke="#4a586c" stroke-width="5" fill="none" opacity=".6"/>`;
+    s += `<g transform="translate(310 118)"><rect width="46" height="22" fill="#d9d4c8"/><rect x="46" y="6" width="18" height="16" fill="#c4bfb2"/><circle cx="10" cy="24" r="4" fill="#06080c"/><circle cx="54" cy="24" r="4" fill="#06080c"/><circle cx="66" cy="16" r="2" fill="${C.gold2}"/></g>`;
+  } else if (kind === 'track') {
+    s = sky(W, H, '#05070b', '#0f1830');
+    s += `<path d="M0 90 Q200 60 400 90 V180 H0Z" fill="#0d1422"/>`;
+    [[60, 20], [340, 20]].forEach(([x, y]) => { s += `<rect x="${x - 2}" y="${y}" width="4" height="70" fill="#2a3445"/><rect x="${x - 14}" y="${y - 8}" width="28" height="10" fill="${C.gold2}"/><path d="M${x - 14} ${y + 2} L${x - 60} 180 H${x + 60} L${x + 14} ${y + 2}Z" fill="${C.gold}" opacity=".06"/>`; });
+    s += `<path d="M0 130 Q200 110 400 130 V180 H0Z" fill="#5a2a22"/>`;
+    for (let i = 0; i < 4; i++) s += `<path d="M0 ${140 + i * 10} Q200 ${120 + i * 10} 400 ${140 + i * 10}" stroke="#e8e2d4" stroke-opacity=".5" fill="none"/>`;
+  } else if (kind === 'storm') {
+    s = sky(W, H, '#120607', '#3a1412') + towers(W, H, 0.12, '#3a1a1a');
+    s += `<path d="M0 ${H - 2}H${W}" stroke="#d0564c" stroke-opacity=".7"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" class="scene" aria-hidden="true">${s}</svg>`;
+}
+
+function productArt(sector) {
+  const g = C.gold;
+  if (sector === 'mdd') return `<svg viewBox="0 0 120 80" class="prod" aria-hidden="true"><rect x="22" y="10" width="76" height="60" rx="3" fill="none" stroke="${g}" stroke-width="2"/><path d="M22 24h76" stroke="${g}" stroke-width="1.2"/><circle cx="46" cy="46" r="11" fill="none" stroke="${g}" stroke-width="2"/><circle cx="74" cy="46" r="11" fill="none" stroke="${g}" stroke-width="2"/><circle cx="43" cy="43" r="1.4" fill="${g}"/><circle cx="49" cy="48" r="1.4" fill="${g}"/><circle cx="71" cy="44" r="1.4" fill="${g}"/><circle cx="77" cy="49" r="1.4" fill="${g}"/><text x="60" y="20" text-anchor="middle" font-family="Oswald, Arial Narrow, sans-serif" font-size="8" fill="${g}" letter-spacing="2">MDD</text></svg>`;
+  return `<svg viewBox="0 0 120 80" class="prod" aria-hidden="true"><path d="M12 54c0-8 6-11 12-13l18-7c5-8 8-16 18-16 5 0 5 6 8 11 5 7 15 8 22 10 5 2 7 7 7 12z" fill="none" stroke="${g}" stroke-width="2"/><path d="M10 54h88v6c0 5-3 8-8 8H20c-6 0-10-5-10-10z" fill="none" stroke="${g}" stroke-width="2"/><path d="M48 30l8 8M55 26l8 8M62 22l8 8" stroke="${g}" stroke-width="1.5"/></svg>`;
+}
+
+function logo(size) {
+  return `<div class="logo ${size || ''}"><svg viewBox="0 0 40 40" class="crest" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="none" stroke="${C.gold}" stroke-width="1.5"/><path d="M8 30V10l12 12 12-12v20" fill="none" stroke="${C.gold}" stroke-width="2.4"/><path d="M14 33h12" stroke="${C.gold}" stroke-width="1.2"/></svg><div><div class="lg1">MARGE OU CRÈVE</div><div class="lg2">THE CORPORATE WAR GAME</div></div></div>`;
+}
+
+function coverArt() { return scene('board'); }
+
+// ===== UI =====
+const SAVE_KEY = 'marge-ou-creve-v3';
+const G = { w: null, screen: 'cover', dec: null, tab: 'macro', fiches: {}, yearFiches: [], lastOut: null, aiDecs: null, prevPrices: null,
+  express: null, overlay: null, setup: { sector: 'mdd', diff: 'analyste', tutorial: true, seed: Math.floor(Math.random() * 90000) + 10000 }, projTimer: null, exTimer: null,
+  dtab: 'courant', log: [], name: '', codes: '', proj: null, roundSnap: null, preStatus: null };
+const $app = () => document.getElementById('app');
+const NAMES = { daf: 'Hélène Varenne, directrice financière', journaliste: 'Lina Ferrand, Le Quotidien des Affaires', banquier: 'Octave Delmas, banquier d’affaires', activiste: 'Burt Kessler, fonds activiste', margo: 'Margo Pinch', board: 'Armand Pinch, président du conseil' };
+
+// ---------- format ----------
+const nf0 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+const nf2 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+const M = x0 => { const x = x0 * DSCALE; if (Math.abs(x) >= 1000) return nf1.format(x / 1000) + ' Md€'; return (Math.abs(x) < 10 && x !== 0 ? nf1.format(x) : nf0.format(Math.round(x))) + ' M€'; };
+const EUR = x => nf0.format(Math.round(x)) + ' €';
+const SH = x => nf2.format(x) + ' €';
+const PX = x => (x < 20 ? nf2.format(x) : nf0.format(Math.round(x))) + ' €';
+const PCT = (x, sign) => (sign && x > 0 ? '+' : '') + nf1.format(x * 100) + ' %';
+const PCT0 = (x, sign) => (sign && x > 0 ? '+' : '') + nf0.format(Math.round(x * 100)) + ' %';
+const X = x => (x > 50 ? '>50' : nf1.format(x)) + '×';
+const LEV = x => x < 0 ? 'trésorerie nette' : X(x);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const S_ = () => SECTORS[G.w.sector];
+const P_ = () => G.w.firms[0];
+const yearOf = () => Y0 + ((G.screen === 'results' || G.screen === 'debrief' || G.screen === 'end') && G.lastOut ? G.lastOut.year : G.w.year);
+const rating = lev => lev < 0.5 ? 'AA' : lev < 1.5 ? 'A' : lev < 2.5 ? 'BBB' : lev < 3.5 ? 'BB' : lev < 4.5 ? 'B' : 'CCC';
+const genName = g => S_().genNames[Math.max(0, Math.min(3, g - 1))];
+const stLbl = s => STATE_LABEL[s] || s;
+const stArt = s => ({ exp: 'une expansion', sur: 'une surchauffe', rec: 'une récession', rep: 'une reprise' }[s]);
+
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ w: G.w, screen: G.screen, dec: G.dec, tab: G.tab, fiches: G.fiches, yearFiches: G.yearFiches, lastOut: G.lastOut, aiDecs: G.aiDecs, prevPrices: G.prevPrices, setup: G.setup, dtab: G.dtab, log: G.log, name: G.name, roundSnap: G.roundSnap, preStatus: G.preStatus })); } catch (e) { } }
+function loadSaved() { try { const s = localStorage.getItem(SAVE_KEY); const o = s ? JSON.parse(s) : null; return o && o.w && SECTORS[o.w.sector] && o.w.board ? o : null; } catch (e) { return null; } }
+function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { } }
+
+// ---------- components ----------
+const HEADS = { daf: 'Note confidentielle · Direction financière', journaliste: 'Dépêche · Le Quotidien des Affaires', banquier: 'Appel privé · Delmas & Associés', activiste: 'Lettre ouverte · Kessler Capital', margo: 'Présidence du Groupe Pinch', board: 'Conseil d’administration · Résolution' };
+function bubble(who, html, opts) {
+  opts = opts || {};
+  return `<div class="panel msg ${opts.cls || ''} ${opts.shout ? 'alert' : ''}"><div class="who">${portrait(who)}</div><div class="mbody"><div class="mhead">${HEADS[who]}</div><div class="mtext">${html}</div><div class="nameplate">${NAMES[who]}</div></div></div>`;
+}
+function caption(txt) { return `<div class="caption">${txt}</div>`; }
+function btn(label, a, cls, extra) { return `<button class="btn ${cls || ''}" data-a="${a}" ${extra || ''}>${label}</button>`; }
+
+function topbar() {
+  if (!G.w || G.screen === 'cover') return '';
+  const p = P_(), n = Math.min(G.w.year + (G.screen === 'results' || G.screen === 'debrief' || G.screen === 'end' ? 0 : 1), N_ROUNDS);
+  const t = tsr(p);
+  const nf = Object.keys(G.fiches).length;
+  return `<header class="topbar"><span class="brand">MARGE OU CRÈVE</span><span class="conf ${G.w.board.conf < 35 ? 'low' : ''}" title="Confiance du conseil d’administration">Conseil ${Math.round(G.w.board.conf)}</span><span class="yr">${yearOf()} <small>${Math.max(1, n)}/${N_ROUNDS}</small></span><span class="px">${SH(p.price)} <small class="${t >= 0 ? 'up' : 'down'}">${PCT0(t, true)}</small></span><button class="icon" data-a="fiches" title="Fiches réflexes">Fiches${nf ? ' ' + nf : ''}</button><button class="icon" data-a="help" title="Aide">?</button></header>`;
+}
+
+function render() {
+  clearInterval(G.exTimer);
+  const scr = { cover, planche, briefing, decisions, transition, results, debrief, end }[G.screen] || cover;
+  $app().innerHTML = topbar() + `<main class="screen s-${G.screen}">${scr()}</main>` + (G.screen === 'decisions' ? pinBar() : '') + overlay();
+  if (G.screen === 'decisions') updateProjection();
+  if (G.overlay === 'express') startExpressTimer();
+  window.scrollTo(0, 0);
+  save();
+}
+function rerenderKeepScroll() { const y = window.scrollY; render(); window.scrollTo(0, y); }
+
+// ---------- COVER ----------
+function cover() {
+  const saved = loadSaved();
+  const st = G.setup;
+  const card = id => { const S = SECTORS[id]; return `<button class="sector ${st.sector === id ? 'on' : ''}" data-a="pickSector" data-v="${id}">${productArt(id)}<b>${S.name}</b><span>${S.tagline}</span><em>Rivaux : ${S.rivals.map(r => r[0]).join(', ')}</em></button>`; };
+  const diff = [['etudiant', 'Étudiant'], ['analyste', 'Analyste'], ['associe', 'Associé']];
+  return `<div class="cover">
+    <div class="cover-head">${logo('big')}</div>
+    <div class="panel cover-panel">${coverArt()}<div class="cover-tag">Huit exercices. Trois rivaux. Un seul juge : la valeur pour l’actionnaire.</div></div>
+    <p class="story">À 29 ans, Margo Pinch hérite du Groupe Pinch, groupe industriel coté valorisé plusieurs dizaines de milliards d’euros. Le conseil d’administration lui laisse huit exercices pour créer plus de valeur que ses trois rivaux. Mêmes usines, même dette, même marché au départ. <b>Margo, c’est vous.</b></p>
+    ${saved && saved.w && !saved.w.over ? `<div class="resume">${btn(`Reprendre la partie · ${SECTORS[saved.w.sector].name}, ${Y0 + saved.w.year}`, 'resume', 'primary')}</div>` : ''}
+    <h2 class="h">Votre industrie</h2>
+    <div class="sectors">${card('mdd')}${card('run')}</div>
+    <h2 class="h">Difficulté</h2>
+    <div class="seg">${diff.map(([k, l]) => `<button class="${st.diff === k ? 'on' : ''}" data-a="pickDiff" data-v="${k}">${l}</button>`).join('')}</div>
+    <p class="hint">${{ etudiant: 'Les IA lisent mal le cycle et hésitent. Indicateurs moins bruités.', analyste: 'Les IA sont rationnelles et lisent correctement les indicateurs.', associe: 'Les IA lisent finement le cycle. Les indicateurs sont plus bruités pour vous comme pour elles.' }[st.diff]}</p>
+    <label class="opt tuto"><input type="checkbox" data-a="pickTuto" ${st.tutorial ? 'checked' : ''}><span><b>Prise en main progressive</b><br><small>Prix et production la première année, puis de nouveaux leviers chaque année, pour vous comme pour les IA.</small></span></label>
+    <details class="prof"><summary>Mode prof : scénario commun et classement de promo</summary><label>Numéro de scénario <input id="seed" inputmode="numeric" value="${st.seed}"></label><p class="hint">Toute la promo joue le même scénario (même secteur, même difficulté, même numéro) : même cycle, mêmes événements, mêmes rumeurs. En fin de partie, chaque étudiant copie son code de partie et vous l’envoie.</p><p>${btn('Ouvrir le classement de promo', 'classe', 'ghost')}</p></details>
+    <div class="cta">${btn('Ouvrir le premier conseil', 'start', 'primary big')}</div>
+  </div>`;
+}
+
+// ---------- PLANCHE
+function unlockText() {
+  const w = G.w, S = S_();
+  if (!w.tutorial) return '';
+  return ['Pour ce premier exercice, vous ne réglez que les <b>prix</b> et la <b>production</b>.',
+    `Nouveaux leviers cette année : <b>${S.mktLabel.toLowerCase()}, dividende, capacité, financement</b>${S.contracts ? ' et <b>appels d’offres des enseignes</b>' : ''}.`,
+    'Nouveaux leviers cette année : <b>R&D, couvertures, international</b>.',
+    'Dernier levier débloqué : les <b>acquisitions</b>.'][w.year] || '';
+}
+function planche() {
+  const w = G.w, r = w.round, S = S_(), Y = Y0 + w.year, B = w.board;
+  const ev = r.event ? EVENTS.find(e => e.id === r.event) : null;
+  let sc = [S.scene, 'city', 'jet', 'board'][w.year % 4];
+  if (ev && ['rateUp', 'rateDown', 'euphoria'].includes(ev.id)) sc = 'trading';
+  if (ev && ['crash', 'credit'].includes(ev.id)) sc = 'storm';
+  if (w.year === 0) sc = 'board';
+  const cap1 = w.year === 0 ? `Janvier ${Y}. Siège du Groupe Pinch, Paris. Premier conseil d’administration de Margo.` : `Janvier ${Y}. Le conseil d’administration se réunit pour l’exercice ${w.year + 1} sur ${N_ROUNDS}.`;
+  let jText;
+  if (ev) jText = `<b>${esc(ev.t)}</b><br>${esc(ev.txt)}${r.eventVictim ? ` <i>La marque visée : ${esc(r.eventVictim)}.</i>` : ''}`;
+  else jText = 'Pas de coup de tonnerre à la une cette année. Les marchés guettent les chiffres.';
+  let bText = '';
+  if (r.rumor) { const ru = RUMORS.find(x => x.id === r.rumor.id); bText += `Entre nous… <b>${esc(ru.t.replace('{mat}', S.matName))}</b>. Les marchés y croient à ${r.rumor.shownP} %.`; }
+  else bText += 'Rien d’inhabituel dans les salles de marché.';
+  const targets = r.targets.filter(t => t.taken == null);
+  if (targets.length) bText += `<br>J’ai ${targets.length > 1 ? targets.length + ' dossiers' : 'un dossier'} aux enchères : ${targets.map(t => '<b>' + esc(t.name) + '</b>').join(', ')}. Vos rivaux les regardent aussi.`;
+  if (r.contracts && r.contracts.length) bText += `<br>${r.contracts.length} enseignes lancent leur appel d’offres : ${r.contracts.map(c => '<b>' + esc(c.name) + '</b>').join(', ')}.`;
+  let dText;
+  if (w.year === 0) dText = `Notre seul juge : le cours de bourse plus les dividendes, dans ${N_ROUNDS} ans. Rien n’est acquis : les usines s’usent de 3 % par an, le produit vieillit, la publicité coûte chaque année plus cher. Les économistes voient ${stArt(r.indicators.consensus)} cette année.`;
+  else { const L = P_().last; dText = `L’an dernier : chiffre d’affaires ${M(L.revenue)}, EBITDA ${M(L.ebitda)}, ROCE ${PCT(L.roce || 0)} pour un coût du capital de ${PCT(L.wacc || 0)}. C’était ${stArt(w.cycle.last)}. Les économistes voient ${stArt(r.indicators.consensus)} cette année, mais ils se trompent une fois sur trois.`; }
+  const ul = unlockText(); if (ul) dText += '<br>' + ul;
+  let cText = B.target > 0 ? `Objectif ${Y} : un EBITDA d’au moins <b>${M(B.target)}</b>.` : `Objectif ${Y} : <b>revenir à un EBITDA positif</b>.`;
+  cText += ` Confiance du conseil : <b>${Math.round(B.conf)}/100</b>.`;
+  if (w.year === 0) cText += (w.difficulty === 'etudiant' ? ' Votre père dirigeait ce groupe. Moi, je compte les voix.' : ' Votre père dirigeait ce groupe. Moi, je compte les voix. Sous 15, je vous fais révoquer.');
+  else if (B.conf < 25) cText += ' Un vote de révocation se prépare, ma chère nièce.';
+  else if (B.conf < 35) cText += ' Le conseil ne vous laisse plus que 2 grandes décisions par an.';
+  else if (B.conf >= 75) cText += ' Le conseil vous suit. Pour l’instant.';
+  return `<div class="page">
+    <div class="panel wide sceneP">${scene(sc)}${caption(cap1)}</div>
+    ${bubble('journaliste', jText)}
+    ${bubble('banquier', bText)}
+    ${bubble('board', cText, { cls: 'wide' })}
+    ${bubble('daf', dText, { cls: 'wide' })}
+  </div>
+  <div class="cta">${btn('Ouvrir le briefing →', 'go', 'primary big', 'data-v="briefing"')}</div>`;
+}
+
+// ---------- BRIEFING ----------
+function briefing() {
+  const tabs = [['macro', 'Conjoncture'], ['rivals', 'Concurrents'], ['me', 'Vos comptes']];
+  let body = G.tab === 'rivals' ? rivalsTab() : G.tab === 'me' ? accounts(P_()) : macroTab();
+  return `<h1 class="title">Briefing ${Y0 + G.w.year}</h1>
+  <div class="seg tabs">${tabs.map(([k, l]) => `<button class="${G.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${l}</button>`).join('')}</div>
+  ${body}
+  <div class="cta">${btn('Prendre les décisions →', 'go', 'primary big', 'data-v="decisions"')}</div>`;
+}
+
+function macroTab() {
+  const w = G.w, I = w.round.indicators, S = S_();
+  const card = (t, v, note, cls) => `<div class="kpi ${cls || ''}"><span>${t}</span><b>${v}</b><small>${note}</small></div>`;
+  const effects = w.effects.map(e => describeEffect(e)).filter(Boolean);
+  const ru = w.round.rumor ? RUMORS.find(x => x.id === w.round.rumor.id) : null;
+  return `<div class="kpis">
+    ${card('Cycle de l’an dernier', w.year === 0 ? 'Expansion' : stLbl(w.cycle.last), 'Connu. L’année qui vient ne l’est pas.')}
+    ${card('Consensus des économistes', stLbl(I.consensus), 'Juste 2 fois sur 3')}
+    ${card('PMI manufacturier', nf1.format(I.pmi), 'Repères : >55 surchauffe · ~50 reprise · <48 récession', I.pmi >= 55 ? 'hot' : I.pmi < 48 ? 'cold' : '')}
+    ${card(S.demandIndicator, nf1.format(I.dem), 'Base 100 = année normale', I.dem >= 105 ? 'hot' : I.dem < 92 ? 'cold' : '')}
+    ${card('Courbe des taux 10 ans − 2 ans', (I.curve > 0 ? '+' : '') + nf2.format(I.curve) + ' pt', I.curve < 0 ? 'Inversée : signal classique de récession' : 'Pentue : pas d’alerte', I.curve < 0 ? 'cold' : '')}
+    ${card('Taux directeur', nf2.format(w.rate) + ' %', 'Neutre : 2,5 %. Plus haut, la demande et la dette souffrent.')}
+  </div>
+  <div class="box"><h3>Ce qui pèse sur le marché cette année</h3>${effects.length ? '<ul>' + effects.map(e => `<li>${e}</li>`).join('') + '</ul>' : '<p>Aucun choc en cours.</p>'}
+  ${ru ? `<p class="rumor">Rumeur : ${esc(ru.t.replace('{mat}', S.matName))} (probabilité perçue ${w.round.rumor.shownP} %). Elle se jouera pendant l’année : une couverture prise maintenant vous protège.</p>` : ''}</div>
+  <div class="box"><h3>Votre marché</h3><div class="tablewrap"><table><tr><th>Marché</th><th>Demande de base</th><th>Croissance tendancielle</th><th>Vous</th></tr>
+  ${MKTS.map(m => `<tr><td>${MKT_LABEL[m]}</td><td>${fmtU(S.markets[m].base * Math.pow(1 + S.markets[m].g, w.year), S)}</td><td>${PCT0(S.markets[m].g, true)}/an</td><td>${P_().present[m] ? 'Présent' : P_().entryAt != null ? 'Entrée en cours' : 'Absent'}</td></tr>`).join('')}</table></div>
+  <p class="hint">Technologie : le marché attend l’équivalent de la génération ${nf1.format(expGen(w))} cette année et ${nf1.format(expGen(w, w.year + 2))} dans deux ans. Un produit en retard perd des clients au profit des importations.</p>
+  <p class="hint">Prix de référence du marché : ${PX(prefT(w))} par ${S.unitOne}. Il baisse d’environ 3 % par an : la technologie et la concurrence poussent les prix vers le bas.</p></div>`;
+}
+
+function describeEffect(e) {
+  const yrs = e.delay > 0 ? ` (à partir de l’an prochain, ${e.left} ans)` : e.left > 1 && e.left < 50 ? ` (encore ${e.left} ans)` : e.left >= 50 ? ' (permanent)' : ' (cette année)';
+  const S = S_();
+  switch (e.k) {
+    case 'demand': return `Demande ${e.m === 'all' ? 'tous marchés' : MKT_LABEL[e.m]} ${PCT0(e.mult - 1, true)}${yrs}`;
+    case 'mat': return `Matières premières (${S.matName}) ${PCT0(e.mult - 1, true)}${yrs}`;
+    case 'fx': return `Monnaie kaldave ${PCT0(e.mult - 1, true)}${yrs}`;
+    case 'tariff': return `Droits de douane américains de ${PCT0(e.rate)}${yrs}. Une usine aux États-Unis y échappe.`;
+    case 'multiple': return `Multiples boursiers ${PCT0(e.mult - 1, true)}${yrs}`;
+    case 'spread': return `Spreads de crédit +${nf0.format(e.add * 100)} pb${yrs}`;
+    case 'outside': return `Concurrent low-cost : ${PCT0(e.share)} du marché ${e.ms.map(m => MKT_LABEL[m]).join(' et ')}${yrs}`;
+    case 'pref': return `Pression sur les prix de référence ${PCT0(e.mult - 1, true)}${yrs}`;
+    case 'disruption': return `Capacités du secteur limitées à ${PCT0(e.mult)}${yrs}`;
+    case 'quality': return `Poids de la technologie dans le choix des clients ${PCT0(e.mult - 1, true)}${yrs}`;
+    case 'genReq': return `Norme : produits avant la génération ${e.min} pénalisés${yrs}`;
+    case 'mktEff': return `Efficacité du marketing ${PCT0(e.mult - 1, true)}${yrs}`;
+    case 'fixed': return `Coûts fixes du secteur ${PCT0(e.mult - 1, true)}${yrs}`;
+  }
+  return null;
+}
+
+function rivalsTab() {
+  const w = G.w;
+  const rows = w.firms.map(f => {
+    const L = f.last || {};
+    const st = { ok: '', watch: '<span class="tag warn">sous surveillance</span>', distress: '<span class="tag bad">en détresse</span>', bankrupt: '<span class="tag dead">faillite</span>', acquired: '<span class="tag dead">racheté</span>', liquidated: '<span class="tag dead">liquidé</span>' }[f.status] || '';
+    if (!f.alive) return `<tr class="dead"><td><i class="dot" style="background:${f.color}"></i>${esc(f.name)} ${st}</td><td colspan="9"></td></tr>`;
+    const pipe = f.pipeline.reduce((a, p) => a + p.units, 0);
+    const avgP = MKTS.filter(m => L.sales && L.sales[m] > 0).map(m => L.price[m]);
+    const pAvg = avgP.length ? avgP.reduce((a, b) => a + b, 0) / avgP.length : 0;
+    const mkt = L.mkt ? MKTS.reduce((a, m) => a + (L.mkt[m] || 0), 0) : 0;
+    return `<tr class="${f.profile === 'player' ? 'me' : ''}"><td><i class="dot" style="background:${f.color}"></i><b>${esc(f.name)}</b>${f.profile !== 'player' ? `<br><small>${PROFILE[f.profile].label}</small>` : ''} ${st}</td>
+      <td>${SH(f.price)}<br><small class="${tsr(f) >= 0 ? 'up' : 'down'}">${PCT0(tsr(f), true)}</small></td>
+      <td>${M(L.revenue || 0)}</td><td>${PCT0((L.ebitda || 0) / Math.max(1, L.revenue || 1))}</td><td>${LEV(L.lev || 0)}<br><small>${rating(L.lev || 0)}</small></td>
+      <td>${fmtU(f.cap, S_())}${pipe ? `<br><small>+${fmtU(pipe, S_())} en chantier</small>` : ''}</td>
+      <td>${f.gen}${f.rd ? '<br><small>R&D en cours</small>' : ''}</td><td>${PX(pAvg)}</td><td>${M(mkt)}</td>
+      <td>${L.share ? MKTS.map(m => f.present[m] ? PCT0(L.share[m] || 0) : '–').join(' / ') : ''}</td></tr>`;
+  }).join('');
+  return `<p class="lead">Le « Courrier » : les comptes de l’an dernier de tout le secteur, publics comme ceux de sociétés cotées.</p>
+  <div class="tablewrap"><table class="courier"><tr><th>Société</th><th>Cours<br>TSR</th><th>CA</th><th>Marge EBITDA</th><th>Dette nette / EBITDA</th><th>Capacité</th><th>Gén.</th><th>Prix moyen</th><th>${S_().mktLabel}</th><th>Parts EU / US / KA</th></tr>${rows}</table></div>
+  <div class="box"><h3>Ce que l’on sait de leur style</h3><ul>${w.firms.filter(f => f.profile !== 'player').map(f => `<li><i class="dot" style="background:${f.color}"></i><b>${esc(f.name)}</b>, ${PROFILE[f.profile].label.toLowerCase()} : ${PROFILE[f.profile].desc}.</li>`).join('')}</ul><p class="hint">Les IA ont les mêmes informations que vous et ne connaissent pas l’avenir. Elles supposent que vous referez ce que vous avez fait l’an dernier.</p></div>`;
+}
+
+function accounts(f) {
+  const L = f.last, S = S_();
+  if (!L || L.cogs == null) return `<div class="box"><p>Premier exercice : vos comptes de départ sont identiques à ceux des concurrents. Chiffre d’affaires d’environ ${M(L ? L.revenue : 0)}, marge EBITDA d’environ ${PCT0(S.initMargin)}, trésorerie ${M(f.cash)}, dette ${M(f.debt)}, capacité ${fmtU(f.cap, S)}.</p></div>`;
+  const row = (l, v, cls) => `<tr class="${cls || ''}"><td>${l}</td><td>${M(v)}</td></tr>`;
+  return `<div class="acc">
+  <div class="box"><h3>Compte de résultat ${Y0 + L.year}</h3><table class="fin">
+    ${row('Chiffre d’affaires', L.revenue, 'strong')}${row('Coût des ventes', -L.cogs)}${L.tariffCost > 0 ? row('dont droits de douane', -L.tariffCost, 'sub') : ''}
+    ${row('Coûts fixes d’usine', -L.fixed)}${row('Marketing', -L.mktSpend)}${row('Frais généraux', -L.sga)}${L.rd ? row('R&D', -L.rd) : ''}${L.carry ? row('Portage des stocks', -L.carry) : ''}${L.hedgeCost ? row('Couvertures', -L.hedgeCost) : ''}${L.other ? row('Autres charges', -L.other) : ''}
+    ${row('EBITDA', L.ebitda, 'strong')}${row('Amortissements', -L.da)}${row('Intérêts nets', -L.interest)}${row('Impôts', -L.tax)}${row('Résultat net', L.ni, 'strong')}
+  </table></div>
+  <div class="box"><h3>Flux de trésorerie</h3><table class="fin">${row('Flux opérationnel', L.cfo)}${row('dont variation du BFR', -L.dWC, 'sub')}${row('Investissements', -L.capex)}${row('Acquisitions et prêts', -L.ma)}${row('Financement (dette, capital, rachats)', L.fin)}${row('Dividendes', -L.div)}${row('Trésorerie de fin', f.cash, 'strong')}</table></div>
+  <div class="box"><h3>Bilan simplifié</h3><table class="fin">${row('Trésorerie', f.cash)}${row('Stocks', L.invVal)}${row('Créances clients', f.rec)}${row('Immobilisations', f.ppe)}${row('Dette financière', -f.debt, 'strong')}</table>
+  <p class="hint">Dette nette / EBITDA : <b>${LEV(L.lev)}</b>, notation ${rating(L.lev)}. Covenant bancaire : 3,5×.</p>
+  <p class="hint">ROCE (résultat d’exploitation après impôt / capitaux employés) : <b>${PCT(L.roce || 0)}</b>. Coût moyen pondéré du capital (WACC) : <b>${PCT(L.wacc || 0)}</b>. ${(L.roce || 0) >= (L.wacc || 0) ? 'Vous créez de la valeur.' : 'Vous détruisez de la valeur.'}</p></div>
+  <div class="box"><h3>Opérations</h3><table class="fin kv">
+    <tr><td>Capacité</td><td>${fmtU(f.cap, S)}</td></tr><tr><td>Production / utilisation</td><td>${fmtU(L.prod, S)} · ${PCT0(L.util)}</td></tr>
+    <tr><td>Ventes</td><td>${fmtU(L.units, S)}</td></tr><tr><td>Ventes perdues (capacité)</td><td>${fmtU(L.lost, S)}</td></tr><tr><td>Stock de fin</td><td>${fmtU(L.inv, S)}</td></tr>
+    <tr><td>Coût variable unitaire</td><td>${PX(L.unitCost)}</td></tr><tr><td>Produit</td><td>${genName(f.gen)}</td></tr></table></div>
+  </div>`;
+}
+
+// ---------- DECISIONS ----------
+const DTABS = [['courant', 'Courant', null], ['invest', 'Investir', ['Capacité', 'R&D', 'International']], ['fin', 'Financer', ['Financement', 'Couverture']], ['deals', 'Deals', ['M&A']]];
+const CAT_TYPES = { 'Capacité': ['agrandir', 'usine', 'usineUS', 'fermer'], 'R&D': ['rd'], 'International': ['entry', 'exitUS'], 'Financement': ['borrow', 'repay', 'equity', 'buyback'], 'Couverture': ['hedge'], 'M&A': ['ma'] };
+const NPV_TYPES = ['agrandir', 'usine', 'usineUS', 'fermer', 'rd', 'entry', 'exitUS'];
+const catOpen = cat => unlocked(G.w, CAT_TYPES[cat][0]);
+const catYear = cat => Y0 + (cat === 'Capacité' || cat === 'Financement' ? 1 : cat === 'M&A' ? 3 : 2);
+const oid = k => 'o-' + k.replace(/[._]/g, '-');
+function slider(k, min, max, step, val, label, out, cls) { return `<label class="sl ${cls || ''}"><span>${label}</span><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${oid(k)}">${out}</output></label>`; }
+function fullCost() { const p = P_(), S = S_(), L = p.last; return L.fixed != null ? L.unitCost + (L.fixed + L.sga) / Math.max(1, L.units) * 1000 : S.c0 + S.fixedPerCap / 0.88 + S.sga * prefT(G.w); }
+
+function decisions() {
+  const w = G.w, p = P_(), S = S_(), d = G.dec, pr = prefT(w), L = p.last, tut0 = w.tutorial && w.year === 0;
+  const hasC = !!(w.round.contracts && w.round.contracts.length);
+  const nBig = d.big.length, mx = maxBig(w);
+  const tabs = DTABS.map(([k, l, cats]) => {
+    const open = !cats || cats.some(catOpen) || (k === 'deals' && hasC);
+    const n = cats ? d.big.filter(b => cats.includes(BIG[b.type].cat)).length + (k === 'deals' ? Object.keys(d.bids || {}).length : 0) : 0;
+    const lab = k === 'deals' ? (S.contracts ? 'Contrats, M&A' : 'M&A') : l;
+    return `<button class="${G.dtab === k ? 'on' : ''} ${open ? '' : 'lock'}" data-a="dtab" data-v="${k}" ${open ? '' : 'disabled'}>${lab}${n ? ` <i class="n">${n}</i>` : ''}</button>`;
+  }).join('');
+  let body = '';
+  if (G.dtab === 'courant') {
+    const mk = MKTS.filter(m => p.present[m]);
+    const pstep = S.priceDec ? Math.pow(10, -S.priceDec) : Math.max(1, Math.round(pr / 200));
+    const mInf = Math.pow(MEDIA, w.year);
+    body = `<section class="box"><h3>Prix</h3>
+      <p class="hint">Prix de référence du marché : ${PX(pr)}. Votre coût variable l’an dernier : ${PX(L.unitCost)} par ${S.unitOne}, coût complet d’environ ${PX(fullCost())}.</p>
+      ${mk.map(m => slider('price.' + m, roundP(w, pr * 0.75), roundP(w, pr * 1.3), pstep, d.price[m], `Prix ${MKT_LABEL[m]}`, priceOut(d.price[m]))).join('')}</section>
+    <section class="box"><h3>Production</h3>
+      ${slider('util', 0.4, 1, 0.01, d.util, 'Taux d’utilisation', utilOut(d.util))}
+      <p class="hint">Ventes l’an dernier : ${fmtU(L.units, S)}. Stock disponible : ${fmtU(p.inv, S)}. Ce qui n’est pas vendu part en stock et coûte 10 % par an. Vos usines s’usent : sans investissement, la capacité baisse de 3 % par an.</p></section>
+    ${tut0 ? `<section class="box"><p class="hint">${S.mktLabel} et dividende : reconduits cette année, débloqués en ${Y0 + 1}.</p></section>` : `<section class="box"><h3>${S.mktLabel}</h3>
+      ${mk.map(m => slider('mkt.' + m, 0, Math.round(S.mktRef * 3 * mInf), S.mktRef < 10 ? 0.5 : 1, d.mkt[m] || 0, `${S.mktLabel} ${MKT_LABEL[m]}`, M(d.mkt[m] || 0))).join('')}
+      <p class="hint">${S.mktHint ? S.mktHint + ' ' : ''}Le même budget porte 5 % de moins chaque année : pour tenir votre rang, il faut l’augmenter.</p></section>
+    <section class="box"><h3>Dividende</h3>${p.watch ? '<p class="warn">Covenant franchi : la banque interdit les dividendes cette année.</p>' : slider('payout', 0, 0.8, 0.05, d.payout, 'Part du résultat versée', PCT0(d.payout))}</section>`}`;
+  } else {
+    const cats = DTABS.find(x => x[0] === G.dtab)[2];
+    if (G.dtab === 'deals' && S.contracts) body += contractsBox();
+    body += cats.map(cat => `<section class="box"><h3>${cat === 'M&A' ? 'Acquisitions' : cat}</h3>${catOpen(cat) ? (cat === 'M&A' ? maCards() : `<div class="cards">${CAT_TYPES[cat].map(t => bigCard(t)).join('')}</div>`) : `<p class="hint">Levier débloqué en ${catYear(cat)}.</p>`}</section>`).join('');
+    if (G.dtab !== 'fin') body += '<p class="hint">VAN et TRI : estimation de la DAF sur 5 ans plus une valeur terminale, dans le scénario central, décision prise seule et rivaux inchangés. Une VAN positive veut dire que le projet rapporte plus que le coût du capital (WACC).</p>';
+  }
+  return `<h1 class="title">Décisions ${Y0 + w.year}</h1>
+  <div class="bigcount">Grandes décisions <span class="count ${nBig >= mx ? 'full' : ''}">${nBig}/${mx}</span>${mx < 3 ? ' <small class="warn">Le conseil vous limite à 2.</small>' : ' <small>une par catégorie</small>'}</div>
+  <div class="seg tabs dt">${tabs}</div>${body}<div class="pinpad"></div>`;
+}
+function priceOut(v) { const pr = prefT(G.w); return `${PX(v)} <small>${PCT0(v / pr - 1, true)}</small>`; }
+function utilOut(v) { const p = P_(); return `${PCT0(v)} <small>${fmtU(p.cap * (1 - WEAR) * v * G.w.mods.disruption, S_())}</small>`; }
+function bidOut(v) { const L = P_().last; return `${PX(v)} <small>${PCT0(v / fullCost() - 1, true)} vs coût complet</small>`; }
+
+function contractsBox() {
+  const w = G.w, p = P_(), S = S_(), pr = prefT(w), L = p.last, d = G.dec, cs = w.round.contracts;
+  if (!cs || !cs.length) return `<section class="box"><h3>Appels d’offres des enseignes</h3><p class="hint">Les enseignes lanceront leurs appels d’offres à partir de ${Y0 + 1}.</p></section>`;
+  const prev = ((G.roundSnap && G.roundSnap.contracts) || []).filter(c => c.winner != null);
+  const pstep = Math.pow(10, -(S.priceDec || 0));
+  const cards = cs.map(c => {
+    const on = d.bids && d.bids[c.id] != null, can = p.present[c.m];
+    return `<div class="bcard ${on ? 'on' : ''} ${can ? '' : 'off'}"><label class="bhead"><input type="checkbox" data-a="bidToggle" data-v="${c.id}" ${on ? 'checked' : ''} ${can ? '' : 'disabled'}><span>${esc(c.name)} · ${MKT_LABEL[c.m]}</span></label>
+    <div class="bdesc">${fmtU(c.vol, S)} sur l’année, soit ${PCT0(c.vol / p.cap)} de votre capacité.</div>
+    ${on ? slider('cbid.' + c.id, roundP(w, L.unitCost * 0.95), roundP(w, pr * 1.02), pstep, d.bids[c.id], 'Votre offre', bidOut(d.bids[c.id]), 'small') : ''}</div>`;
+  }).join('');
+  return `<section class="box"><h3>Appels d’offres des enseignes</h3>
+  <p class="hint">Enchère scellée : l’offre la plus basse l’emporte et le gagnant est payé à son prix. Un cran de génération de produit en plus vaut 2 % de prix. Les volumes sortent du marché courant. Tout volume non livré coûte une pénalité de 15 %.</p>
+  <p class="hint">Prix plafond : ${PX(pr * 1.02)}. Votre coût variable : ${PX(L.unitCost)}, coût complet d’environ ${PX(fullCost())}.${prev.length ? ` L’an dernier, les contrats se sont gagnés à ${PX(prev.reduce((a, c) => a + c.price, 0) / prev.length)} en moyenne.` : ''}</p>
+  <div class="cards">${cards}</div></section>`;
+}
+
+function maCards() {
+  const w = G.w, d = G.dec, ts = w.round.targets.filter(x => x.taken == null), sel = d.big.find(b => b.type === 'ma');
+  if (!ts.length) return '<p class="hint">Le banquier n’a aucun dossier cette année.</p>';
+  return `<p class="hint">Enchère scellée : la meilleure offre l’emporte et paie son prix. Vos rivaux peuvent surenchérir.</p><div class="cards">${ts.map(t => {
+    const on = sel && sel.target === t.id;
+    return `<div class="bcard ${on ? 'on' : ''}"><button class="bhead" data-a="maPick" data-v="${t.id}"><span class="chk">${on ? '✓' : ''}</span>${esc(t.name)}</button>
+    <div class="bdesc">${esc(t.desc)}<br>Valeur intrinsèque selon le banquier : <b>${M(t.V)}</b>. Prix de réserve : <b>${M(t.reserve)}</b>, soit une prime de contrôle de 25 %. Synergies annoncées : ${M(t.synLo)} à ${M(t.synHi)} par an, sans garantie. Une intégration sur quatre échoue.</div>
+    ${on ? slider('bid', t.reserve, Math.round(t.reserve * 1.6), Math.max(1, Math.round(t.reserve / 50)), sel.bid, 'Votre offre', M(sel.bid), 'small') : ''}<div class="npv" id="npv-ma-${t.id}"></div></div>`;
+  }).join('')}</div>`;
+}
+
+function bigInfo(t) {
+  const w = G.w, p = P_(), S = S_(), Y = Y0 + w.year, L = p.last;
+  const sel = G.dec.big.find(b => b.type === t);
+  let desc = '', ok = bigAllowed(w, p, t), why = '', extra = '';
+  if (['agrandir', 'usine', 'usineUS', 'fermer'].includes(t)) {
+    const c = capexCost(w, p, t);
+    if (t === 'agrandir') desc = `+${fmtU(c.units, S)} de capacité livrés en ${Y + 1}. Coût : ${M(c.cost)}.`;
+    if (t === 'usine') desc = `+${fmtU(c.units, S)} livrés en ${Y + 2}, 10 % moins cher par unité. Coût : ${M(c.cost)}.`;
+    if (t === 'usineUS') { desc = `+${fmtU(c.units, S)} aux États-Unis en ${Y + 2}, à l’abri des droits de douane. Coût : ${M(c.cost)}.`; if (!ok) why = 'Déjà fait.'; }
+    if (t === 'fermer') { const u = -c.units; desc = `−${fmtU(u, S)} tout de suite. Allège les coûts fixes de ${M(u * S.fixedPerCap / 1000)} par an. Récupère ${M(u * S.capexPerUnit / 1000 * 0.25)}, charge de ${M(u * S.capexPerUnit / 1000 * 0.08)}.`; }
+  }
+  if (t === 'rd') { desc = p.gen >= 4 ? 'Vous avez la dernière génération.' : `Passer de « ${genName(p.gen)} » à « ${genName(p.gen + 1)} » en ${Y + 2}. Coût : ${M(S.rdCost)} sur 2 ans, en charges. La Bourse ne pénalise pas cette dépense.`; if (p.rd) why = `Projet en cours, livré en ${Y0 + p.rd.readyAt}.`; }
+  if (t === 'borrow') { const cap = borrowCap(w, p); desc = `Plafond bancaire : ${M(cap)} (dette nette ≤ 3,25× l’EBITDA). Taux actuel : environ ${nf1.format(w.rate + (L.spread || 1.5))} %.`; if (p.watch) why = 'Interdit : covenant franchi.'; else if (cap <= 0) { ok = false; why = 'Plafond atteint.'; } if (sel) extra = amountSlider(t, 0, Math.max(5, cap), 5, sel.amount); }
+  if (t === 'repay') { desc = `Dette actuelle : ${M(p.debt)}. Réduit les intérêts et le risque.`; if (p.debt <= 0) { ok = false; why = 'Aucune dette.'; } if (sel) extra = amountSlider(t, 0, Math.max(5, Math.min(p.debt, Math.max(0, p.cash))), 5, sel.amount); }
+  if (t === 'equity') { desc = `Émission à 90 % du cours (${SH(p.price * 0.9)}). Apporte du cash sans dette, mais dilue les actionnaires.`; if (sel) extra = amountSlider(t, 0, Math.max(10, Math.round(p.price * p.shares * 0.3)), 5, sel.amount); }
+  if (t === 'buyback') { desc = `Rachat à 105 % du cours (${SH(p.price * 1.05)}). Crée de la valeur si le titre est sous-évalué.`; if (p.watch) why = 'Interdit : covenant franchi.'; if (sel) extra = amountSlider(t, 0, Math.max(5, Math.round(Math.min(p.cash, p.price * p.shares * 0.2))), 5, sel.amount); }
+  if (t === 'hedge') {
+    const q = hedgeQuote(w, p), ru = w.round.rumor, pm = ru && ru.id === 'rMat' ? ru.shownP : 0, pf = ru && ru.id === 'rFx' ? ru.shownP : 0;
+    desc = 'Une assurance d’un an contre un choc qui n’a pas encore eu lieu. La prime reflète la probabilité du choc : en moyenne elle ne rapporte rien, elle protège le bilan. Un choc déjà annoncé ne se couvre plus.';
+    const line = (prob, cost, exp, lab) => prob ? `${lab} · prime d’environ ${M(cost)} (rumeur à ${prob} %), perte évitée si le choc survient : environ ${M(exp)}` : `${lab} · aucune rumeur sur ce risque, rien à couvrir`;
+    extra = sel ? `<label class="opt"><input type="checkbox" data-a="hedgeMat" ${sel.mat ? 'checked' : ''}><span>${line(pm, q.mat, q.matExp, `Matières premières (${S.matName})`)}</span></label>${p.present.em ? `<label class="opt"><input type="checkbox" data-a="hedgeFx" ${sel.fx ? 'checked' : ''}><span>${line(pf, q.fx, q.fxExp, 'Monnaie kaldave')}</span></label>` : '<small>Pas d’exposition au change : vous n’êtes pas en Kaldavie.</small>'}` : '';
+  }
+  if (t === 'entry') { desc = `Coût : ${M(S.entryCost)}. Ventes à partir de ${Y + 1}. Marché en forte croissance, avec un risque de change.`; if (p.present.em) why = 'Vous y êtes déjà.'; else if (p.entryAt != null) why = 'Entrée en cours.'; }
+  if (t === 'exitUS') { desc = 'Arrêter de vendre aux États-Unis dès cette année. Utile si les droits de douane écrasent la marge.'; if (!p.present.us) why = 'Vous n’y êtes plus.'; }
+  if (why) ok = false;
+  return { desc, ok, why, extra, sel };
+}
+function amountSlider(t, min, max, step, val) { return slider('amt.' + t, min, max, step, val, 'Montant', M(val), 'small'); }
+function bigCard(t) {
+  const i = bigInfo(t);
+  const on = !!i.sel;
+  return `<div class="bcard ${on ? 'on' : ''} ${i.ok || on ? '' : 'off'}"><button class="bhead" data-a="big" data-v="${t}" ${i.ok || on ? '' : 'disabled'}><span class="chk">${on ? '✓' : ''}</span>${BIG[t].l}</button><div class="bdesc">${i.desc}${i.why ? `<br><em>${i.why}</em>` : ''}</div>${on ? i.extra : ''}${NPV_TYPES.includes(t) && i.ok ? `<div class="npv" id="npv-${t}"></div>` : ''}</div>`;
+}
+
+function pinBar() {
+  return `<div class="pin"><button class="pinfo" data-a="proj"><small>Projection de la DAF · détail</small><span id="pin-txt">Calcul en cours…</span></button><button class="btn primary" data-a="submit">Valider ${Y0 + G.w.year}</button></div>`;
+}
+function scenarioSims() {
+  const w = G.w, post = cyclePosterior(w, 1), cons = w.round.indicators.consensus, ru = w.round.rumor;
+  const run = (state, force) => { const sw = clone(w); sw.rs = 4242; sw.rs2 = 4242; const ds = othersAssumed(sw, sw.firms[0]); ds[0] = clone(G.dec); resolveYear(sw, ds, { sim: true, state, forceRumor: force }); const f = sw.firms[0]; return { state, force, f, L: f.last, revolver: f.revolver }; };
+  const central = run(cons, false);
+  const others = STATES.filter(s => s !== cons && post[s] >= 0.08);
+  const all = [central].concat(others.map(s => run(s, false)));
+  if (ru) [cons].concat(others).forEach(s => all.push(run(s, true)));
+  const val = x => x.f.alive ? x.L.ebitda : -1e9;
+  return { central, pess: all.reduce((a, b) => val(b) < val(a) ? b : a), opt: all.reduce((a, b) => val(b) > val(a) ? b : a) };
+}
+const scenName = x => stLbl(x.state) + (x.force ? ' + rumeur réalisée' : '');
+function projWarnings(P) {
+  const warn = [], c = P.central, q = P.pess, d = G.dec;
+  if (!c.f.alive) warn.push('Scénario central : faillite. La trésorerie ne suffirait pas et la banque refuserait de prêter.');
+  else {
+    if (c.L.lev > 3.5) warn.push('Scénario central : covenant franchi (dette nette > 3,5× EBITDA).');
+    if (c.revolver) warn.push('Scénario central : tirage sur la ligne de crédit d’urgence, à taux majoré.');
+    if (c.L.inv > 0.25 * c.L.units) warn.push('Stock élevé : vous produiriez bien plus que vous ne vendriez.');
+    if (c.L.lost > 0.06 * (c.L.units + c.L.lost)) warn.push('Capacité insuffisante : vous refuseriez des clients.');
+    if (c.L.cPen > 0) warn.push('Contrats : vous ne pourriez pas livrer tous les volumes, pénalités à la clé.');
+    MKTS.forEach(m => { if (c.f.present[m] && d.price[m] < c.L.unitCost) warn.push(`Prix ${MKT_LABEL[m]} sous votre coût variable.`); });
+    if (!q.f.alive) warn.push(`Scénario pessimiste (${scenName(q)}) : faillite.`);
+    else if (q.L.lev > 3.5 && c.L.lev <= 3.5) warn.push(`Scénario pessimiste (${scenName(q)}) : covenant franchi.`);
+  }
+  return warn;
+}
+function updateProjection() {
+  clearTimeout(G.projTimer);
+  G.projTimer = setTimeout(() => {
+    const el = document.getElementById('pin-txt'); if (!el || !G.w || G.screen !== 'decisions') return;
+    let P; try { P = scenarioSims(); } catch (e) { el.textContent = 'Projection indisponible'; return; }
+    P.warn = projWarnings(P); G.proj = P;
+    const e = x => x.f.alive ? M(x.L.ebitda) : 'faillite';
+    el.innerHTML = `${P.central.f.alive ? 'EBITDA' : ''} <b>${!P.central.f.alive ? 'Faillite projetée' : e(P.pess) === e(P.opt) ? e(P.central) : e(P.pess) + ' à ' + e(P.opt)}</b> <i class="${P.warn.length ? 'down' : 'up'}">${P.warn.length ? P.warn.length + (P.warn.length > 1 ? ' alertes' : ' alerte') : 'aucune alerte'}</i>`;
+    updateNPV();
+  }, 180);
+}
+function updateNPV() {
+  const w = G.w, p = P_(), items = [], ids = [];
+  if (G.dtab === 'invest') NPV_TYPES.forEach(t => { if (document.getElementById('npv-' + t)) { items.push({ type: t }); ids.push('npv-' + t); } });
+  if (G.dtab === 'deals') { const sel = G.dec.big.find(b => b.type === 'ma'); w.round.targets.forEach(t => { if (document.getElementById('npv-ma-' + t.id)) { items.push({ type: 'ma', target: t.id, bid: sel && sel.target === t.id ? sel.bid : t.reserve }); ids.push('npv-ma-' + t.id); } }); }
+  if (!items.length) return;
+  let res; try { res = projectNPVs(w, p, G.dec, items); } catch (e) { return; }
+  res.forEach((r, i) => {
+    const el = document.getElementById(ids[i]); if (!el) return;
+    if (!r) { el.innerHTML = ''; return; }
+    if (r.dead) { el.innerHTML = '<b class="down">Risque de faillite dans le scénario central</b>'; return; }
+    el.innerHTML = `VAN <b class="${r.npv >= 0 ? 'up' : 'down'}">${r.npv >= 0 ? '+' : ''}${M(r.npv)}</b> · TRI ${r.irr == null ? 'n.s.' : PCT0(r.irr)} · WACC ${PCT(r.wacc)}${items[i].type === 'ma' ? ' <small>à votre offre, synergies moyennes</small>' : ''}`;
+  });
+}
+function projOverlay() {
+  const P = G.proj; if (!P) return '';
+  const cols = [P.pess, P.central, P.opt], S = S_();
+  const row = (l, fn) => `<tr><td>${l}</td>${cols.map(x => `<td>${x.f.alive ? fn(x) : '–'}</td>`).join('')}</tr>`;
+  return `<div class="ovl"><div class="ovl-in"><button class="close" data-a="close">×</button><h2 class="h">Projection de la DAF</h2>
+  <p class="hint">Trois scénarios parmi ceux que les indicateurs rendent plausibles. Hypothèse commune : vos rivaux gardent leur positionnement de l’an dernier${S.contracts ? ', y compris leurs prix d’appel d’offres' : ''}. La réalité s’en écartera.</p>
+  <div class="tablewrap"><table class="fin3"><tr><th></th><th>Pessimiste<br><small>${scenName(P.pess)}</small></th><th>Central<br><small>${scenName(P.central)}</small></th><th>Optimiste<br><small>${scenName(P.opt)}</small></th></tr>
+  ${row('Chiffre d’affaires', x => M(x.L.revenue))}${row('EBITDA', x => M(x.L.ebitda))}${row('Marge d’EBITDA', x => PCT0(x.L.ebitda / Math.max(1, x.L.revenue)))}${row('Résultat net', x => M(x.L.ni))}${row('Trésorerie de fin', x => M(x.f.cash))}${row('Dette nette / EBITDA', x => LEV(x.L.lev))}${row('Utilisation', x => PCT0(x.L.util))}${row('Stock de fin', x => fmtU(x.L.inv, S))}${row('Parts EU / US', x => PCT0(x.L.share.eu || 0) + ' / ' + PCT0(x.L.share.us || 0))}
+  <tr><td>Issue</td>${cols.map(x => `<td>${x.f.alive ? (x.L.lev > 3.5 ? '<b class="down">covenant franchi</b>' : 'solvable') : '<b class="down">faillite</b>'}</td>`).join('')}</tr></table></div>
+  ${G.w.board.target > 0 ? `<p class="hint">Objectif du conseil : EBITDA d’au moins ${M(G.w.board.target)}.</p>` : ''}
+  ${P.warn.length ? '<ul class="warns">' + P.warn.map(x => `<li>${x}</li>`).join('') + '</ul>' : '<p class="ok">Aucune alerte dans ces scénarios.</p>'}</div></div>`;
+}
+
+// ---------- EXPRESS ----------
+function overlay() {
+  if (G.overlay === 'express') return expressOverlay();
+  if (G.overlay === 'fiches') return `<div class="ovl"><div class="ovl-in"><button class="close" data-a="close">×</button><h2 class="h">Fiches réflexes</h2><p class="hint">Chaque erreur typique ou bon réflexe détecté pendant la partie débloque une fiche.</p>${Object.entries(FICHES).map(([id, f]) => G.fiches[id] ? ficheCard(id, G.fiches[id]) : `<div class="fiche locked"><b>?</b> Fiche à découvrir</div>`).join('')}</div></div>`;
+  if (G.overlay === 'help') return helpOverlay();
+  if (G.overlay === 'proj') return projOverlay();
+  if (G.overlay === 'classe') return classeOverlay();
+  return '';
+}
+function ficheCard(id, year) { const f = FICHES[id]; return `<div class="fiche ${f.bad ? 'bad' : 'good'}"><b>${f.bad ? '✗' : '✓'} ${f.t}</b>${year ? ` <small>${year}</small>` : ''}<p>${f.txt}</p></div>`; }
+function expressOverlay() {
+  const c = EXPRESS.find(x => x.id === G.w.round.express);
+  const who = c.id === 'activist' ? 'activiste' : ['athlete', 'tender', 'distrib'].includes(c.id) ? 'banquier' : 'daf';
+  return `<div class="ovl ex"><div class="ovl-in"><div class="boom">Alerte · décision immédiate</div><div class="timer"><span id="tleft">60</span> s</div>
+  ${bubble(who, `<b>${esc(c.t)}</b><br>${esc(c.txt)}`, { shout: true, mood: { open: true } })}
+  <div class="exopts">${c.opts.map((o, i) => `<button class="btn exo" data-a="exChoose" data-v="${i}"><b>${o.l}</b><small>${o.d}</small></button>`).join('')}</div>
+  <p class="hint">Sans réponse dans le temps imparti : « ${c.opts[c.def].l} ».</p></div></div>`;
+}
+function startExpressTimer() {
+  let left = 60; const el = () => document.getElementById('tleft');
+  G.exTimer = setInterval(() => { left--; if (el()) el().textContent = left; if (left <= 0) { clearInterval(G.exTimer); const c = EXPRESS.find(x => x.id === G.w.round.express); chooseExpress(c.def, true); } }, 1000);
+}
+function chooseExpress(i, timeout) { clearInterval(G.exTimer); G.express = { id: G.w.round.express, choice: i, timeout: !!timeout }; G.overlay = null; doResolve(); }
+
+function helpOverlay() {
+  return `<div class="ovl"><div class="ovl-in"><button class="close" data-a="close">×</button><h2 class="h">Comment jouer</h2>
+  <p>Vous dirigez le Groupe Pinch pendant ${N_ROUNDS} exercices face à 3 concurrents qui partent avec les mêmes usines, la même dette et la même part de marché. Le classement se fait au <b>TSR</b> : cours de bourse + dividendes versés, rapportés au cours de départ. La faillite et la révocation par le conseil mettent fin à la partie.</p>
+  <p>Chaque exercice : dépêches, briefing, décisions (réglages courants + 3 grandes décisions au plus), parfois une décision express, puis résultats et debrief de la DAF.</p>
+  <p><b>Ne rien faire, c’est reculer.</b> Les usines s’usent de 3 % par an, le marché attend une nouvelle génération de produit tous les 3 à 4 ans, et le même budget marketing porte 5 % de moins chaque année.</p>
+  <details><summary>Le modèle sous le capot</summary>
+  <p><b>Taille du marché</b> = base × (1 + croissance)<sup>t</sup> × effet du cycle × e<sup>−β (taux − 2,5 %)</sup> × chocs × (prix moyen / prix de référence)<sup>−ε</sup> × (1 − part des importations).</p>
+  <p><b>Parts de marché</b> (logit) : part<sub>i</sub> = e<sup>U<sub>i</sub></sup> / Σ e<sup>U<sub>j</sub></sup>, avec U = a·génération − b·ln(prix / référence) + c·ln(1 + marketing réel / référence) + d·notoriété − a·retard technologique. Les importations sont une option de plus dans le logit : elles prennent 10 % quand tout le secteur est à jour, davantage sinon.</p>
+  <p><b>Coût unitaire</b> : courbe d’expérience × choc matières. Coûts fixes proportionnels à la capacité, même vide.</p>
+  <p><b>Finance</b> : intérêts = dette × (taux + spread selon dette nette / EBITDA). Covenant à 3,5×. WACC = moyenne du coût des fonds propres (taux + 5,5 % × bêta) et du coût de la dette après impôt, pondérée par leurs valeurs. ROCE = résultat d’exploitation après impôt / (immobilisations + stocks + créances).</p>
+  <p><b>Cours</b> = multiple × EBITDA normalisé sur 3 ans (50 %, 30 %, 20 %) − dette nette, par action. La R&D est réintégrée et les coupes de marketing sont retraitées : couper la dernière année ne trompe pas le marché. Le classement final se fait à multiple neutre, sans l’humeur du dernier cycle.</p>
+  <p><b>VAN d’un projet</b> : écart de flux de trésorerie avec et sans la décision sur 5 ans, plus une valeur terminale (écart d’EBITDA × 70 % du multiple), actualisé au WACC.</p>
+  <p><b>Couverture</b> : prime ≈ 0,4 % + 90 % × probabilité de la rumeur × taille du choc. Elle ne protège que d’un choc qui n’a pas encore eu lieu.</p>
+  <p><b>Cycle</b> : chaîne de Markov à 4 états. Les indicateurs avancés sont bruités ; le consensus se trompe une fois sur trois.</p></details>
+  <details><summary>Le conseil d’administration</summary><p>Chaque année, le conseil fixe un objectif d’EBITDA. La confiance (60 au départ) monte si l’objectif est tenu et si vous créez plus de valeur que vos rivaux ; elle baisse dans le cas contraire, ou si le covenant est franchi. Sous 35, le conseil vous limite à 2 grandes décisions. Sous 15, à partir de la quatrième année, il vous révoque (sauf en difficulté Étudiant).</p></details>
+  <details><summary>Les concurrents IA</summary><p>Chaque IA estime l’état du cycle à partir des mêmes indicateurs que vous, suppose que les autres gardent leur positionnement, teste une trentaine de plans sur 2 ans et garde celui qui maximise son objectif : croissance pour le Bâtisseur, marge et dividende pour le Gestionnaire, valeur et contracyclicité pour l’Opportuniste. Elles n’ont aucun avantage caché.</p></details>
+  <details><summary>Les fiches réflexes</summary><p>Une fiche juge une décision sur ce que vous pouviez savoir au moment de la prendre, pas sur ce qui est arrivé ensuite. Une bonne décision peut mal tourner, et l’inverse.</p></details>
+  ${G.w ? `<p class="hint">Scénario n° ${G.w.seed} · ${SECTORS[G.w.sector].name} · ${({ etudiant: 'Étudiant', analyste: 'Analyste', associe: 'Associé' })[G.w.difficulty]}${G.w.tutorial ? ' · prise en main progressive' : ''}</p><p>${btn('Abandonner et revenir à l’accueil', 'quit', 'ghost')}</p>` : ''}
+  </div></div>`;
+}
+
+// ---------- RESOLUTION ----------
+function doResolve() {
+  const w = G.w, p = w.firms[0];
+  G.prevPrices = w.firms.map(f => f.price);
+  const pre = capturePre(w), pref0 = prefT(w), conf0 = w.board.conf;
+  const ds = {};
+  w.firms.forEach(f => { if (!f.alive) return; ds[f.id] = f.profile === 'player' ? clone(G.dec) : aiDecide(w, f); });
+  G.aiDecs = {}; Object.keys(ds).forEach(k => { G.aiDecs[k] = (ds[k].big || []).map(b => Object.assign({}, b)); });
+  G.preStatus = w.firms.map(f => f.status);
+  const round = w.round;
+  const out = resolveYear(w, ds, { express: G.express });
+  G.roundSnap = { event: round.event, rumor: round.rumor, targets: round.targets.map(t => Object.assign({}, t)), contracts: (round.contracts || []).map(c => Object.assign({}, c)), consensus: round.indicators.consensus, express: G.express, bids: Object.assign({}, G.dec.bids || {}), conf0 };
+  G.lastOut = out;
+  G.yearFiches = p.last && p.last.year === out.year ? detectFiches(w, p, ds[0], out, pre) : [];
+  G.yearFiches.forEach(id => { if (!G.fiches[id]) G.fiches[id] = Y0 + out.year; });
+  G.log.push({ y: out.year, st: out.state, p: Math.round((G.dec.price.eu || 0) / pref0 * 100), u: Math.round(G.dec.util * 100), b: G.dec.big.map(b => b.type), k: (p.last.contracts || []).length, t: Math.round(tsr(p) * 100) });
+  G.proj = null; G.dtab = 'courant';
+  G.screen = 'transition'; render();
+  setTimeout(() => { G.screen = 'results'; render(); }, 1400);
+}
+
+function transition() {
+  return `<div class="panel wide trans">${scene('city')}<div class="onomato"><span>Clôture de l’exercice</span>UN AN PLUS TARD</div></div>`;
+}
+
+// ---------- RESULTS ----------
+function headline() {
+  const w = G.w, p = P_(), L = p.last;
+  const d = G.prevPrices && G.prevPrices[0] ? p.price / G.prevPrices[0] - 1 : 0;
+  if (!p.alive) return 'FAILLITE ! Le Groupe Pinch placé en redressement judiciaire';
+  if (w.board.revoked) return 'COUP DE THÉÂTRE : le conseil du Groupe Pinch révoque Margo Pinch';
+  const news = [];
+  w.firms.forEach((f, i) => {
+    if (i === 0 || !G.preStatus) return;
+    if (G.preStatus[i] !== f.status) {
+      if (f.status === 'acquired') news.push(`${f.name} racheté par ${w.firms[f.acquiredBy].name}`);
+      if (f.status === 'bankrupt' || f.status === 'liquidated') news.push(`${f.name} disparaît`);
+      if (f.status === 'distress') news.push(`${f.name} au bord du gouffre`);
+    }
+  });
+  const main = `${p.name} : ${L.ni >= 0 ? 'bénéfice de ' + M(L.ni) : 'perte de ' + M(-L.ni)}, le titre ${d >= 0 ? 'gagne' : 'perd'} ${PCT0(Math.abs(d))}`;
+  return news.length ? news[0] + ' · ' + main : main;
+}
+
+function ranking() {
+  return G.w.firms.slice().sort((a, b) => tsr(b) - tsr(a));
+}
+
+function results() {
+  const w = G.w, p = P_(), L = p.last, out = G.lastOut, S = S_(), snap = G.roundSnap || {};
+  const rows = w.firms.map(f => [f.name.toUpperCase().slice(0, 14), G.prevPrices && G.prevPrices[f.id] ? (f.alive ? (f.price / G.prevPrices[f.id] - 1) * 100 : -100) : 0]);
+  let rumorTxt = '';
+  if (out.rumor) { const ru = RUMORS.find(x => x.id === out.rumor.id); rumorTxt = (out.rumor.real ? ru.yes : ru.no).replace(/\{mat\}/g, S.matName); }
+  let exTxt = '';
+  if (snap.express) {
+    const c = EXPRESS.find(x => x.id === snap.express.id), o = c.opts[snap.express.choice];
+    let res = '';
+    if (o.fx.gamble) res = out.exFx && out.exFx.hit ? 'Pas de chance : le risque s’est matérialisé.' : 'Le risque ne s’est pas matérialisé.';
+    if (o.fx.loan) res = p.loanOutcome === undefined ? 'Le prêt sera remboursé ou non l’an prochain.' : '';
+    exTxt = `<div class="box"><h3>Décision express : ${esc(c.t)}</h3><p>Vous avez choisi « ${o.l} »${snap.express.timeout ? ' (temps écoulé)' : ''}. ${res}</p><p class="hint">${esc(c.lesson)}</p></div>`;
+  }
+  if (p.loanOutcome !== undefined && L.year === out.year) { /* loan resolved */ }
+  const rk = ranking();
+  const consOk = snap.consensus === out.state;
+  const bh = w.board.hist[w.board.hist.length - 1];
+  let boardTxt = '';
+  if (bh && bh.year === out.year) {
+    boardTxt = `<div class="box"><h3>Conseil d’administration</h3><p>Objectif d’EBITDA : ${bh.target > 0 ? M(bh.target) : 'retour à l’équilibre'}. Réalisé : <b>${M(bh.ebitda)}</b>.</p><ul class="reasons">${bh.reasons.map(r => `<li><span>${r[0]}</span><b class="${r[1] >= 0 ? 'up' : 'down'}">${r[1] > 0 ? '+' : ''}${r[1]}</b></li>`).join('')}</ul>
+    <div class="gauge"><i style="width:${bh.conf}%" class="${bh.conf < 35 ? 'low' : ''}"></i></div><p>Confiance du conseil : <b>${Math.round(bh.conf)}/100</b> <small class="${bh.delta >= 0 ? 'up' : 'down'}">(${bh.delta > 0 ? '+' : ''}${bh.delta})</small>${bh.conf < 35 && !w.board.revoked ? ' · le conseil vous limite à 2 grandes décisions' : ''}</p></div>`;
+    if (w.board.revoked) boardTxt = bubble('board', '<b>Le conseil vote votre révocation.</b> La confiance est tombée sous le seuil. Ce n’est rien de personnel, ma chère nièce. Enfin, presque.', { shout: true }) + boardTxt;
+  }
+  let dealsTxt = '';
+  const cs = (snap.contracts || []);
+  if (cs.length) dealsTxt += `<div class="box"><h3>Appels d’offres des enseignes</h3><div class="tablewrap"><table><tr><th>Enseigne</th><th>Volume</th><th>Gagnant</th><th>Prix gagnant</th><th>Votre offre</th></tr>${cs.map(c => `<tr class="${c.winner === 0 ? 'me' : ''}"><td>${esc(c.name)}<br><small>${MKT_LABEL[c.m]}</small></td><td>${fmtU(c.vol, S)}</td><td>${c.winner == null ? 'sans offre' : esc(w.firms[c.winner].name)}</td><td>${c.winner == null ? '–' : PX(c.price)}</td><td>${snap.bids && snap.bids[c.id] != null ? PX(snap.bids[c.id]) : '–'}</td></tr>`).join('')}</table></div>${L.cPen > 0 ? `<p class="warn">Volumes non livrés : pénalités de ${M(L.cPen)}.</p>` : ''}</div>`;
+  const au = (snap.targets || []).filter(t => t.bids && t.bids.length);
+  if (au.length) dealsTxt += `<div class="box"><h3>Enchères</h3><ul>${au.map(t => { const mine = t.bids.find(b => b.f === 0); return `<li><b>${esc(t.name)}</b> : remporté par ${esc(w.firms[t.taken].name)} pour ${M(t.paid)} (${t.bids.length} offre${t.bids.length > 1 ? 's' : ''}).${mine && t.taken !== 0 ? ` Votre offre : ${M(mine.bid)}.` : ''}${t.taken === 0 ? ` Synergies réalisées : <b>${M(t.synReal)}</b> par an, pour ${M(t.synLo)} à ${M(t.synHi)} annoncés.${t.failed ? ' L’intégration a mal tourné.' : ''}` : ''}</li>`; }).join('')}</ul></div>`;
+  return `<div class="panel wide sceneP">${scene('market', { rows })}</div>
+  ${bubble('journaliste', `<b class="headline">${esc(headline())}</b>`)}
+  <div class="box reveal ${out.state}"><h3>${Y0 + out.year} a été une année de ${stLbl(out.state).toLowerCase()}</h3><p>Le consensus annonçait ${stArt(snap.consensus)} : ${consOk ? 'il avait raison' : 'il s’est trompé'}. ${rumorTxt}</p></div>
+  ${boardTxt}${exTxt}${dealsTxt}
+  <div class="box"><h3>Classement (TSR depuis ${Y0})</h3><div class="tablewrap"><table><tr><th>#</th><th>Société</th><th>Cours</th><th>Sur l’année</th><th>TSR cumulé</th></tr>
+  ${rk.map((f, i) => `<tr class="${f.profile === 'player' ? 'me' : ''} ${f.alive ? '' : 'dead'}"><td>${i + 1}</td><td><i class="dot" style="background:${f.color}"></i>${esc(f.name)}</td><td>${f.alive ? SH(f.price) : '–'}</td><td>${f.alive && G.prevPrices ? PCT0(f.price / G.prevPrices[f.id] - 1, true) : '–'}</td><td>${PCT0(tsr(f), true)}</td></tr>`).join('')}</table></div></div>
+  ${p.alive ? `<div class="kpis">
+    <div class="kpi"><span>Chiffre d’affaires</span><b>${M(L.revenue)}</b><small>${PCT0(L.growth, true)} sur un an</small></div>
+    <div class="kpi"><span>EBITDA</span><b>${M(L.ebitda)}</b><small>marge ${PCT0(L.ebitda / Math.max(1, L.revenue))}</small></div>
+    <div class="kpi"><span>Résultat net</span><b>${M(L.ni)}</b><small>dividende ${M(L.div)}</small></div>
+    <div class="kpi"><span>Trésorerie</span><b>${M(p.cash)}</b><small>dette ${M(p.debt)}</small></div>
+    <div class="kpi ${L.lev > 3.5 ? 'cold' : ''}"><span>Dette nette / EBITDA</span><b>${LEV(L.lev)}</b><small>notation ${rating(L.lev)}</small></div>
+    <div class="kpi"><span>Utilisation</span><b>${PCT0(L.util)}</b><small>stock ${fmtU(L.inv, S)}</small></div>
+    <div class="kpi ${(L.roce || 0) < (L.wacc || 0) ? 'cold' : ''}"><span>ROCE</span><b>${PCT(L.roce || 0)}</b><small>WACC ${PCT(L.wacc || 0)}</small></div>
+    <div class="kpi"><span>Produit</span><b>Génération ${p.gen}</b><small>attendue par le marché : ${nf1.format(expGen(w, out.year))}</small></div>
+  </div>
+  <details class="box"><summary>Comptes détaillés</summary>${accounts(p)}</details>` : ''}
+  <div class="cta">${btn(p.alive && !w.board.revoked ? 'Debrief de la DAF →' : 'Le verdict du conseil →', 'go', 'primary big', `data-v="${p.alive && !w.board.revoked ? 'debrief' : 'end'}"`)}</div>`;
+}
+
+// ---------- DEBRIEF ----------
+function waterfall(b, rivalName) {
+  const steps = [['EBITDA ' + rivalName, b.start, 'base'], ['Prix', b.price], ['Volume', b.volume], ['Coût unitaire', b.cost], ['Fixes, marketing, autres', b.rest], ['Votre EBITDA', b.end, 'base']];
+  const W = 420, H = 250, top = 28, bot = 180, left = 6, colW = (W - left * 2) / steps.length;
+  let run = 0; const bars = [];
+  steps.forEach(([l, v, kind], i) => { if (kind === 'base') { bars.push({ l, y0: 0, y1: v, kind, v }); run = v; } else { bars.push({ l, y0: run, y1: run + v, kind: v >= 0 ? 'up' : 'down', v }); run += v; } });
+  const vals = bars.flatMap(x => [x.y0, x.y1]).concat([0]);
+  const mn = Math.min(...vals), mx = Math.max(...vals), span = (mx - mn) || 1;
+  const Y = v => top + (mx - v) / span * (bot - top);
+  let s = `<line x1="${left}" x2="${W - left}" y1="${Y(0)}" y2="${Y(0)}" stroke="#5d6b7e" stroke-width="1"/>`;
+  bars.forEach((x, i) => {
+    const xa = left + i * colW + colW * 0.15, bw = colW * 0.7;
+    const y = Math.min(Y(x.y0), Y(x.y1)), h = Math.max(2, Math.abs(Y(x.y0) - Y(x.y1)));
+    const fill = x.kind === 'base' ? (i === 0 ? '#5d6b7e' : '#c9a75c') : x.kind === 'up' ? '#4f9a6e' : '#9e2b25';
+    s += `<rect x="${xa}" y="${y}" width="${bw}" height="${h}" fill="${fill}"/>`;
+    s += `<text x="${xa + bw / 2}" y="${y - 6}" text-anchor="middle" font-size="14" font-weight="600" fill="#ece8df">${x.kind === 'base' ? nf0.format(Math.round(x.v * DSCALE)) : (x.v >= 0 ? '+' : '−') + nf0.format(Math.abs(Math.round(x.v * DSCALE)))}</text>`;
+    const lines = x.l.replace('Votre EBITDA', 'Vous').replace('EBITDA ', 'EBITDA|').replace('Coût unitaire', 'Coût|unitaire').replace('Fixes, marketing, autres', 'Fixes,|autres').split('|');
+    lines.forEach((ln, j) => { s += `<text x="${xa + bw / 2}" y="${bot + 20 + j * 16}" text-anchor="middle" font-size="13" fill="#9aa3b0">${esc(ln.length > 11 ? ln.slice(0, 10) + '.' : ln)}</text>`; });
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Pont d’EBITDA entre ${esc(rivalName)} et vous">${s}</svg>`;
+}
+
+function debrief() {
+  const w = G.w, p = P_(), out = G.lastOut, S = S_();
+  const rivals = w.firms.filter(f => f.alive && f.id !== 0 && f.last && f.last.year === out.year);
+  let html = '';
+  if (rivals.length) {
+    const r = rivals.slice().sort((a, b) => b.last.ebitda - a.last.ebitda)[0];
+    const b = bridge(w, p, r);
+    const parts = [['price', b.price], ['volume', b.volume], ['cost', b.cost], ['rest', b.rest]].sort((x, y) => Math.abs(y[1]) - Math.abs(x[1]));
+    const [k, v] = parts[0];
+    const msgs = {
+      price: v >= 0 ? `Vos prix plus élevés vous rapportent ${M(v)} de plus que ${r.name}.` : `Vos prix plus bas que ceux de ${r.name} vous coûtent ${M(-v)} de marge.`,
+      volume: v >= 0 ? `Vous vendez plus que ${r.name} : +${M(v)} de marge.` : `Vous vendez moins que ${r.name} : ${M(-v)} de marge en moins. Prix, marketing, produit ou capacité ?`,
+      cost: v >= 0 ? `Votre coût unitaire est meilleur que celui de ${r.name} : +${M(v)}. Volume cumulé, couvertures et usines récentes paient.` : `Votre coût unitaire est moins bon que celui de ${r.name} : ${M(-v)} perdus. Moins de volume cumulé, ou un choc matières non couvert.`,
+      rest: v >= 0 ? `Vos coûts fixes, marketing et frais pèsent moins que chez ${r.name} : +${M(v)}.` : `Vos coûts fixes, marketing, R&D et autres charges pèsent ${M(-v)} de plus que chez ${r.name}. Une usine sous-utilisée coûte cher.`
+    };
+    const gap = p.last.ebitda - r.last.ebitda;
+    html += bubble('daf', `${gap >= 0 ? `Vous faites ${M(gap)} d’EBITDA de plus que ${esc(r.name)}, le meilleur de vos rivaux.` : `${esc(r.name)} fait ${M(-gap)} d’EBITDA de plus que vous.`} ${msgs[k]}`);
+    html += `<div class="box"><h3>Pont d’EBITDA (M€) : ${esc(r.name)} → vous</h3>${waterfall(b, r.name)}<p class="hint">Prix : écart de prix × vos volumes. Volume : écart de volume × marge unitaire de ${esc(r.name)}. Coût unitaire : écart de coût × vos volumes. Le reste : coûts fixes, marketing, frais, R&D, stocks, couvertures.</p></div>`;
+    html += `<div class="box"><h3>Création de valeur depuis ${Y0}</h3><p>Cours + dividendes cumulés : vous ${PCT0(tsr(p), true)}, ${esc(r.name)} ${PCT0(tsr(r), true)}. Dette nette / EBITDA : vous ${LEV(p.last.lev)}, ${esc(r.name)} ${LEV(r.last.lev)}.</p></div>`;
+  } else html += bubble('daf', 'Vous êtes seul en lice. Le marché est à vous, mais la valeur créée reste le seul juge.');
+  if (G.yearFiches.length) html += `<div class="box"><h3>Fiches réflexes de l’année</h3>${G.yearFiches.map(id => ficheCard(id)).join('')}</div>`;
+  const desc = b => b.type === 'ma' ? 'Offre d’acquisition' : b.type === 'hedge' ? 'Couverture' + (b.mat ? ' matières' : '') + (b.fx ? ' change' : '') : BIG[b.type].l + (b.amount ? ` (${M(b.amount)})` : '');
+  html += `<div class="box"><h3>Ce qu’ont décidé vos concurrents</h3><ul>${w.firms.filter(f => f.id !== 0 && G.aiDecs[f.id]).map(f => { const L = f.last; return `<li><i class="dot" style="background:${f.color}"></i><b>${esc(f.name)}</b> : ${G.aiDecs[f.id].length ? G.aiDecs[f.id].map(desc).join(', ') : 'aucune grande décision'}. Prix Europe ${PX(L.price.eu || 0)}, ${S_().mktLabel.toLowerCase()} ${M(MKTS.reduce((a, m) => a + (L.mkt[m] || 0), 0))}.</li>`; }).join('')}</ul></div>`;
+  const last = w.year >= N_ROUNDS;
+  return `<h1 class="title">Debrief ${Y0 + out.year}</h1>${html}<div class="cta">${btn(last ? 'Le verdict du conseil →' : `Exercice ${Y0 + w.year} →`, last ? 'go' : 'next', 'primary big', last ? 'data-v="end"' : '')}</div>`;
+}
+
+// ---------- END ----------
+function valueChart() {
+  const w = G.w, H = w.history;
+  const W = 420, Hh = 260, l = 38, r = 12, t = 16, b = 34;
+  const series = w.firms.map(f => H.map(h => { const x = h.firms[f.id]; return f.price0 > 0 ? ((x.alive || x.status === 'acquired' ? x.price : 0) + x.divCum) / f.price0 * 100 : 100; }));
+  const all = series.flat(); const mx = Math.max(150, ...all), mn = Math.min(0, ...all);
+  const X_ = i => l + i / (H.length - 1) * (W - l - r), Y_ = v => t + (mx - v) / (mx - mn) * (Hh - t - b);
+  let s = '';
+  const step = mx > 600 ? 200 : mx > 300 ? 100 : 50;
+  for (let v = 0; v <= mx; v += step) s += `<line x1="${l}" x2="${W - r}" y1="${Y_(v)}" y2="${Y_(v)}" stroke="#24324a"/><text x="${l - 5}" y="${Y_(v) + 4}" text-anchor="end" font-size="13" fill="#9aa3b0">${v}</text>`;
+  H.forEach((h, i) => { if (i % 2 === 0 || i === H.length - 1) s += `<text x="${X_(i)}" y="${Hh - 12}" text-anchor="middle" font-size="13" fill="#9aa3b0">${i === 0 ? 'Départ' : Y0 - 1 + i}</text>`; });
+  w.firms.forEach((f, k) => {
+    const pts = series[k].map((v, i) => `${X_(i)},${Y_(v)}`).join(' ');
+    s += `<polyline points="${pts}" fill="none" stroke="${f.color}" stroke-width="${k === 0 ? 4 : 2.5}"/>`;
+    const lv = series[k][series[k].length - 1];
+    s += `<circle cx="${X_(H.length - 1)}" cy="${Y_(lv)}" r="4" fill="${f.color}"/>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${Hh}" class="chart" role="img" aria-label="Valeur créée par action, base 100">${s}</svg><div class="legend">${w.firms.map(f => `<span><i class="dot" style="background:${f.color}"></i>${esc(f.name)}</span>`).join('')}</div>`;
+}
+
+function chk(str) { let h = 7; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 1679616; return h.toString(36).padStart(4, '0'); }
+function encodeRun() {
+  const w = G.w, p = P_(), rk = ranking().indexOf(p) + 1;
+  const o = { v: 3, n: (G.name || 'Anonyme').slice(0, 40), s: w.sector, sd: w.seed, d: w.difficulty, tu: w.tutorial ? 1 : 0, tsr: Math.round(tsr(p) * 1000) / 10, r: rk, st: !p.alive ? 'faillite' : w.board.revoked ? 'révoqué' : 'terminé', c: Math.round(w.board.conf), f: Object.keys(G.fiches), l: G.log };
+  const b = btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+  return 'MOC3.' + b + '.' + chk(b + 'pinch');
+}
+function decodeRun(line) {
+  const m = /MOC3\.([A-Za-z0-9+/=]+)\.([a-z0-9]{4})/.exec(line); if (!m) return null;
+  if (chk(m[1] + 'pinch') !== m[2]) return { bad: true };
+  try { return JSON.parse(decodeURIComponent(escape(atob(m[1])))); } catch (e) { return { bad: true }; }
+}
+function classeTable() {
+  const lines = (G.codes || '').split(/\s+/).filter(x => x.indexOf('MOC3.') >= 0);
+  if (!lines.length) return '<p class="hint">Collez ici les codes de partie, un par ligne.</p>';
+  const runs = [], bad = [];
+  lines.forEach((l, i) => { const o = decodeRun(l); if (!o || o.bad) bad.push(i + 1); else runs.push(o); });
+  runs.sort((a, b) => b.tsr - a.tsr);
+  const key = o => [o.s, o.sd, o.d, o.tu].join('|'), keys = [...new Set(runs.map(key))];
+  const dn = t => t === 'ma' ? 'Acquisition' : (BIG[t] || { l: t }).l;
+  return `${keys.length > 1 ? `<p class="warn">Attention : ${keys.length} scénarios différents dans la liste. Les résultats ne sont comparables qu’à scénario identique.</p>` : runs.length ? `<p class="hint">Scénario n° ${runs[0].sd} · ${(SECTORS[runs[0].s] || {}).name || runs[0].s} · ${runs.length} partie${runs.length > 1 ? 's' : ''}</p>` : ''}
+  ${bad.length ? `<p class="warn">Code illisible ou modifié : ligne${bad.length > 1 ? 's' : ''} ${bad.join(', ')}.</p>` : ''}
+  <div class="tablewrap"><table><tr><th>#</th><th>Nom</th><th>TSR</th><th>Rang en partie</th><th>Issue</th><th>Confiance</th>${keys.length > 1 ? '<th>Scénario</th>' : ''}</tr>${runs.map((o, i) => `<tr><td>${i + 1}</td><td>${esc(o.n)}</td><td>${o.tsr > 0 ? '+' : ''}${nf1.format(o.tsr)} %</td><td>${o.r}/4</td><td>${esc(o.st)}</td><td>${o.c}</td>${keys.length > 1 ? `<td>${o.sd} ${esc(o.s)}</td>` : ''}</tr>`).join('')}</table></div>
+  ${runs.map(o => `<details class="box"><summary>${esc(o.n)} · décisions</summary><div class="tablewrap"><table class="replay"><tr><th>Année</th><th>Cycle réel</th><th>Prix EU / réf.</th><th>Production</th><th>Grandes décisions</th><th>TSR cumulé</th></tr>${(o.l || []).map(y => `<tr><td>${Y0 + y.y}</td><td class="st ${y.st}">${stLbl(y.st)}</td><td>${y.p} %</td><td>${y.u} %</td><td>${(y.b || []).map(dn).join(', ') || '–'}${y.k ? ` · ${y.k} contrat${y.k > 1 ? 's' : ''}` : ''}</td><td>${y.t > 0 ? '+' : ''}${y.t} %</td></tr>`).join('')}</table></div><p class="hint">Fiches : ${(o.f || []).map(id => (FICHES[id] || { t: id }).t).join(' · ') || 'aucune'}</p></details>`).join('')}`;
+}
+function classeOverlay() {
+  return `<div class="ovl"><div class="ovl-in"><button class="close" data-a="close">×</button><h2 class="h">Classement de promo</h2>
+  <p class="hint">Chaque étudiant copie son code en fin de partie et vous l’envoie. Collez les codes ci-dessous : le classement et les décisions de chacun s’affichent. Rien n’est envoyé sur un serveur.</p>
+  <textarea id="codes" data-k="codes" rows="5" placeholder="MOC3.…">${esc(G.codes || '')}</textarea>
+  <div id="classe-out">${classeTable()}</div></div></div>`;
+}
+
+function end() {
+  const w = G.w, p = P_(), rk = ranking(), pos = rk.indexOf(p) + 1, B = w.board;
+  let verdict, head, who = 'margo';
+  if (!p.alive) { head = 'Faillite.'; verdict = 'Le Groupe Pinch est placé en redressement judiciaire, et le conseil cherche un repreneur.'; }
+  else if (B.revoked) { who = 'board'; head = 'Révoquée.'; verdict = `Après ${w.year} exercices, le conseil a mis fin à votre mandat. Je reprends la présidence. Votre père aurait compris.`; }
+  else if (pos === 1) { head = 'Première place.'; verdict = 'Le conseil renouvelle votre mandat avec ses félicitations. Margo Pinch entre dans la légende des affaires.'; }
+  else if (pos === 2) { head = 'Deuxième place.'; verdict = 'Mandat renouvelé, mais le conseil attend mieux. La prochaine fois, visez la première place.'; }
+  else { head = pos + 'e place.'; verdict = 'Le mandat arrive à son terme et le conseil cherche un nouveau CEO. Relisez vos fiches réflexes avant de retenter.'; }
+  const desc = b => b.split(':')[0] === 'ma' ? 'Offre d’acquisition' : (BIG[b.split(':')[0]] || { l: b }).l;
+  const replay = w.history.slice(1).map((h, i) => `<tr><td>${Y0 + i}</td><td class="st ${h.state}">${stLbl(h.state)}</td>${h.firms.map(f => `<td>${f.big.length ? f.big.map(desc).join('<br>') : '<span class="muted">–</span>'}</td>`).join('')}</tr>`).join('');
+  const yrs = Math.max(1, w.year);
+  return `<h1 class="title">Le verdict du conseil</h1>
+  ${bubble(who, `<b>${head}</b> ${verdict}`)}
+  <div class="box"><h3>Classement final</h3><div class="tablewrap"><table><tr><th>#</th><th>Société</th><th>Profil</th><th>TSR sur ${yrs} an${yrs > 1 ? 's' : ''}</th><th>Par an</th></tr>
+  ${rk.map((f, i) => { const t = tsr(f); const ann = t > -1 ? Math.pow(1 + t, 1 / yrs) - 1 : -1; return `<tr class="${f.profile === 'player' ? 'me' : ''}"><td>${i + 1}</td><td><i class="dot" style="background:${f.color}"></i>${esc(f.name)}</td><td>${f.profile === 'player' ? 'Vous' : PROFILE[f.profile].label}</td><td>${PCT0(t, true)}</td><td>${PCT(ann, true)}</td></tr>`; }).join('')}</table></div>
+  <p class="hint">Classement à multiple de valorisation neutre : l’humeur du dernier cycle ne désigne pas le vainqueur. Confiance finale du conseil : ${Math.round(B.conf)}/100.</p></div>
+  <div class="box"><h3>Valeur créée par action (cours + dividendes, base 100)</h3>${valueChart()}</div>
+  <div class="box"><h3>Le film des exercices</h3><div class="tablewrap"><table class="replay"><tr><th>Année</th><th>Cycle réel</th>${w.firms.map(f => `<th><i class="dot" style="background:${f.color}"></i>${esc(f.name)}</th>`).join('')}</tr>${replay}</table></div></div>
+  <div class="box"><h3>Vos fiches réflexes</h3>${Object.keys(G.fiches).length ? Object.entries(G.fiches).map(([id, y]) => ficheCard(id, y)).join('') : '<p>Aucune fiche débloquée.</p>'}</div>
+  <div class="box"><h3>Code de partie</h3><p class="hint">Pour le classement de promo : indiquez votre nom, copiez le code et envoyez-le à votre professeur. Il contient votre résultat et vos décisions.</p>
+  <label class="namef">Votre nom <input id="pname" data-k="name" value="${esc(G.name || '')}" maxlength="40" placeholder="Prénom Nom"></label>
+  <textarea id="runcode" rows="4" readonly>${encodeRun()}</textarea>
+  <div class="cta">${btn('Copier le code', 'copyCode', 'primary')} ${btn('Classement de promo', 'classe', 'ghost')}</div></div>
+  <p class="hint">Scénario n° ${w.seed} · ${S_().name}</p>
+  <div class="cta">${btn('Rejouer le même scénario', 'replay', 'primary')} ${btn('Nouvelle partie', 'quit', 'ghost')}</div>`;
+}
+
+// ---------- ACTIONS ----------
+function startGame(sector, seed, diff, tutorial) {
+  const w = newWorld(sector, seed, 'Groupe Pinch', diff, { tutorial: !!tutorial });
+  setupRound(w);
+  G.w = w; G.fiches = {}; G.yearFiches = []; G.lastOut = null; G.prevPrices = null; G.aiDecs = null; G.express = null; G.tab = 'macro'; G.dtab = 'courant'; G.log = []; G.roundSnap = null; G.proj = null;
+  prepDecision();
+  G.screen = 'planche'; render();
+}
+function prepDecision() {
+  const p = P_(), S = S_();
+  const d = G.w.year === 0 ? clone(p.lastDec || defaultDecision(G.w, p)) : rollDec(G.w, p);
+  if (G.w.year > 0) { d.util = p.lastDec.util; d.mkt = clone(p.lastDec.mkt); d.payout = p.lastDec.payout; }
+  d.big = []; d.bids = {}; delete d.bidF;
+  MKTS.forEach(m => { if (p.present[m] && !d.mkt[m]) d.mkt[m] = S.mktRef; if (p.present[m] && !d.price[m]) d.price[m] = roundP(G.w, prefT(G.w)); });
+  if (p.watch) d.payout = 0;
+  G.dec = d; G.express = null;
+}
+const ACT = {
+  pickSector: a => { G.setup.sector = a.dataset.v; render(); },
+  pickDiff: a => { G.setup.diff = a.dataset.v; G.setup.tutorial = a.dataset.v !== 'associe'; render(); },
+  pickTuto: a => { G.setup.tutorial = a.checked; save(); },
+  start: () => { const s = parseInt((document.getElementById('seed') || {}).value, 10); G.setup.seed = isFinite(s) && s > 0 ? s : G.setup.seed; startGame(G.setup.sector, G.setup.seed, G.setup.diff, G.setup.tutorial); },
+  resume: () => { const s = loadSaved(); if (!s) return; Object.assign(G, s); G.overlay = null; if (G.screen === 'transition') G.screen = 'results'; render(); },
+  go: a => { G.screen = a.dataset.v; if (G.screen === 'end') clearSaveIfOver(); render(); },
+  tab: a => { G.tab = a.dataset.v; rerenderKeepScroll(); },
+  dtab: a => { G.dtab = a.dataset.v; render(); },
+  proj: () => { if (G.proj) { G.overlay = 'proj'; rerenderKeepScroll(); } },
+  classe: () => { G.overlay = 'classe'; rerenderKeepScroll(); },
+  copyCode: () => { const t = document.getElementById('runcode'); if (!t) return; const ok = () => toast('Code copié.'); const fb = () => { t.focus(); t.select(); toast('Sélectionné : copiez-le avec votre appareil.'); }; try { navigator.clipboard.writeText(t.value).then(ok, fb); } catch (e) { fb(); } },
+  bidToggle: a => { const d = G.dec, id = a.dataset.v, w = G.w; d.bids = d.bids || {}; if (a.checked) d.bids[id] = roundP(w, Math.min(prefT(w) * 1.02, Math.max(fullCost() * 1.03, prefT(w) * 0.94))); else delete d.bids[id]; rerenderKeepScroll(); },
+  maPick: a => {
+    const d = G.dec, id = a.dataset.v, i = d.big.findIndex(b => b.type === 'ma');
+    if (i >= 0 && d.big[i].target === id) d.big.splice(i, 1);
+    else { const t = G.w.round.targets.find(x => x.id === id); if (i >= 0) d.big.splice(i, 1); else if (d.big.length >= maxBig(G.w)) { toast(`${maxBig(G.w)} grandes décisions maximum. Retirez-en une d’abord.`); return; } d.big.push({ type: 'ma', target: id, bid: t.reserve }); }
+    rerenderKeepScroll();
+  },
+  big: a => {
+    const t = a.dataset.v, d = G.dec, cat = BIG[t].cat;
+    const i = d.big.findIndex(b => b.type === t);
+    if (i >= 0) d.big.splice(i, 1);
+    else {
+      const j = d.big.findIndex(b => BIG[b.type].cat === cat);
+      if (j >= 0) d.big.splice(j, 1);
+      else if (d.big.length >= maxBig(G.w)) { toast(`${maxBig(G.w)} grandes décisions maximum. Retirez-en une d’abord.`); return; }
+      const p = P_(), w = G.w;
+      const b = { type: t };
+      if (t === 'borrow') b.amount = Math.min(100, Math.max(5, borrowCap(w, p)));
+      if (t === 'repay') b.amount = Math.round(Math.min(p.debt, Math.max(0, p.cash)) / 2 / 5) * 5;
+      if (t === 'equity') b.amount = 100;
+      if (t === 'buyback') b.amount = Math.round(Math.min(p.cash, p.price * p.shares * 0.2) / 2 / 5) * 5;
+      if (t === 'hedge') { const ru = w.round.rumor; b.mat = !!(ru && ru.id === 'rMat'); b.fx = !!(ru && ru.id === 'rFx' && p.present.em); }
+      d.big.push(b);
+    }
+    rerenderKeepScroll();
+  },
+  hedgeMat: a => { const b = G.dec.big.find(x => x.type === 'hedge'); if (b) b.mat = a.checked; updateProjection(); save(); },
+  hedgeFx: a => { const b = G.dec.big.find(x => x.type === 'hedge'); if (b) b.fx = a.checked; updateProjection(); save(); },
+  submit: () => { if (G.w.round.express) { G.overlay = 'express'; render(); } else doResolve(); },
+  exChoose: a => chooseExpress(parseInt(a.dataset.v, 10), false),
+  next: () => { setupRound(G.w); prepDecision(); G.yearFiches = []; G.tab = 'macro'; G.screen = 'planche'; render(); },
+  fiches: () => { G.overlay = 'fiches'; rerenderKeepScroll(); },
+  help: () => { G.overlay = 'help'; rerenderKeepScroll(); },
+  close: () => { G.overlay = null; rerenderKeepScroll(); },
+  quit: () => { clearSave(); G.w = null; G.overlay = null; G.screen = 'cover'; render(); },
+  replay: () => { const w = G.w; clearSave(); G.overlay = null; startGame(w.sector, w.seed, w.difficulty, w.tutorial); }
+};
+function clearSaveIfOver() { }
+function toast(msg) { let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.className = 'show'; clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 2600); }
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-a]');
+  if (!a) return;
+  if (a.tagName === 'INPUT' && (a.type === 'radio' || a.type === 'checkbox')) { ACT[a.dataset.a] && ACT[a.dataset.a](a); return; }
+  if (a.disabled) return;
+  ACT[a.dataset.a] && ACT[a.dataset.a](a);
+});
+document.addEventListener('input', e => {
+  const el = e.target; const k = el.dataset && el.dataset.k; if (!k) return;
+  if (k === 'name') { G.name = el.value; const t = document.getElementById('runcode'); if (t && G.w) t.value = encodeRun(); save(); return; }
+  if (k === 'codes') { G.codes = el.value; const o = document.getElementById('classe-out'); if (o) o.innerHTML = classeTable(); return; }
+  if (!G.dec) return;
+  const v = parseFloat(el.value);
+  const out = document.getElementById(oid(k));
+  if (k.startsWith('price.')) { G.dec.price[k.slice(6)] = v; if (out) out.innerHTML = priceOut(v); }
+  else if (k.startsWith('mkt.')) { G.dec.mkt[k.slice(4)] = v; if (out) out.innerHTML = M(v); }
+  else if (k === 'util') { G.dec.util = v; if (out) out.innerHTML = utilOut(v); }
+  else if (k === 'payout') { G.dec.payout = v; if (out) out.innerHTML = PCT0(v); }
+  else if (k.startsWith('cbid.')) { G.dec.bids[k.slice(5)] = v; if (out) out.innerHTML = bidOut(v); }
+  else if (k === 'bid') { const b = G.dec.big.find(x => x.type === 'ma'); if (b) b.bid = v; if (out) out.innerHTML = M(v); }
+  else if (k.startsWith('amt.')) { const b = G.dec.big.find(x => x.type === k.slice(4)); if (b) b.amount = v; if (out) out.innerHTML = M(v); }
+  updateProjection();
+  save();
+});
+document.addEventListener('DOMContentLoaded', render);
+if (document.readyState !== 'loading') render();
+
+</script></body></html>
